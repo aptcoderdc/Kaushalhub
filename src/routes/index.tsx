@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import { ArrowRight, Award, BookOpen, CalendarClock, Clock, Compass, Hammer, Handshake, Landmark, MessagesSquare, Quote, Target, UsersRound, type LucideIcon } from "lucide-react";
 import workshop from "@/assets/workshop.webp";
 import discussion from "@/assets/discussion.webp";
-import { Accordion, ButtonLink, Card, FittPill, Section, SectionHeader, interactiveCardSurface } from "@/components/site";
+import { Accordion, ButtonLink, Card, EnrollingBadge, FittPill, Section, SectionHeader, interactiveCardSurface } from "@/components/site";
 import { cn } from "@/lib/utils";
 import { canonicalLinks, ogUrlMeta, getPublishedResources } from "@/lib/resources";
 import { jsonLd, organizationSchema, websiteSchema } from "@/lib/seo";
@@ -11,6 +11,7 @@ import { organisationLogos } from "@/lib/organisation-logos";
 import { supportingPrograms } from "@/lib/program-nav";
 import { publicAsset } from "@/lib/public-asset";
 import { useJoinCommunityClick } from "@/components/join-community";
+import { ProgramCardActions } from "@/components/express-interest";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -29,7 +30,7 @@ export const Route = createFileRoute("/")({
   component: Home,
 });
 
-const facts = ["12 weeks", "~10 hours per week", "Online + campus immersion at IIT Delhi", "Co-branded certificate"];
+const facts = ["12 weeks", "~10 hours per week", "Online + campus immersion at FITT, IIT Delhi", "Joint certificate from FITT, IIT Delhi & Kaushal Hub"];
 const faqLinkClass = "font-medium text-navy underline decoration-navy/40 underline-offset-4 hover:decoration-navy";
 
 const homepageFaqs = [
@@ -212,17 +213,18 @@ function HomeKnowledgeLibrary() {
   const [lead, ...rest] = published;
   return (
     <Section white>
+      {/* The link sits beside the heading so the subtitle can use the full width (one line on laptops). */}
       <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
-        <div className="max-w-3xl">
+        <div className="min-w-0 max-w-3xl">
           <p className="eyebrow mb-4 flex items-center gap-3">
             <BookOpen className="h-4 w-4 text-saffron-ink" aria-hidden="true" />
             THE KAUSHAL HUB KNOWLEDGE LIBRARY
           </p>
           <h2 className="h2">Knowledge You Can Put to Work.</h2>
-          <p className="mt-4 text-slate">Explore practical guides to validating ideas, understanding customers and making better business decisions.</p>
         </div>
         <ButtonLink to="/resources" variant="text" className="hidden shrink-0 lg:inline-flex">Explore the Knowledge Library</ButtonLink>
       </div>
+      <p className="mt-4 max-w-3xl text-slate lg:max-w-none">Explore practical guides to validating ideas, understanding customers and making better business decisions.</p>
 
       {lead ? (
         <div className="mt-10 grid gap-5 lg:grid-cols-12">
@@ -484,7 +486,7 @@ function Offerings() {
             <p className="mt-4 max-w-2xl text-primary-foreground/80">
               A 12-week venture-building program for experienced professionals who want to test a business opportunity, engage real customers and build a credible plan before making their next move.
             </p>
-            <div className="mt-6 w-fit rounded-2xl bg-card px-3 py-2 sm:rounded-full sm:py-1.5">
+            <div className="mt-6 flex w-fit items-center rounded-2xl bg-card px-3.5 py-2 sm:rounded-full">
               <FittPill />
             </div>
             <ul className="mt-6 grid grid-cols-2 gap-3">
@@ -510,19 +512,19 @@ function Offerings() {
           <h3 className="h4 font-serif text-navy">More Ways to Learn and Build</h3>
           <p className="mt-2 text-[15px] leading-6 text-slate">Explore programs for different stages of learning and professional growth.</p>
           <ul className="mt-5 flex flex-1 flex-col gap-4">
-            {supportingPrograms.map(({ to, title, description, metadata, icon: Icon }) => (
+            {supportingPrograms.map(({ slug, to, title, description, metadata, enrolling, interestForm, icon: Icon }) => (
               <li key={to} className="flex-1">
-                <Link
-                  to={to}
+                <div
                   className={cn(
                     interactiveCardSurface,
-                    "flex h-full gap-4 p-5 outline-none focus-visible:ring-2 focus-visible:ring-navy focus-visible:ring-offset-2 md:p-6",
+                    "flex h-full gap-4 p-5 has-[a:focus-visible]:ring-2 has-[a:focus-visible]:ring-navy has-[a:focus-visible]:ring-offset-2 md:p-6",
                   )}
                 >
                   <span aria-hidden="true" className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-tint text-navy transition-colors duration-300 group-hover:bg-navy group-hover:text-primary-foreground">
                     <Icon className="h-5 w-5" strokeWidth={1.75} />
                   </span>
                   <span className="flex min-w-0 flex-1 flex-col">
+                    {enrolling && <EnrollingBadge className="mb-2" />}
                     <span className="font-serif text-[19px] leading-6 text-navy">{title}</span>
                     <span className="mt-1.5 space-y-0.5 text-[13px] leading-5 text-slate">
                       {metadata.map((item) => (
@@ -532,12 +534,9 @@ function Offerings() {
                       ))}
                     </span>
                     <span className="mt-2 text-[14px] leading-6 text-slate">{description}</span>
-                    <span className="mt-3 inline-flex items-center gap-2 text-small font-semibold text-navy">
-                      View Program
-                      <ArrowRight className="h-4 w-4 transition-transform duration-300 ease-brand group-hover:translate-x-1" aria-hidden="true" />
-                    </span>
+                    <ProgramCardActions to={to} title={title} slug={slug} interestForm={interestForm} className="mt-3" />
                   </span>
-                </Link>
+                </div>
               </li>
             ))}
           </ul>
@@ -650,7 +649,7 @@ function Home() {
               <div className="mt-6 border-t pt-6">
                 <FittPill />
               </div>
-              <p className="mt-4 text-small font-medium text-navy">12 weeks · Online + campus immersion at IIT Delhi</p>
+              <p className="mt-4 text-small font-medium text-navy">12 weeks · Online + campus immersion at FITT, IIT Delhi</p>
               <div className="mt-6 flex flex-col gap-3 sm:flex-row">
                 <ButtonLink to="/experience-to-enterprise" hash="application">Apply Now</ButtonLink>
                 <ButtonLink to="/experience-to-enterprise" variant="secondary">

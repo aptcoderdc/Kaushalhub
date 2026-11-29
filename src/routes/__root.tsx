@@ -19,6 +19,8 @@ import { SITE_NAME, SOCIAL_IMAGE } from "../lib/seo";
 import { GOOGLE_SITE_VERIFICATION, gaBootstrapScript } from "../lib/analytics";
 import { WhatsAppContact } from "../components/whatsapp-contact";
 import { JoinCommunityProvider } from "../components/join-community";
+import { ExpressInterestProvider, useExpressInterest } from "../components/express-interest";
+import { programs } from "../lib/programs";
 import { useScrollReveal } from "../hooks/use-scroll-reveal";
 
 function NotFoundComponent() {
@@ -150,16 +152,11 @@ function RootComponent() {
     ctaTo: "/experience-to-enterprise",
     ctaHash: "application",
   };
-  // The Microsoft AI course has no application form of its own, so its phone bar offers an
-  // enquiry instead of pointing visitors to the Experience to Enterprise application.
-  const stickyCta =
-    pathname.replace(/\/$/, "") === "/programs/generative-ai-in-action"
-      ? { ctaLabel: "Get in Touch", ctaTo: "/contact", ctaHash: "", ctaSearch: { interest: "generative-ai-in-action" } }
-      : programCta;
 
   return (
     <QueryClientProvider client={queryClient}>
       <JoinCommunityProvider>
+      <ExpressInterestProvider>
       <Navbar />
       <main>
         {/* Keyed so each route's opening section plays its entrance once. */}
@@ -168,9 +165,35 @@ function RootComponent() {
         </div>
       </main>
       <Footer />
-      <StickyApply {...stickyCta} />
+      <CourseAwareStickyApply pathname={pathname} programCta={programCta} />
       <WhatsAppContact />
+      </ExpressInterestProvider>
       </JoinCommunityProvider>
     </QueryClientProvider>
+  );
+}
+
+/**
+ * Phone bottom bar. On a course that takes expressions of interest it opens that course's
+ * Express Interest popup; everywhere else it points to the Experience to Enterprise application.
+ */
+function CourseAwareStickyApply({
+  pathname,
+  programCta,
+}: {
+  pathname: string;
+  programCta: { ctaLabel: string; ctaTo: string; ctaHash: string };
+}) {
+  const expressInterest = useExpressInterest();
+  const course = programs.find((program) => program.interestForm && pathname.replace(/\/$/, "") === program.path);
+  if (!course) return <StickyApply {...programCta} />;
+  return (
+    <StickyApply
+      ctaLabel="Express Interest"
+      ctaTo="/contact"
+      ctaHash=""
+      ctaSearch={{ interest: course.slug }}
+      ctaOnClick={expressInterest(course.slug)}
+    />
   );
 }

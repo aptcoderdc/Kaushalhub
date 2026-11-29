@@ -93,7 +93,7 @@ function Contact() {
             Get in touch
           </p>
           <h1 className="h1 kh-rise mt-5 [--kh-delay:80ms]">Contact Us</h1>
-          <p className="kh-rise mt-5 max-w-2xl text-[17px] leading-8 text-slate [--kh-delay:160ms] md:text-[19px]">
+          <p className="kh-rise mt-5 max-w-2xl text-[17px] leading-8 text-slate [--kh-delay:160ms] md:text-[19px] lg:max-w-none">
             Have a question, a partnership idea or something you’d like to discuss with our team? Get
             in touch.
           </p>

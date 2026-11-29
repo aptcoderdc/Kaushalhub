@@ -11,7 +11,7 @@ import { WhatsAppIcon, whatsappUrl } from "@/components/whatsapp-contact";
 
 /* ---------- Button ---------- */
 type Variant = "primary" | "secondary" | "inverse" | "text";
-const FITT_LOGO_SRC = publicAsset("/images/organisations/fitt-iit-delhi.webp");
+const FITT_LOGO_SRC = publicAsset("/images/organisations/fitt_logo.png");
 const btn: Record<Variant, string> = {
   primary:
     "kh-sheen h-12 px-6 rounded-lg bg-saffron bg-[linear-gradient(180deg,oklch(0.78_0.14_66),var(--color-saffron))] text-navy font-semibold shadow-[var(--kh-shadow-cta)] hover:-translate-y-0.5 hover:shadow-[var(--kh-shadow-cta-hover)] active:translate-y-0 active:scale-[0.98] focus-visible:ring-navy",
@@ -62,14 +62,26 @@ export function LogoMark({ label, small }: { label: string; small?: boolean }) {
     </span>
   );
 }
+/** Green "Enrolling now" status pill used on program cards. */
+export function EnrollingBadge({ className }: { className?: string }) {
+  return (
+    <span className={cn("inline-flex w-fit shrink-0 items-center gap-1.5 rounded-full border border-green-200 bg-green-50 px-3 py-1 text-small font-medium text-green-700", className)}>
+      <span className="relative flex h-1.5 w-1.5" aria-hidden="true">
+        <span className="absolute inline-flex h-full w-full rounded-full bg-green-500 opacity-60 motion-safe:animate-ping" />
+        <span className="relative h-1.5 w-1.5 rounded-full bg-green-600" />
+      </span>
+      ENROLLING NOW
+    </span>
+  );
+}
 export function FittPill({ label = "In association with FITT, IIT Delhi" }: { label?: string }) {
   return (
     <div className="inline-flex max-w-full flex-wrap items-center gap-x-3 gap-y-2">
       <img
         src={FITT_LOGO_SRC}
         alt="FITT, IIT Delhi"
-        width={80}
-        height={40}
+        width={243}
+        height={247}
         loading="lazy"
         className="h-8 w-auto max-w-[80px] object-contain"
       />
@@ -316,7 +328,7 @@ function ProgramsMenu() {
             <div className="flex flex-col p-3">
               <p className="px-3 pb-1 pt-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-slate">More programs</p>
               <ul className="flex-1">
-                {supportingPrograms.map(({ to, title, eligibility, icon: Icon }) => (
+                {supportingPrograms.map(({ to, title, audience, icon: Icon }) => (
                   <li key={to}>
                     <Link
                       to={to}
@@ -328,7 +340,7 @@ function ProgramsMenu() {
                       </span>
                       <span className="min-w-0">
                         <span className="block text-[15px] font-semibold leading-5 text-navy">{title}</span>
-                        <span className="mt-1 block text-small leading-5 text-slate">{eligibility}</span>
+                        <span className="mt-1 block text-small leading-5 text-slate">{audience}</span>
                       </span>
                     </Link>
                   </li>
@@ -377,7 +389,7 @@ function MobileProgramsAccordion({ onNavigate }: { onNavigate: () => void }) {
             <span className="mt-1 block text-[13px] leading-5 text-primary-foreground/70">{featuredProgram.description}</span>
           </Link>
           <ul>
-            {supportingPrograms.map(({ to, title, eligibility, icon: Icon }) => (
+            {supportingPrograms.map(({ to, title, audience, icon: Icon }) => (
               <li key={to}>
                 <Link to={to} onClick={onNavigate} className="flex items-center gap-3 rounded-lg px-1 py-2.5 outline-none hover:bg-tint/60 focus-visible:ring-2 focus-visible:ring-navy">
                   <span aria-hidden="true" className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-tint text-navy">
@@ -385,7 +397,7 @@ function MobileProgramsAccordion({ onNavigate }: { onNavigate: () => void }) {
                   </span>
                   <span className="min-w-0">
                     <span className="block text-[15px] font-medium leading-5 text-navy">{title}</span>
-                    <span className="block text-[13px] text-slate">{eligibility}</span>
+                    <span className="block text-[13px] text-slate">{audience}</span>
                   </span>
                 </Link>
               </li>
@@ -405,11 +417,14 @@ export function StickyApply({
   ctaTo = "/experience-to-enterprise",
   ctaHash = "application",
   ctaSearch,
+  ctaOnClick,
 }: {
   ctaLabel?: string;
   ctaTo?: string;
   ctaHash?: string;
   ctaSearch?: Record<string, string>;
+  /** Optional click handler, e.g. to open a popup form instead of following the link. */
+  ctaOnClick?: (event: MouseEvent<HTMLAnchorElement>) => void;
 }) {
   // While the application form itself is on screen the bar would only repeat it and cover the
   // submit button, so it slides away there.
@@ -432,7 +447,7 @@ export function StickyApply({
         formInView && "translate-y-full",
       )}
     >
-      <ButtonLink to={ctaTo} hash={ctaHash} {...(ctaSearch ? { search: ctaSearch } : {})} className="min-w-0 flex-1">
+      <ButtonLink to={ctaTo} hash={ctaHash} {...(ctaSearch ? { search: ctaSearch } : {})} {...(ctaOnClick ? { onClick: ctaOnClick } : {})} className="min-w-0 flex-1">
         {ctaLabel}
       </ButtonLink>
       <a
@@ -641,13 +656,13 @@ export function Step({ n, title, text }: { n: number; title: string; text: strin
 
 /* ---------- Form field ---------- */
 const inputCls = "mt-2 w-full rounded-lg border border-border bg-card px-4 py-3 text-[16px] text-ink shadow-[inset_0_1px_2px_oklch(0.27_0.07_257/4%)] outline-none transition-[border-color,box-shadow] duration-300 ease-brand hover:border-navy/30 focus:border-navy focus:shadow-[0_0_0_4px_oklch(0.27_0.07_257/10%)]";
-export function Field({ label, name, type = "text", required, as, options, placeholder, min }: { label: string; name: string; type?: string; required?: boolean; as?: "textarea" | "select"; options?: string[]; placeholder?: string; min?: string }) {
+export function Field({ label, name, type = "text", required, as, options, placeholder, min, autoComplete }: { label: string; name: string; type?: string; required?: boolean; as?: "textarea" | "select"; options?: string[]; placeholder?: string; min?: string; autoComplete?: string }) {
   return (
     <label className="block">
       <span className="text-small font-medium text-ink">{label}{required && " *"}</span>
       {as === "textarea" ? <textarea name={name} required={required} rows={4} placeholder={placeholder} className={inputCls} />
         : as === "select" ? <select name={name} required={required} className={inputCls} defaultValue=""><option value="" disabled>Select</option>{options?.map((o) => <option key={o}>{o}</option>)}</select>
-        : <input name={name} type={type} required={required} placeholder={placeholder} min={min} className={inputCls} />}
+        : <input name={name} type={type} required={required} placeholder={placeholder} min={min} autoComplete={autoComplete} className={inputCls} />}
     </label>
   );
 }
@@ -739,8 +754,8 @@ export function AssociationsStrip({ note = "Experience to Enterprise is a Kausha
         <img
           src={FITT_LOGO_SRC}
           alt="FITT, IIT Delhi"
-          width={80}
-          height={40}
+          width={243}
+          height={247}
           loading="lazy"
           className="h-8 w-auto max-w-[80px] object-contain"
         />

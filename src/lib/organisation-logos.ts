@@ -7,7 +7,7 @@ import { publicAsset } from "@/lib/public-asset";
  * remain in the same folder.
  */
 export const organisationLogos = [
-  { name: "FITT, IIT Delhi", src: publicAsset("/images/organisations/fitt-iit-delhi.webp"), width: 191, height: 96 },
+  { name: "FITT, IIT Delhi", src: publicAsset("/images/organisations/fitt_logo.png"), width: 243, height: 247 },
   { name: "Microsoft", src: publicAsset("/images/organisations/microsoft.webp"), width: 360, height: 77 },
   { name: "IIM Lucknow EIC", src: publicAsset("/images/organisations/iim-lucknow-eic.webp"), width: 360, height: 71 },
   { name: "IIT Ropar", src: publicAsset("/images/organisations/iit-ropar.webp"), width: 213, height: 96 },

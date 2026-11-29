@@ -73,13 +73,13 @@ function KnowledgeLibrary() {
         <div aria-hidden="true" className="pointer-events-none absolute -right-40 -top-32 h-[30rem] w-[30rem] rounded-full bg-navy/10 blur-3xl" />
         <div aria-hidden="true" className="kh-hero-dots pointer-events-none absolute inset-0" />
         <div className="container-site relative">
-          <div className="max-w-4xl">
+          <div className="max-w-4xl lg:max-w-none">
             <p className="eyebrow kh-rise flex items-center gap-3">
               <BookOpen className="h-4 w-4 text-saffron-ink" aria-hidden="true" />
               The Kaushal Hub Knowledge Library
             </p>
             <h1 className="h1 kh-rise mt-5 text-balance [--kh-delay:80ms]">Knowledge You Can Put to Work.</h1>
-            <p className="kh-rise mt-5 max-w-2xl text-[17px] leading-8 text-slate [--kh-delay:160ms] md:text-[19px]">
+            <p className="kh-rise mt-5 max-w-2xl text-[17px] leading-8 text-slate [--kh-delay:160ms] md:text-[19px] lg:max-w-none">
               Explore practical guides to validating ideas, understanding customers and making better
               business decisions.
             </p>

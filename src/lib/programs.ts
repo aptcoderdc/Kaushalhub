@@ -1,6 +1,7 @@
 import { facultyMembers, type FacultyMember } from "@/lib/faculty";
 
-export type ProgramTopic = { title: string; description: string };
+/** `icon` picks an audience icon; without it, audience cards use the default icon order. */
+export type ProgramTopic = { title: string; description: string; icon?: "student" | "developer" | "venture" | "person" };
 export type ProgramJourneyStep = {
   period: string;
   title: string;
@@ -36,7 +37,7 @@ export type Program = {
   /** Faculty shown in the "Meet Your Faculty" section; leave empty to hide it. */
   faculty: FacultyMember[];
   finalNotice: string;
-  /** The course's own hero image; programs without one show the FITT, IIT Delhi campus. */
+  /** The course's own hero image; programs without one show the FITT, IIT Delhi campus (FITT.jpg). */
   heroImage?: { src: string; alt: string; width: number; height: number };
   /**
    * Phone-specific layout for this page: image straight after the heading, compact facts,
@@ -44,13 +45,29 @@ export type Program = {
    * desktop are unaffected.
    */
   compactMobile?: boolean;
+  /** One short line naming who the program is for, shown under its name in the Programs menu. */
+  menuAudience: string;
+  /** Shows the green "Enrolling now" badge on this program's cards. */
+  enrolling?: boolean;
+  /**
+   * Adds an "Express Interest" popup form (course pages, program cards, phone bar). The value
+   * picks the course-specific questions: "developer" (AI/tech) or "founder" (entrepreneurship).
+   */
+  interestForm?: "developer" | "founder";
+  /** Short note shown in the closing section and the interest form, e.g. who to ask about fees. */
+  feeNotice?: string;
 };
+
+/** Google listing for FITT, IIT Delhi; location facts that name the campus link here. */
+export const FITT_LOCATION_URL = "https://share.google/4MY3lhvpnYKK2gmCK";
+export const FITT_LOCATION_NAME = "FITT, IIT Delhi";
 
 export const programs: Program[] = [
   {
     slug: "entrepreneurship-for-school-students",
     path: "/programs/entrepreneurship-for-school-students",
-    title: "Entrepreneurship for School Students",
+    title: "Junior Founders Program",
+    menuAudience: "For aspiring entrepreneurs from schools",
     description:
       "An introduction to identifying problems, developing ideas and understanding how ventures are built.",
     metadata: [{ label: "Eligibility", value: "Class 12 students" }],
@@ -65,7 +82,7 @@ export const programs: Program[] = [
       { label: "Program fee", value: "₹8,000" },
       { label: "Eligibility", value: "Class 12 students" },
       { label: "Format", value: "Online learning with campus immersion" },
-      { label: "Campus immersion", value: "IIT Delhi" },
+      { label: "Campus immersion", value: "FITT, IIT Delhi" },
     ],
     heroNotice: "Explore the program structure and learning experience.",
     sections: [
@@ -127,9 +144,9 @@ export const programs: Program[] = [
       },
       {
         kind: "campus",
-        title: "Experience Learning at IIT Delhi",
+        title: "Experience Learning at FITT, IIT Delhi",
         body:
-          "The program includes a campus immersion at IIT Delhi, connecting the learning experience with an in-person campus environment.",
+          "The program includes a campus immersion at FITT, IIT Delhi, connecting the learning experience with an in-person campus environment.",
       },
       {
         kind: "audience",
@@ -145,7 +162,10 @@ export const programs: Program[] = [
   {
     slug: "entrepreneurship-for-undergraduates",
     path: "/programs/entrepreneurship-for-undergraduates",
-    title: "Entrepreneurship for Undergraduate Students",
+    title: "Young Founders Program",
+    enrolling: true,
+    interestForm: "founder",
+    menuAudience: "For aspiring entrepreneurs from colleges",
     description:
       "A practical introduction to identifying opportunities, testing ideas and exploring the process of building a venture.",
     metadata: [{ label: "Eligibility", value: "Undergraduate students" }],
@@ -159,7 +179,7 @@ export const programs: Program[] = [
       { label: "Program fee", value: "₹19,999" },
       { label: "Eligibility", value: "Undergraduate students" },
       { label: "Format", value: "Online learning with campus immersion" },
-      { label: "Campus immersion", value: "IIT Delhi" },
+      { label: "Campus immersion", value: "FITT, IIT Delhi" },
     ],
     heroNotice: "Discover what you will learn in this program.",
     sections: [
@@ -242,9 +262,9 @@ export const programs: Program[] = [
       },
       {
         kind: "campus",
-        title: "Take Your Learning to IIT Delhi",
+        title: "Take Your Learning to FITT, IIT Delhi",
         body:
-          "The program includes a campus immersion at IIT Delhi, giving participants an in-person campus experience alongside their online learning.",
+          "The program includes a campus immersion at FITT, IIT Delhi, giving participants an in-person campus experience alongside their online learning.",
       },
       {
         kind: "audience",
@@ -261,6 +281,10 @@ export const programs: Program[] = [
     slug: "generative-ai-in-action",
     path: "/programs/generative-ai-in-action",
     title: "Generative AI in Action with Microsoft Intelligent Tools",
+    enrolling: true,
+    interestForm: "developer",
+    feeNotice: "For the program fee and dates, please contact your institution.",
+    menuAudience: "For aspiring developers from colleges",
     description:
       "Learn from Microsoft experts to understand, build and responsibly use Generative AI with real-world tools.",
     metadata: [
@@ -269,17 +293,17 @@ export const programs: Program[] = [
         value: "People interested in practical Generative AI learning",
       },
       { label: "Format", value: "One-day, hands-on program" },
-      { label: "Location", value: "IIT Delhi" },
+      { label: "Location", value: "FITT, IIT Delhi" },
     ],
     seoDescription:
-      "A one-day, hands-on Generative AI program at IIT Delhi covering Microsoft tools, AI-assisted development and responsible AI use.",
+      "A one-day, hands-on Generative AI program at FITT, IIT Delhi covering Microsoft tools, AI-assisted development and responsible AI use.",
     subtitle:
       "Understand, build and responsibly use Generative AI with real-world tools.",
     pageDescription:
-      "A one-day, hands-on program at IIT Delhi designed to introduce participants to modern Generative AI systems, Microsoft’s AI ecosystem, AI-assisted development and responsible AI use.",
+      "A one-day, hands-on program at FITT, IIT Delhi designed to introduce participants to modern Generative AI systems, Microsoft’s AI ecosystem, AI-assisted development and responsible AI use.",
     details: [
       { label: "Duration", value: "1 day" },
-      { label: "Location", value: "IIT Delhi" },
+      { label: "Location", value: "FITT, IIT Delhi" },
       { label: "Format", value: "In-person, hands-on" },
       {
         label: "Focus",
@@ -294,17 +318,14 @@ export const programs: Program[] = [
         title: "Who Is This Program For?",
         groups: [
           {
-            title: "Class 12 Students",
-            description:
-              "Explore how Generative AI works, where it can be useful and how to use AI tools thoughtfully.",
-          },
-          {
-            title: "B.Tech Students",
+            title: "Aspiring Developers from Colleges",
+            icon: "developer",
             description:
               "Understand how AI tools can support software development, prototyping and the development lifecycle.",
           },
           {
-            title: "Entrepreneurs",
+            title: "Aspiring Entrepreneurs",
+            icon: "venture",
             description:
               "Explore how Generative AI and AI-powered tools can support research, workflows, experimentation and business problem-solving.",
           },
@@ -354,24 +375,25 @@ export const programs: Program[] = [
       },
       {
         kind: "venue",
-        title: "One Day at IIT Delhi",
+        title: "One Day at FITT, IIT Delhi",
         body:
-          "The program is an in-person, hands-on day at IIT Delhi.",
+          "The program is an in-person, hands-on day at FITT, IIT Delhi.",
         details: [
           "One-day program",
           "In-person format",
-          "IIT Delhi",
-          "Intended for Class 12 students, B.Tech students and entrepreneurs",
+          "FITT, IIT Delhi",
+          "Intended for aspiring developers from colleges and aspiring entrepreneurs",
         ],
       },
     ],
     // The shared faculty list does not teach this course, so its page has no faculty section.
     faculty: [],
     heroImage: {
-      src: "/images/AI_thumb.png",
+      // Web-sized JPEG of public/images/FITT_MS.png (the original is kept next to it).
+      src: "/images/FITT_MS.jpg",
       alt: "FITT, IIT Delhi building with the FITT and Microsoft logos",
-      width: 960,
-      height: 717,
+      width: 1400,
+      height: 1046,
     },
     compactMobile: true,
     finalNotice:

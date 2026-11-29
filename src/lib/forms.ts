@@ -1,5 +1,5 @@
 /**
- * Website form submissions (Contact and Join the Community).
+ * Website form submissions (Contact, Join the Community and course Express Interest).
  *
  * Every form posts to one Google Apps Script web app, which writes a row to the matching tab of
  * the Kaushal Hub Google Sheet. The request is sent as `application/x-www-form-urlencoded`, a
@@ -17,7 +17,13 @@ export const FORMS_ENDPOINT: string =
   import.meta.env["VITE_FORMS_ENDPOINT"] ??
   "https://script.google.com/macros/s/AKfycbx9LlpjGMhMv1y4-ENAP4ysSczLIFL2qMz6VG2f8i6CTWMEkJCRX5iX61GyV1O9JqE/exec";
 
-export type FormKind = "contact" | "community";
+export type FormKind = "contact" | "community" | "interest";
+
+/**
+ * Forms whose Apps Script handling is live. Express Interest stays off until the script has
+ * its "Course Interest" tab and is redeployed; until then that form says it isn't switched on.
+ */
+const BACKEND_READY: Record<FormKind, boolean> = { contact: true, community: true, interest: false };
 
 /** Hidden field only bots fill in. Named like a real field so they take the bait. */
 export const HONEYPOT_FIELD = "company_website";
@@ -41,7 +47,7 @@ export async function submitForm(kind: FormKind, form: HTMLFormElement, startedA
   const honeypot = data.get(HONEYPOT_FIELD);
   if ((typeof honeypot === "string" && honeypot.trim() !== "") || Date.now() - startedAt < MIN_FILL_MS) return;
 
-  if (!FORMS_ENDPOINT) throw new FormNotConnectedError();
+  if (!FORMS_ENDPOINT || !BACKEND_READY[kind]) throw new FormNotConnectedError();
 
   const body = new URLSearchParams();
   body.set("formType", kind);
@@ -60,8 +66,8 @@ export async function submitForm(kind: FormKind, form: HTMLFormElement, startedA
 export const enquiryTypes = [
   { key: "general", label: "General enquiry" },
   { key: "experience-to-enterprise", label: "Experience to Enterprise (12-week program)" },
-  { key: "entrepreneurship-for-school-students", label: "Entrepreneurship for School Students" },
-  { key: "entrepreneurship-for-undergraduates", label: "Entrepreneurship for Undergraduate Students" },
+  { key: "entrepreneurship-for-school-students", label: "Junior Founders Program (school students)" },
+  { key: "entrepreneurship-for-undergraduates", label: "Young Founders Program (college students)" },
   { key: "generative-ai-in-action", label: "Microsoft AI Course (Generative AI in Action)" },
   { key: "partnership", label: "Partnership or collaboration" },
   { key: "institutional", label: "Institutional or corporate enquiry" },

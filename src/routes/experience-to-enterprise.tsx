@@ -73,8 +73,9 @@ export const Route = createFileRoute("/experience-to-enterprise")({
 /* Content                                                             */
 /* ------------------------------------------------------------------ */
 
-const FITT_CAMPUS_IMAGE = publicAsset("/images/fitt-iit-delhi-campus.webp");
-const FITT_LOGO = publicAsset("/images/organisations/fitt-iit-delhi.webp");
+/** FITT, IIT Delhi campus photo with the FITT badge (web-sized JPEG of public/images/FITT.png). */
+const FITT_CAMPUS_IMAGE = publicAsset("/images/FITT.jpg");
+const FITT_LOGO = publicAsset("/images/organisations/fitt_logo.png");
 
 /** Sticky section navigation. Ids match the sections below; existing #curriculum and #application anchors are kept. */
 const sections: SectionNavItem[] = [
@@ -102,9 +103,9 @@ const heroPoints: [LucideIcon, string][] = [
 const snapshot: { icon: LucideIcon; label: string; value: string; note?: string }[] = [
   { icon: Clock, label: "Duration", value: "12 weeks" },
   { icon: CalendarClock, label: "Weekly commitment", value: "Approximately 10 hours", note: "6 live + 4 self-paced and venture work" },
-  { icon: Landmark, label: "Format", value: "Online + campus immersion at IIT Delhi" },
+  { icon: Landmark, label: "Format", value: "Online + campus immersion at FITT, IIT Delhi" },
   { icon: Users, label: "Participants", value: "Experienced professionals" },
-  { icon: Award, label: "Certificate", value: "Co-branded certificate" },
+  { icon: Award, label: "Certificate", value: "Joint certificate from FITT, IIT Delhi & Kaushal Hub" },
 ];
 
 const workOn = [
@@ -183,7 +184,7 @@ const faqs: [string, string][] = [
   ],
   [
     "What is the duration and format?",
-    "The program runs for 12 weeks, with approximately six hours of live sessions and four hours of self-paced learning and venture work per week. It combines online learning with a 2–3 day campus immersion at IIT Delhi.",
+    "The program runs for 12 weeks, with approximately six hours of live sessions and four hours of self-paced learning and venture work per week. It combines online learning with a 2–3 day campus immersion at FITT, IIT Delhi.",
   ],
   [
     "What is the fee structure?",
@@ -199,7 +200,7 @@ const faqs: [string, string][] = [
   ],
   [
     "What are the eligibility requirements for receiving the program certificate?",
-    "The program awards a co-branded certificate. To receive it, participants need a minimum of 70% attendance and a minimum 40% cumulative evaluation score. A physical certificate is provided during the campus immersion, along with an encrypted digital certificate that can be verified online. The certificate confirms program completion against the stated requirements; it does not guarantee the success of a venture.",
+    "The program awards a joint certificate from FITT, IIT Delhi and Kaushal Hub. To receive it, participants need a minimum of 70% attendance and a minimum 40% cumulative evaluation score. A physical certificate is provided during the campus immersion, along with an encrypted digital certificate that can be verified online. The certificate confirms program completion against the stated requirements; it does not guarantee the success of a venture.",
   ],
 ];
 
@@ -240,7 +241,7 @@ const differences: { icon: LucideIcon; matters: string; approach: string; condit
   {
     icon: Landmark,
     matters: "FITT, IIT Delhi association",
-    approach: "A program associated with FITT, IIT Delhi, with a co-branded certificate subject to completion requirements.",
+    approach: "A program associated with FITT, IIT Delhi, with a joint certificate from FITT, IIT Delhi and Kaushal Hub, subject to completion requirements.",
   },
 ];
 
@@ -360,8 +361,8 @@ function Hero() {
         <div className="kh-rise-card [--kh-delay:250ms] lg:col-span-6 xl:col-span-5">
           <ImageFrame
             src={FITT_CAMPUS_IMAGE}
-            alt="The Foundation for Innovation and Technology Transfer building at IIT Delhi"
-            className="aspect-[4/3]"
+            alt="FITT, IIT Delhi building with the FITT logo"
+            className="aspect-[1400/1045]"
             imgClassName="object-left-bottom"
           />
         </div>
@@ -810,11 +811,13 @@ function AboutFitt() {
         <figure className="group relative overflow-hidden rounded-3xl shadow-float">
           <img
             src={FITT_CAMPUS_IMAGE}
-            alt="The Foundation for Innovation and Technology Transfer building at IIT Delhi"
-            width={1474}
-            height={1100}
+            alt="The FITT, IIT Delhi building"
+            width={1400}
+            height={1045}
             loading="lazy"
-            className="aspect-[4/3] w-full object-cover object-[50%_35%] transition-transform duration-[1400ms] ease-brand group-hover:scale-[1.02] motion-reduce:transition-none md:aspect-[16/8]"
+            // Wide crop from the top: the photo's own logo badge sits along the bottom, and the
+            // FITT logo already appears in the panel below.
+            className="aspect-[16/9] w-full object-cover object-top transition-transform duration-[1400ms] ease-brand group-hover:scale-[1.02] motion-reduce:transition-none md:aspect-[16/8]"
           />
           <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-navy/35 to-transparent" />
         </figure>
@@ -822,8 +825,8 @@ function AboutFitt() {
         {/* Overlapping content panel */}
         <div className="relative z-10 mx-3 -mt-16 rounded-3xl border border-white/70 bg-card p-6 shadow-float sm:mx-6 sm:-mt-24 sm:p-10 lg:mx-12 lg:-mt-36 lg:p-14">
           <div className="flex flex-col gap-6 md:flex-row md:items-start md:gap-10">
-            <span className="grid h-16 w-24 shrink-0 place-items-center rounded-2xl border border-border/80 bg-card px-3 shadow-card">
-              <img src={FITT_LOGO} alt="FITT, IIT Delhi" width={80} height={40} loading="lazy" className="h-auto w-full object-contain" />
+            <span className="grid h-20 w-20 shrink-0 place-items-center rounded-2xl border border-border/80 bg-card p-3 shadow-card">
+              <img src={FITT_LOGO} alt="FITT, IIT Delhi" width={243} height={247} loading="lazy" className="h-full w-full object-contain" />
             </span>
             <div>
               <p className="eyebrow">The institution</p>

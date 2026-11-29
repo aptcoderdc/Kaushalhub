@@ -1,7 +1,8 @@
 import { createFileRoute, Link, Outlet, useRouterState } from "@tanstack/react-router";
-import { ArrowRight, CalendarClock, Clock, Landmark, type LucideIcon } from "lucide-react";
+import { ArrowRight, Award, CalendarClock, Clock, Landmark, type LucideIcon } from "lucide-react";
 import workshop from "@/assets/workshop.webp";
-import { ButtonLink, FittPill, Section, interactiveCardSurface } from "@/components/site";
+import { ButtonLink, EnrollingBadge, FittPill, Section, interactiveCardSurface } from "@/components/site";
+import { ProgramCardActions } from "@/components/express-interest";
 import { canonicalLinks, ogUrlMeta } from "@/lib/resources";
 import { breadcrumbSchema, jsonLd } from "@/lib/seo";
 
@@ -14,7 +15,8 @@ import { cn } from "@/lib/utils";
 const featuredFacts: [LucideIcon, string][] = [
   [Clock, "12 weeks"],
   [CalendarClock, "~10 hours per week"],
-  [Landmark, "Online + campus immersion at IIT Delhi"],
+  [Landmark, "Online + campus immersion at FITT, IIT Delhi"],
+  [Award, "Joint certificate from FITT, IIT Delhi & Kaushal Hub"],
 ];
 
 export const Route = createFileRoute("/programs")({
@@ -59,10 +61,10 @@ function Programs() {
             <span aria-hidden="true" className="h-px w-8 bg-saffron" />
             OUR PROGRAMS
           </p>
-          <h1 className="h1 kh-rise mt-5 max-w-4xl text-balance [--kh-delay:80ms] md:!text-[52px] md:!leading-[60px]">
+          <h1 className="h1 kh-rise mt-5 max-w-4xl text-balance [--kh-delay:80ms] md:!text-[52px] md:!leading-[60px] xl:max-w-none">
             Find the right program for what you want to build.
           </h1>
-          <p className="kh-rise mt-5 max-w-2xl text-slate [--kh-delay:160ms]">
+          <p className="kh-rise mt-5 max-w-2xl text-slate [--kh-delay:160ms] lg:max-w-none">
             Practical programs for experienced professionals, students and people exploring emerging
             technologies.
           </p>
@@ -97,10 +99,11 @@ function Programs() {
               A 12-week venture-building program for experienced professionals exploring
               entrepreneurship.
             </p>
-            <div className="mt-5 w-fit rounded-2xl bg-card px-3 py-2 sm:rounded-full sm:py-1.5"><FittPill /></div>
-            <ul className="mt-6 grid gap-3 sm:grid-cols-3">
+            <div className="mt-5 flex w-fit items-center rounded-2xl bg-card px-3.5 py-2 sm:rounded-full"><FittPill /></div>
+            {/* Four facts: one row on laptops and up, two by two on tablets, stacked on phones. */}
+            <ul className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
               {featuredFacts.map(([Icon, fact]) => (
-                <li key={fact} className="flex items-start gap-2.5 rounded-xl border border-primary-foreground/12 bg-primary-foreground/[0.06] p-3 text-small font-medium leading-5 text-primary-foreground/90">
+                <li key={fact} className="flex items-start gap-2.5 rounded-xl border border-primary-foreground/12 bg-primary-foreground/[0.06] p-3 text-small font-medium leading-5 text-primary-foreground/90 lg:flex-col lg:gap-2">
                   <Icon className="mt-0.5 h-4 w-4 shrink-0 text-saffron" aria-hidden="true" />
                   {fact}
                 </li>
@@ -120,14 +123,14 @@ function Programs() {
         {/* Other programs */}
         <p className="eyebrow mb-4 mt-14">EXPLORE OUR PROGRAMS</p>
         <ul className="grid items-stretch gap-5 md:grid-cols-2 lg:grid-cols-3">
-          {supportingPrograms.map(({ to, title, description, metadata, icon: Icon }) => (
+          {supportingPrograms.map(({ slug, to, title, description, metadata, enrolling, interestForm, icon: Icon }) => (
             <li key={to}>
-              <Link
-                to={to}
-                className={cn(interactiveCardSurface, "flex h-full flex-col p-6 outline-none focus-visible:ring-2 focus-visible:ring-navy focus-visible:ring-offset-2 md:p-7")}
-              >
-                <span aria-hidden="true" className="grid h-12 w-12 place-items-center rounded-xl bg-tint text-navy transition-colors duration-300 group-hover:bg-navy group-hover:text-primary-foreground">
-                  <Icon className="h-6 w-6" strokeWidth={1.5} />
+              <div className={cn(interactiveCardSurface, "flex h-full flex-col p-6 has-[a:focus-visible]:ring-2 has-[a:focus-visible]:ring-navy has-[a:focus-visible]:ring-offset-2 md:p-7")}>
+                <span className="flex items-start justify-between gap-3">
+                  <span aria-hidden="true" className="grid h-12 w-12 place-items-center rounded-xl bg-tint text-navy transition-colors duration-300 group-hover:bg-navy group-hover:text-primary-foreground">
+                    <Icon className="h-6 w-6" strokeWidth={1.5} />
+                  </span>
+                  {enrolling && <EnrollingBadge />}
                 </span>
                 <h3 className="h4 mt-5 font-serif text-navy">{title}</h3>
                 <div className="mt-3 space-y-1 text-small text-slate">
@@ -136,11 +139,8 @@ function Programs() {
                   ))}
                 </div>
                 <p className="mt-4 flex-1 text-[15px] leading-6 text-slate">{description}</p>
-                <span className="mt-6 inline-flex items-center gap-2 text-small font-semibold text-navy">
-                  View Program
-                  <ArrowRight className="h-4 w-4 transition-transform duration-300 ease-brand group-hover:translate-x-1" aria-hidden="true" />
-                </span>
-              </Link>
+                <ProgramCardActions to={to} title={title} slug={slug} interestForm={interestForm} className="mt-6" />
+              </div>
             </li>
           ))}
         </ul>

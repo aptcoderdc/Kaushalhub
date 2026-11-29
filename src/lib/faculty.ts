@@ -19,7 +19,7 @@ export type FacultyMember = {
 export const facultyMembers: FacultyMember[] = [
   {
     name: "Ankit Saxena",
-    designation: "VP and Head of Investments, FITT IIT Delhi",
+    designation: "VP and Head of Investments, FITT, IIT Delhi",
     photo: "/faculty/ankit-saxena.webp",
     linkedinUrl: "https://www.linkedin.com/in/ankitsaxena771/",
     shortBio:
@@ -30,7 +30,7 @@ export const facultyMembers: FacultyMember[] = [
   },
   {
     name: "Ashutosh Pastor",
-    designation: "Vice President – Incubation, FITT IIT Delhi",
+    designation: "Vice President – Incubation, FITT, IIT Delhi",
     photo: "/faculty/ashutosh-pastor.webp",
     linkedinUrl: "https://www.linkedin.com/in/ashutoshpastor/",
     shortBio:

@@ -20,10 +20,14 @@ const icons: Record<string, LucideIcon> = {
  * stated eligibility. Only the icon is presentational.
  */
 export const supportingPrograms = programs.map((program) => ({
+  slug: program.slug,
   to: program.path,
+  interestForm: program.interestForm,
   title: program.title,
   description: program.description,
   eligibility: program.metadata.find((item) => item.label === "Eligibility")?.value ?? "",
+  audience: program.menuAudience,
+  enrolling: Boolean(program.enrolling),
   metadata: program.metadata,
   icon: icons[program.slug] ?? Sparkles,
 }));

@@ -113,7 +113,7 @@ function About() {
 
       {/* Supporters */}
       <Section tint>
-        <SectionHeader title="Backed & Supported By" />
+        <SectionHeader title="Our Ecosystem Partners" />
         <ul className="mt-8 grid grid-cols-2 items-stretch gap-4 md:grid-cols-3 lg:grid-cols-4">
           {organisationLogos.map(({ name, src }) => (
             <li

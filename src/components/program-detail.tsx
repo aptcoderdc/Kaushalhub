@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import {
   ArrowLeft,
+  ArrowUpRight,
   BadgeCheck,
   CalendarDays,
   Check,
@@ -19,13 +20,24 @@ import {
   Users,
   type LucideIcon,
 } from "lucide-react";
-import { ButtonLink, Section, SectionHeader, cardSurface } from "@/components/site";
+import { ButtonLink, EnrollingBadge, Section, SectionHeader, cardSurface } from "@/components/site";
 import { FacultySection } from "@/components/faculty-section";
-import type { Program, ProgramSection } from "@/lib/programs";
+import { useExpressInterest } from "@/components/express-interest";
+import { FITT_LOCATION_NAME, FITT_LOCATION_URL, type Program, type ProgramSection, type ProgramTopic } from "@/lib/programs";
 import { publicAsset } from "@/lib/public-asset";
 import { cn } from "@/lib/utils";
 
-const CAMPUS_IMAGE = publicAsset("/images/fitt-iit-delhi-campus.webp");
+/**
+ * FITT, IIT Delhi campus photo with the FITT badge, used by programs without their own hero image.
+ * Web-sized JPEG of public/images/FITT.png (the original is kept next to it).
+ */
+const CAMPUS_IMAGE = publicAsset("/images/FITT.jpg");
+const DEFAULT_HERO_IMAGE = {
+  src: "/images/FITT.jpg",
+  alt: "FITT, IIT Delhi building with the FITT logo",
+  width: 1400,
+  height: 1045,
+};
 /** Facts up to this many characters count as "short" for the compact phone layout. */
 const SHORT_FACT = 14;
 
@@ -53,6 +65,12 @@ const detailIcons: Record<string, LucideIcon> = {
 
 const topicIcons: LucideIcon[] = [Lightbulb, Target, Users, Rocket, Sparkles, BadgeCheck];
 const audienceIcons: LucideIcon[] = [GraduationCap, Laptop, Rocket, UserRound];
+const namedAudienceIcons: Record<NonNullable<ProgramTopic["icon"]>, LucideIcon> = {
+  student: GraduationCap,
+  developer: Laptop,
+  venture: Rocket,
+  person: UserRound,
+};
 
 export function ProgramDetail({ program }: { program: Program }) {
   // Faculty follows the "Who is this program for" section, or closes the content if there is none.
@@ -61,7 +79,8 @@ export function ProgramDetail({ program }: { program: Program }) {
   const nextSection = program.sections[facultyIndex];
   const eligibility = program.details.find((detail) => detail.label === "Eligibility")?.value;
   const compact = Boolean(program.compactMobile);
-  const heroImage = program.heroImage;
+  const expressInterest = useExpressInterest();
+  const heroImage = program.heroImage ?? DEFAULT_HERO_IMAGE;
   // Short facts sit two (or three) to a row on compact phones; longer ones take a full row.
   const shortFacts = program.details.filter((detail) => detail.value.length <= SHORT_FACT).length;
   const shortFactSpan = shortFacts % 3 === 0 ? "col-span-2" : "col-span-3";
@@ -86,11 +105,16 @@ export function ProgramDetail({ program }: { program: Program }) {
           {/* Compact pages flatten the text column on phones so the image can sit right after the heading. */}
           <div className={cn("mt-6 grid items-center lg:grid-cols-12 lg:gap-14", compact ? "gap-0 sm:gap-10" : "gap-10")}>
             <div className={cn("lg:col-span-7", compact && "max-sm:contents")}>
-              {eligibility && (
-                <p className="kh-rise inline-flex items-center gap-2 rounded-full border border-saffron/30 bg-card px-3 py-1 text-[13px] font-semibold text-saffron-ink shadow-card [--kh-delay:40ms]">
-                  <Users className="h-3.5 w-3.5" aria-hidden="true" />
-                  {eligibility}
-                </p>
+              {(eligibility || program.enrolling) && (
+                <div className="kh-rise flex flex-wrap items-center gap-2 [--kh-delay:40ms]">
+                  {program.enrolling && <EnrollingBadge />}
+                  {eligibility && (
+                    <p className="inline-flex items-center gap-2 rounded-full border border-saffron/30 bg-card px-3 py-1 text-[13px] font-semibold text-saffron-ink shadow-card">
+                      <Users className="h-3.5 w-3.5" aria-hidden="true" />
+                      {eligibility}
+                    </p>
+                  )}
+                </div>
               )}
               <h1 className={cn("h1 kh-rise mt-5 text-balance [--kh-delay:90ms]", compact && "max-sm:mt-4 max-sm:text-[32px] max-sm:leading-[38px]")}>{program.title}</h1>
               <p className={cn("kh-rise mt-5 font-serif text-[22px] leading-8 text-navy [--kh-delay:150ms] md:text-[26px] md:leading-9", compact && "max-sm:mt-3 max-sm:text-[19px] max-sm:leading-7")}>
@@ -102,33 +126,32 @@ export function ProgramDetail({ program }: { program: Program }) {
                 {program.heroNotice}
               </p>
               <div className={cn("kh-rise mt-8 flex flex-col gap-3 [--kh-delay:320ms] sm:flex-row", compact && "max-sm:order-2 max-sm:mt-6")}>
-                <ButtonLink to="/contact" search={{ interest: program.slug }}>Get in Touch</ButtonLink>
-                <ButtonLink to="/programs" variant="secondary">Explore all programs</ButtonLink>
+                {program.interestForm ? (
+                  <>
+                    <ButtonLink to="/contact" search={{ interest: program.slug }} onClick={expressInterest(program.slug)}>Express Interest</ButtonLink>
+                    <ButtonLink to="/contact" search={{ interest: program.slug }} variant="secondary">Get in Touch</ButtonLink>
+                  </>
+                ) : (
+                  <>
+                    <ButtonLink to="/contact" search={{ interest: program.slug }}>Get in Touch</ButtonLink>
+                    <ButtonLink to="/programs" variant="secondary">Explore all programs</ButtonLink>
+                  </>
+                )}
               </div>
             </div>
             <figure className={cn("kh-rise-card relative [--kh-delay:220ms] lg:col-span-5", compact && "max-sm:order-1 max-sm:mt-6")}>
               <div aria-hidden="true" className="absolute -bottom-3 -right-3 hidden h-full w-full rounded-3xl border border-saffron/40 bg-saffron/10 sm:block" />
-              {heroImage ? (
-                // Shown at its own 960×717 ratio so the logos along the bottom are never cropped.
-                <img
-                  src={publicAsset(heroImage.src)}
-                  alt={heroImage.alt}
-                  width={heroImage.width}
-                  height={heroImage.height}
-                  fetchPriority="high"
-                  decoding="async"
-                  style={{ aspectRatio: `${heroImage.width} / ${heroImage.height}` }}
-                  className="relative w-full rounded-2xl object-cover shadow-float sm:rounded-3xl"
-                />
-              ) : (
-                <img
-                  src={CAMPUS_IMAGE}
-                  alt="The Foundation for Innovation and Technology Transfer building at IIT Delhi"
-                  width={1474}
-                  height={1100}
-                  className="relative aspect-[4/3] w-full rounded-3xl object-cover object-left-bottom shadow-float"
-                />
-              )}
+              {/* Shown at its own ratio so the logos along the bottom are never cropped. */}
+              <img
+                src={publicAsset(heroImage.src)}
+                alt={heroImage.alt}
+                width={heroImage.width}
+                height={heroImage.height}
+                fetchPriority="high"
+                decoding="async"
+                style={{ aspectRatio: `${heroImage.width} / ${heroImage.height}` }}
+                className="relative w-full rounded-2xl object-cover shadow-float sm:rounded-3xl"
+              />
             </figure>
           </div>
 
@@ -156,7 +179,7 @@ export function ProgramDetail({ program }: { program: Program }) {
                   <Icon className="mt-0.5 h-5 w-5 shrink-0 text-saffron-ink" strokeWidth={1.75} aria-hidden="true" />
                   <div className="min-w-0">
                     <dt className="eyebrow !text-[11px]">{label}</dt>
-                    <dd className="mt-1.5 font-serif text-[17px] leading-6 text-navy">{value}</dd>
+                    <dd className="mt-1.5 font-serif text-[17px] leading-6 text-navy"><PlaceValue value={value} /></dd>
                   </div>
                 </div>
               );
@@ -187,9 +210,24 @@ export function ProgramDetail({ program }: { program: Program }) {
             <div className="relative mx-auto max-w-2xl">
               <p className="eyebrow !text-saffron">HAVE A QUESTION?</p>
               <p className="mt-4 font-serif text-[20px] leading-8 text-primary-foreground md:text-[24px] md:leading-9">{program.finalNotice}</p>
+              {program.feeNotice && (
+                <p className="mx-auto mt-4 flex w-fit items-start gap-2 text-left text-small text-primary-foreground/80">
+                  <Info className="mt-0.5 h-4 w-4 shrink-0 text-saffron" aria-hidden="true" />
+                  {program.feeNotice}
+                </p>
+              )}
               <div className="mt-7 flex flex-col justify-center gap-3 sm:flex-row">
-                <ButtonLink to="/contact" search={{ interest: program.slug }}>Get in Touch</ButtonLink>
-                <ButtonLink to="/programs" variant="inverse">Explore all programs</ButtonLink>
+                {program.interestForm ? (
+                  <>
+                    <ButtonLink to="/contact" search={{ interest: program.slug }} onClick={expressInterest(program.slug)}>Express Interest</ButtonLink>
+                    <ButtonLink to="/contact" search={{ interest: program.slug }} variant="inverse">Get in Touch</ButtonLink>
+                  </>
+                ) : (
+                  <>
+                    <ButtonLink to="/contact" search={{ interest: program.slug }}>Get in Touch</ButtonLink>
+                    <ButtonLink to="/programs" variant="inverse">Explore all programs</ButtonLink>
+                  </>
+                )}
               </div>
             </div>
           </div>
@@ -204,6 +242,23 @@ function IconTile({ icon: Icon, className }: { icon: LucideIcon; className?: str
     <span aria-hidden="true" className={cn("grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-tint text-navy transition-colors duration-300 group-hover:bg-navy group-hover:text-primary-foreground", className)}>
       <Icon className="h-6 w-6" strokeWidth={1.5} />
     </span>
+  );
+}
+
+/** A fact value; the FITT, IIT Delhi campus links to its Google listing (opens in a new tab). */
+function PlaceValue({ value }: { value: string }) {
+  if (value !== FITT_LOCATION_NAME) return <>{value}</>;
+  return (
+    <a
+      href={FITT_LOCATION_URL}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="group/place inline-flex items-center gap-1 rounded-sm underline decoration-saffron/60 decoration-1 underline-offset-4 outline-none transition-colors hover:text-ink hover:decoration-saffron focus-visible:ring-2 focus-visible:ring-navy"
+    >
+      {value}
+      <ArrowUpRight className="h-3.5 w-3.5 shrink-0 text-saffron-ink transition-transform duration-300 ease-brand group-hover/place:-translate-y-0.5 group-hover/place:translate-x-0.5" aria-hidden="true" />
+      <span className="sr-only"> (location, opens in a new tab)</span>
+    </a>
   );
 }
 
@@ -273,10 +328,10 @@ function ProgramContentSection({ section, compact }: { section: ProgramSection; 
           </div>
           <div className="lg:col-span-5">
             <div className="flex items-center gap-4 rounded-2xl border border-primary-foreground/15 bg-primary-foreground/[0.06] p-5 backdrop-blur">
-              <img src={CAMPUS_IMAGE} alt="FITT, IIT Delhi campus" aria-hidden="true" width={96} height={72} loading="lazy" className="h-16 w-20 shrink-0 rounded-xl object-cover" />
+              <img src={CAMPUS_IMAGE} alt="" aria-hidden="true" width={96} height={72} loading="lazy" className="h-16 w-20 shrink-0 rounded-xl object-cover object-top" />
               <div>
                 <p className="flex items-center gap-1.5 text-[12px] font-semibold uppercase tracking-[0.12em] text-saffron">
-                  <Landmark className="h-3.5 w-3.5" aria-hidden="true" /> IIT Delhi
+                  <Landmark className="h-3.5 w-3.5" aria-hidden="true" /> FITT, IIT Delhi
                 </p>
                 <p className="mt-1 font-serif text-[18px] leading-6 text-primary-foreground">In-person campus experience</p>
               </div>
@@ -302,10 +357,10 @@ function ProgramContentSection({ section, compact }: { section: ProgramSection; 
         )}
         {section.body && section.groups && <p className="mt-5 max-w-3xl text-slate">{section.body}</p>}
         {section.groups && (
-          <div className={cn("mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3", compact && compactList)}>
+          <div className={cn("mt-10 grid gap-5 sm:grid-cols-2", section.groups.length !== 2 && "lg:grid-cols-3", compact && compactList)}>
             {section.groups.map((group, i) => (
               <article key={group.title} className={cn(cardSurface, "group p-6 hover:-translate-y-1 motion-reduce:hover:translate-y-0 md:p-7", compact && cn(compactListItem, "max-sm:flex max-sm:gap-4 max-sm:p-5"))}>
-                <IconTile icon={audienceIcons[i % audienceIcons.length] ?? Users} className={cn(compact && "max-sm:h-10 max-sm:w-10")} />
+                <IconTile icon={(group.icon && namedAudienceIcons[group.icon]) ?? audienceIcons[i % audienceIcons.length] ?? Users} className={cn(compact && "max-sm:h-10 max-sm:w-10")} />
                 <div>
                   <h3 className={cn("h4 mt-5 font-serif text-navy", compact && "max-sm:mt-0.5")}>{group.title}</h3>
                   <p className="mt-2 text-[15px] leading-6 text-slate">{group.description}</p>
@@ -376,7 +431,7 @@ function ProgramContentSection({ section, compact }: { section: ProgramSection; 
               <span aria-hidden="true" className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-tint text-navy">
                 <MapPin className="h-[18px] w-[18px]" strokeWidth={1.75} />
               </span>
-              <span className="pt-1.5 text-ink">{detail}</span>
+              <span className="pt-1.5 text-ink"><PlaceValue value={detail} /></span>
             </li>
           ))}
         </ul>

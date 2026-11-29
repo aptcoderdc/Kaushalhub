@@ -15,7 +15,7 @@ function Done({ title, text }: { title: string; text: string }) {
 const NOT_CONNECTED =
   "Online submissions are not connected yet, so your details have not been sent or stored. The form is ready; it still needs a configured destination before launch. Please check back soon.";
 
-function Consent({ label }: { label: string }) {
+export function Consent({ label }: { label: string }) {
   return (
     <label className="flex items-start gap-3 md:col-span-2">
       <input
@@ -358,8 +358,8 @@ export function EnquiryForm() {
 ------------------------------------------------------- */
 
 export const interestPrograms = [
-  "Entrepreneurship for School Students",
-  "Entrepreneurship for Undergraduate Students",
+  "Junior Founders Program",
+  "Young Founders Program",
   "AI & Future Skills",
   "Generative AI in Action with Microsoft Intelligent Tools",
   "Experience to Enterprise",
