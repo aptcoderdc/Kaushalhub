@@ -3,8 +3,9 @@
  *
  * Kaushal Hub website forms → Google Sheet + emails.
  *
- * Receives the Contact and Join the Community forms from kaushalhub.in, then:
- *   1. saves each submission as a row ("Contact" and "Community" tabs, with a Status column),
+ * Receives the Contact, Join the Community and course Express Interest forms from kaushalhub.in, then:
+ *   1. saves each submission as a row: "Contact", "Community", and one tab per course for
+ *      Express Interest ("Microsoft AI Course", "Young Founders Program"), each with a Status column,
  *   2. emails the person a confirmation of what they asked (BCC to the sales address, if set),
  *   3. emails the team that a new submission needs attention.
  *
@@ -89,7 +90,67 @@ const FORMS = {
       ["contributionOrGain", "What you'd like to contribute or gain"],
     ],
   },
+
+  /* Express Interest: one tab per course (the website sends formType "interest" + programSlug). */
+  "interest:generative-ai-in-action": interestForm({
+    sheet: "Microsoft AI Course",
+    program: "Generative AI in Action with Microsoft Intelligent Tools",
+    extraColumns: [
+      ["rollNumber", "Roll / enrolment no."],
+      ["aiExperience", "Experience with AI tools"],
+    ],
+    extraRequired: ["rollNumber"],
+    note: "For the program fee and dates, please contact your institution.",
+  }),
+  "interest:entrepreneurship-for-undergraduates": interestForm({
+    sheet: "Young Founders Program",
+    program: "Young Founders Program",
+    extraColumns: [
+      ["ventureStage", "Stage of idea"],
+      ["ideaSummary", "About the idea"],
+    ],
+  }),
 };
+
+/** Shared shape of a course's Express Interest tab, plus that course's own questions. */
+function interestForm({ sheet, program, extraColumns, extraRequired = [], note }) {
+  return {
+    sheet,
+    program,
+    label: `expression of interest in the ${program}`,
+    columns: [
+      ["submittedAt", "Submitted at (IST)"],
+      ["status", "Status"],
+      ["name", "Full name"],
+      ["email", "Email"],
+      ["phone", "Phone / WhatsApp"],
+      ["college", "College / university"],
+      ["course", "Course"],
+      ["yearOfStudy", "Year of study"],
+      ["city", "City"],
+      ...extraColumns,
+      ["question", "Question"],
+      ["consent", "Consented to contact"],
+      ["source", "Source (link tag)"],
+      ["page", "Sent from page"],
+    ],
+    required: ["name", "email", "phone", "college", "course", "yearOfStudy", "consent", ...extraRequired],
+    teamSubject: (p) => `New interest: ${program} – ${p.name}${p.college ? ` (${p.college})` : ""}`,
+    personSubject: () => `Thank you for your interest – ${program}`,
+    personIntro: () =>
+      `Thank you for your interest in the <b>${esc(program)}</b>. We've received your details, and a member of our team will get in touch with the next steps, including dates and how to join.${note ? ` ${esc(note)}` : ""}`,
+    personSummary: [
+      ["program", "Program"],
+      ["phone", "Phone / WhatsApp"],
+      ["college", "College / university"],
+      ["course", "Course"],
+      ["yearOfStudy", "Year of study"],
+      ["city", "City"],
+      ...extraColumns,
+      ["question", "Your question"],
+    ],
+  };
+}
 
 /* ------------------------------------------------------------------ setup & web app */
 
@@ -109,7 +170,8 @@ function doGet() {
 function doPost(e) {
   try {
     const params = (e && e.parameter) || {};
-    const kind = String(params.formType || "");
+    const formType = String(params.formType || "");
+    const kind = formType === "interest" ? `interest:${String(params.programSlug || "")}` : formType;
     const form = FORMS[kind];
     if (!form) return json({ ok: false, error: "Unknown form." });
 
@@ -121,14 +183,25 @@ function doPost(e) {
     if (missing.length) return json({ ok: false, error: `Missing: ${missing.join(", ")}` });
     if (!isEmail(p.email)) return json({ ok: false, error: "Invalid email address." });
     if (p.linkedin && !/^https?:\/\//i.test(p.linkedin)) return json({ ok: false, error: "Invalid LinkedIn URL." });
+    if (p.phone) {
+      const digits = mobileDigits(p.phone);
+      if (!digits) return json({ ok: false, error: "Invalid phone number: enter a 10-digit mobile number." });
+      p.phone = `+91 ${digits.slice(0, 5)} ${digits.slice(5)}`;
+    }
 
     const cache = CacheService.getScriptCache();
-    const duplicateKey = `${kind}:${p.email.toLowerCase()}:${(p.message || p.interest || "").slice(0, 60)}`;
+    const duplicateKey = `${kind}:${p.email.toLowerCase()}:${(p.message || p.interest || p.course || "").slice(0, 60)}`;
     if (cache.get(duplicateKey)) return json({ ok: true });
 
+    if (form.program) p.program = form.program; // the course name comes from the script, not the browser
     p.submittedAt = Utilities.formatDate(new Date(), TIME_ZONE, "yyyy-MM-dd HH:mm:ss");
     p.status = "New";
-    if (kind === "community") p.consent = p.consent ? "Yes" : "No";
+    if (kind === "community" || formType === "interest") p.consent = p.consent ? "Yes" : "No";
+    // Link tags from shared links (e.g. ?ref=abc-college), in one readable column.
+    p.source = ["ref", "utm_source", "utm_medium", "utm_campaign"]
+      .filter((key) => p[key])
+      .map((key) => `${key}: ${p[key]}`)
+      .join(" · ");
 
     const lock = LockService.getScriptLock();
     lock.waitLock(20000);
@@ -432,7 +505,17 @@ function firstEmail(value) {
 }
 
 function isEmail(value) {
-  return /^[^\s@,;]+@[^\s@,;]+\.[^\s@,;]+$/.test(String(value || ""));
+  return /^[^\s@,;]+@[^\s@,;]+\.[a-z]{2,}$/i.test(String(value || ""));
+}
+
+/** An Indian mobile number as its 10 digits (accepts spaces, dashes, 0 or +91 prefix), or null. Same rule as the website. */
+function mobileDigits(value) {
+  let digits = String(value || "").replace(/[\s\-()]/g, "");
+  if (!/^\+?\d+$/.test(digits)) return null;
+  digits = digits.replace(/^\+/, "");
+  if (digits.length === 12 && digits.startsWith("91")) digits = digits.slice(2);
+  else if (digits.length === 11 && digits.startsWith("0")) digits = digits.slice(1);
+  return /^[6-9]\d{9}$/.test(digits) ? digits : null;
 }
 
 function yes(value) {

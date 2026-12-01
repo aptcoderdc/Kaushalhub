@@ -60,7 +60,7 @@ const contactLink =
 
 function ContactCard({ icon: Icon, children }: { icon: LucideIcon; children: React.ReactNode }) {
   return (
-    <section className={cn(cardSurface, "group flex gap-4 p-5 md:p-6")}>
+    <section className={cn(cardSurface, "group flex gap-4 p-5 md:p-6 lg:items-center")}>
       <span aria-hidden="true" className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-tint text-navy transition-colors duration-300 group-hover:bg-navy group-hover:text-primary-foreground">
         <Icon className="h-6 w-6" strokeWidth={1.5} />
       </span>
@@ -101,9 +101,10 @@ function Contact() {
       </section>
 
       <Section tint className="!pt-10 md:!pt-14">
-        <div className="grid items-start gap-8 lg:grid-cols-12 lg:gap-10">
+        {/* On laptops the four detail boxes share the form's height equally, so both columns end level. */}
+        <div className="grid items-start gap-8 lg:grid-cols-12 lg:items-stretch lg:gap-10">
           {/* Contact details */}
-          <div className="grid gap-4 lg:col-span-5">
+          <div className="grid gap-4 lg:col-span-5 lg:auto-rows-fr">
             <ContactCard icon={MapPin}>
               <h2 id="visit-us-heading" className="h4 font-serif text-navy">Visit Us</h2>
               <address className="mt-2 not-italic leading-7 text-slate">
@@ -130,7 +131,7 @@ function Contact() {
               </a>
             </ContactCard>
 
-            <section className="kh-surface-navy relative overflow-hidden rounded-2xl bg-navy p-6 text-primary-foreground shadow-lift">
+            <section className="kh-surface-navy relative flex flex-col justify-center overflow-hidden rounded-2xl bg-navy p-6 text-primary-foreground shadow-lift">
               <h2 className="font-serif text-[22px] leading-8 !text-primary-foreground">Connect with Kaushal Hub</h2>
               <ul className="mt-4 flex flex-wrap gap-x-5 gap-y-3">
                 {socialProfiles.map(({ name, Icon, url }) => {
@@ -171,7 +172,7 @@ function Contact() {
 
           {/* Enquiry form */}
           <div className="lg:col-span-7">
-            <div className={cn(cardSurface, "p-6 hover:shadow-card md:p-9")}>
+            <div className={cn(cardSurface, "p-6 hover:shadow-card md:p-9 lg:h-full")}>
               <div className="flex items-start gap-4">
                 <span aria-hidden="true" className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-navy text-primary-foreground shadow-card">
                   <MessageSquareText className="h-6 w-6" strokeWidth={1.5} />

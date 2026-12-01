@@ -2,6 +2,7 @@ import { Link } from "@tanstack/react-router";
 import {
   ArrowLeft,
   ArrowUpRight,
+  Award,
   BadgeCheck,
   CalendarDays,
   Check,
@@ -39,7 +40,7 @@ const DEFAULT_HERO_IMAGE = {
   height: 1045,
 };
 /** Facts up to this many characters count as "short" for the compact phone layout. */
-const SHORT_FACT = 14;
+const SHORT_FACT = 16;
 
 /** Background used by each content section, so the faculty section can avoid matching its neighbour. */
 const sectionTone: Record<ProgramSection["kind"], "tint" | "white" | "default"> = {
@@ -61,6 +62,7 @@ const detailIcons: Record<string, LucideIcon> = {
   "Campus immersion": Landmark,
   Location: MapPin,
   Date: CalendarDays,
+  Certificate: Award,
 };
 
 const topicIcons: LucideIcon[] = [Lightbulb, Target, Users, Rocket, Sparkles, BadgeCheck];
@@ -161,7 +163,8 @@ export function ProgramDetail({ program }: { program: Program }) {
               "kh-rise mt-12 grid gap-px overflow-hidden rounded-2xl border border-border/80 bg-border/70 shadow-lift [--kh-delay:380ms] sm:grid-cols-2",
               // Compact phones: short facts share a row as small tiles, long ones get the full width.
               compact ? "max-sm:mt-8 grid-cols-6" : "grid-cols-1",
-              program.details.length >= 5 ? "lg:grid-cols-5" : program.details.length === 4 ? "lg:grid-cols-4" : "lg:grid-cols-3",
+              // Six facts read best as two rows of three; five or four fit one row.
+              program.details.length === 5 ? "lg:grid-cols-5" : program.details.length === 4 ? "lg:grid-cols-4" : "lg:grid-cols-3",
             )}
           >
             {program.details.map(({ label, value }, i) => {
@@ -347,7 +350,7 @@ function ProgramContentSection({ section, compact }: { section: ProgramSection; 
       <Section className={cn(compact && compactPad)}>
         <SectionHeader eyebrow="Audience" title={section.title} />
         {section.body && !section.groups && (
-          <div className="relative mt-8 max-w-4xl overflow-hidden rounded-2xl border border-border/80 bg-card p-7 shadow-card md:p-9">
+          <div className="relative mt-8 overflow-hidden rounded-2xl border border-border/80 bg-card p-7 shadow-card md:p-9">
             <span aria-hidden="true" className="absolute inset-y-0 left-0 w-1 bg-gradient-to-b from-saffron to-saffron/30" />
             <div className="flex flex-col gap-5 sm:flex-row sm:items-start">
               <IconTile icon={UserRound} className="bg-navy text-primary-foreground" />

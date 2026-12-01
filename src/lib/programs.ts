@@ -176,10 +176,11 @@ export const programs: Program[] = [
       "A practical introduction to identifying opportunities, testing ideas and exploring the process of building a venture.",
     details: [
       { label: "Duration", value: "6 weeks" },
-      { label: "Program fee", value: "₹19,999" },
+      { label: "Program fee", value: "₹29,999" },
       { label: "Eligibility", value: "Undergraduate students" },
       { label: "Format", value: "Online learning with campus immersion" },
       { label: "Campus immersion", value: "FITT, IIT Delhi" },
+      { label: "Certificate", value: "Joint certificate from FITT, IIT Delhi & Kaushal Hub" },
     ],
     heroNotice: "Discover what you will learn in this program.",
     sections: [
@@ -310,6 +311,7 @@ export const programs: Program[] = [
         value:
           "Generative AI, Microsoft AI tools, AI-assisted development and Responsible AI",
       },
+      { label: "Certificate", value: "Joint certificate from Microsoft Elevate & FITT, IIT Delhi" },
     ],
     heroNotice: "Explore the learning journey, program format and key outcomes.",
     sections: [

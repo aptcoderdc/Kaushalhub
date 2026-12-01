@@ -20,16 +20,55 @@ export const FORMS_ENDPOINT: string =
 export type FormKind = "contact" | "community" | "interest";
 
 /**
- * Forms whose Apps Script handling is live. Express Interest stays off until the script has
- * its "Course Interest" tab and is redeployed; until then that form says it isn't switched on.
+ * Forms whose Apps Script handling is live. Set one to false to take that form offline (it then
+ * says submissions aren't switched on). Express Interest needs the script version with the
+ * per-course tabs ("Microsoft AI Course", "Young Founders Program") deployed.
  */
-const BACKEND_READY: Record<FormKind, boolean> = { contact: true, community: true, interest: false };
+const BACKEND_READY: Record<FormKind, boolean> = { contact: true, community: true, interest: true };
 
 /** Hidden field only bots fill in. Named like a real field so they take the bait. */
 export const HONEYPOT_FIELD = "company_website";
 /** A person needs at least this long to fill in a form; anything faster is treated as a bot. */
 const MIN_FILL_MS = 2000;
 const MAX_FIELD_LENGTH = 5000;
+
+/** name@domain.tld: stricter than the browser's own check, which accepts "name@domain". */
+export function isValidEmail(value: string) {
+  return /^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(value.trim());
+}
+
+/**
+ * An Indian mobile number as its 10 digits, or null. Accepts spaces, dashes, a leading 0 or
+ * +91 / 91, e.g. "+91 98765 43210", "098765-43210", "9876543210".
+ */
+export function mobileDigits(value: string) {
+  let digits = value.replace(/[\s\-()]/g, "");
+  if (!/^\+?\d+$/.test(digits)) return null;
+  digits = digits.replace(/^\+/, "");
+  if (digits.length === 12 && digits.startsWith("91")) digits = digits.slice(2);
+  else if (digits.length === 11 && digits.startsWith("0")) digits = digits.slice(1);
+  return /^[6-9]\d{9}$/.test(digits) ? digits : null;
+}
+
+/**
+ * Marks email and phone fields that look wrong, so the browser's own "please fix this" bubble
+ * stops the submission and points at the field. Returns false if anything is invalid.
+ */
+export function checkContactFields(form: HTMLFormElement) {
+  for (const field of Array.from(form.querySelectorAll<HTMLInputElement>('input[type="email"], input[type="tel"]'))) {
+    field.setCustomValidity(contactFieldError(field.type, field.value));
+  }
+  return form.checkValidity();
+}
+
+/** The warning for an email or phone value, or "" when it's fine (or still empty). */
+export function contactFieldError(type: string, value: string) {
+  const trimmed = value.trim();
+  if (!trimmed) return "";
+  if (type === "email") return isValidEmail(trimmed) ? "" : "Please enter a valid email address, e.g. name@example.com.";
+  if (type === "tel") return mobileDigits(trimmed) ? "" : "Please enter a valid 10-digit mobile number.";
+  return "";
+}
 
 export class FormNotConnectedError extends Error {
   constructor() {
@@ -54,7 +93,10 @@ export async function submitForm(kind: FormKind, form: HTMLFormElement, startedA
   body.set("page", window.location.pathname + window.location.search);
   for (const [name, value] of data) {
     if (name === HONEYPOT_FIELD || typeof value !== "string") continue;
-    body.append(name, value.trim().slice(0, MAX_FIELD_LENGTH));
+    // Phone numbers are sent in one consistent format: +91 98765 43210.
+    const digits = name === "phone" ? mobileDigits(value) : null;
+    const clean = digits ? `+91 ${digits.slice(0, 5)} ${digits.slice(5)}` : value.trim();
+    body.append(name, clean.slice(0, MAX_FIELD_LENGTH));
   }
 
   const response = await fetch(FORMS_ENDPOINT, { method: "POST", body });

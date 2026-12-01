@@ -1,5 +1,5 @@
 import { useRef, useState, type FormEvent } from "react";
-import { HONEYPOT_FIELD, FormNotConnectedError, submitForm, type FormKind } from "@/lib/forms";
+import { HONEYPOT_FIELD, FormNotConnectedError, checkContactFields, submitForm, type FormKind } from "@/lib/forms";
 
 export type FormStatus = "idle" | "sending" | "sent" | "error" | "not-connected";
 
@@ -11,7 +11,9 @@ export function useFormSubmit(kind: FormKind) {
   const onSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const form = event.currentTarget;
-    if (status === "sending" || !form.reportValidity()) return;
+    if (status === "sending") return;
+    checkContactFields(form);
+    if (!form.reportValidity()) return;
     setStatus("sending");
     try {
       await submitForm(kind, form, startedAt.current);

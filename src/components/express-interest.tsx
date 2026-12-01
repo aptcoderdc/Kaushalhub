@@ -153,9 +153,16 @@ function InterestForm({ program, source, onDone }: { program: Program; source: R
       <Field label="Email address" name="email" type="email" required autoComplete="email" />
       <Field label="Phone / WhatsApp number" name="phone" type="tel" required autoComplete="tel" />
       <Field label="City (optional)" name="city" autoComplete="address-level2" />
-      <div className="md:col-span-2">
-        <Field label="College / university" name="college" required autoComplete="organization" />
-      </div>
+      {program.interestForm === "developer" ? (
+        <>
+          <Field label="College / university" name="college" required autoComplete="organization" />
+          <Field label="Roll / enrolment no." name="rollNumber" required />
+        </>
+      ) : (
+        <div className="md:col-span-2">
+          <Field label="College / university" name="college" required autoComplete="organization" />
+        </div>
+      )}
       <Field
         label="Course"
         name="course"

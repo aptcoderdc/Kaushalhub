@@ -1,6 +1,7 @@
 import { Link, useRouterState } from "@tanstack/react-router";
-import { useEffect, useRef, useState, type CSSProperties, type ReactNode, type ComponentProps, type MouseEvent } from "react";
-import { ChevronDown, Menu, X, Check, ArrowRight, ArrowUpRight, Facebook, Instagram, Linkedin, Sparkles, Youtube } from "lucide-react";
+import { useEffect, useId, useRef, useState, type CSSProperties, type ReactNode, type ComponentProps, type MouseEvent } from "react";
+import { AlertCircle, ChevronDown, Menu, X, Check, ArrowRight, ArrowUpRight, Facebook, Instagram, Linkedin, Sparkles, Youtube } from "lucide-react";
+import { contactFieldError } from "@/lib/forms";
 import { cn } from "@/lib/utils";
 import { publicAsset } from "@/lib/public-asset";
 import { brandLogos } from "@/lib/brand";
@@ -662,8 +663,52 @@ export function Field({ label, name, type = "text", required, as, options, place
       <span className="text-small font-medium text-ink">{label}{required && " *"}</span>
       {as === "textarea" ? <textarea name={name} required={required} rows={4} placeholder={placeholder} className={inputCls} />
         : as === "select" ? <select name={name} required={required} className={inputCls} defaultValue=""><option value="" disabled>Select</option>{options?.map((o) => <option key={o}>{o}</option>)}</select>
+        : type === "email" || type === "tel" ? <ContactInput name={name} type={type} required={required} placeholder={placeholder} autoComplete={autoComplete} />
         : <input name={name} type={type} required={required} placeholder={placeholder} min={min} autoComplete={autoComplete} className={inputCls} />}
     </label>
+  );
+}
+
+/**
+ * Email / phone input that shows its own warning under the box (red outline + message) when the
+ * value isn't a valid email or 10-digit mobile number. It checks when you leave the field and
+ * when the form is submitted, then re-checks as you type so the warning clears once it's fixed.
+ */
+function ContactInput({ name, type, required, placeholder, autoComplete }: { name: string; type: "email" | "tel"; required?: boolean | undefined; placeholder?: string | undefined; autoComplete?: string | undefined }) {
+  const [error, setError] = useState("");
+  const errorId = useId();
+  const check = (input: HTMLInputElement) => {
+    const message = contactFieldError(type, input.value);
+    input.setCustomValidity(message);
+    setError(message);
+  };
+  return (
+    <>
+      <input
+        name={name}
+        type={type}
+        required={required}
+        placeholder={placeholder ?? (type === "tel" ? "10-digit mobile number" : "name@example.com")}
+        autoComplete={autoComplete}
+        inputMode={type === "tel" ? "tel" : "email"}
+        maxLength={type === "tel" ? 16 : undefined}
+        aria-invalid={error ? true : undefined}
+        aria-describedby={error ? errorId : undefined}
+        onBlur={(event) => check(event.currentTarget)}
+        onInput={(event) => (error ? check(event.currentTarget) : event.currentTarget.setCustomValidity(""))}
+        onInvalid={(event) => {
+          const message = contactFieldError(type, event.currentTarget.value);
+          if (message) setError(message);
+        }}
+        className={cn(inputCls, error && "border-red-500 hover:border-red-500 focus:border-red-500 focus:shadow-[0_0_0_4px_rgb(239_68_68/12%)]")}
+      />
+      {error && (
+        <span id={errorId} role="alert" className="mt-1.5 flex items-start gap-1.5 text-[13px] font-medium leading-5 text-red-600">
+          <AlertCircle className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+          {error}
+        </span>
+      )}
+    </>
   );
 }
 
