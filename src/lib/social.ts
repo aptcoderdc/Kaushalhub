@@ -6,7 +6,7 @@ export const socialProfileUrls = {
 /**
  * SNN Eduworld's brands, shown quietly in the footer and listed in the Organization structured
  * data so search engines connect the sister sites. `url` is each site's own canonical address;
- * the current site (Kaushal Hub) has none, so it is shown as plain text, not a self-link.
+ * the current site (Kaushal Hub) has none and links to its own home page instead.
  */
 export const snnBrands: { name: string; url?: string }[] = [
   { name: "APTCODER", url: "https://aptcoder.com/" },

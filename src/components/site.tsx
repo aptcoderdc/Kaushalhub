@@ -558,7 +558,13 @@ export function Footer() {
                     {name}
                   </a>
                 ) : (
-                  <span>{name}</span>
+                  // This site's own brand goes to the home page, in the same tab.
+                  <Link
+                    to="/"
+                    className="rounded-sm underline-offset-4 transition-colors hover:text-primary-foreground hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-foreground focus-visible:ring-offset-2 focus-visible:ring-offset-brand-deep"
+                  >
+                    {name}
+                  </Link>
                 )}
               </span>
             ))}
