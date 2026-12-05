@@ -5,7 +5,7 @@ import { contactFieldError } from "@/lib/forms";
 import { cn } from "@/lib/utils";
 import { publicAsset } from "@/lib/public-asset";
 import { brandLogos } from "@/lib/brand";
-import { socialProfileUrls } from "@/lib/social";
+import { snnBrands, socialProfileUrls } from "@/lib/social";
 import { findProgram, type Program } from "@/lib/programs";
 import { featuredProgram, supportingPrograms } from "@/lib/program-nav";
 import { WhatsAppIcon, whatsappUrl } from "@/components/whatsapp-contact";
@@ -541,8 +541,28 @@ export function Footer() {
             </div>
           </div>
         </div>
-        <div className="mt-10 border-t border-primary-foreground/15 pt-5 text-small text-primary-foreground/65">
+        <div className="mt-10 flex flex-col gap-2 border-t border-primary-foreground/15 pt-5 text-small text-primary-foreground/65 sm:flex-row sm:items-center sm:justify-between sm:gap-6 md:pr-20">
           <span>© 2026 SNN Eduworld Pvt. Ltd.</span>
+          <p>
+            <span>SNN Eduworld Pvt. Ltd. brands: </span>
+            {snnBrands.map(({ name, url }, index) => (
+              <span key={name}>
+                {index > 0 && <span aria-hidden="true"> · </span>}
+                {url ? (
+                  <a
+                    href={url}
+                    target="_blank"
+                    rel="noopener"
+                    className="rounded-sm underline-offset-4 transition-colors hover:text-primary-foreground hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-foreground focus-visible:ring-offset-2 focus-visible:ring-offset-brand-deep"
+                  >
+                    {name}
+                  </a>
+                ) : (
+                  <span>{name}</span>
+                )}
+              </span>
+            ))}
+          </p>
         </div>
       </div>
     </footer>

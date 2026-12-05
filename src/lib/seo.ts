@@ -7,7 +7,7 @@ import {
   resourceCategories,
   type Resource,
 } from "@/lib/resources";
-import { socialProfileUrls } from "@/lib/social";
+import { snnBrands, socialProfileUrls } from "@/lib/social";
 
 /**
  * Search-engine metadata helpers. Everything here is invisible on the page and is built
@@ -73,7 +73,12 @@ export const organizationSchema: JsonLd = {
     postalCode: "201309",
     addressCountry: "IN",
   },
-  parentOrganization: { "@type": "Organization", name: "SNN Eduworld Pvt. Ltd." },
+  // The parent company and its other brands, so search engines link the sister sites together.
+  parentOrganization: {
+    "@type": "Organization",
+    name: "SNN Eduworld Pvt. Ltd.",
+    subOrganization: snnBrands.flatMap(({ name, url }) => (url ? [{ "@type": "Organization", name, url }] : [])),
+  },
   sameAs: Object.values(socialProfileUrls),
 };
 
@@ -232,6 +237,10 @@ export function llmsTxt() {
       "## Knowledge Library",
       link("Knowledge Library", "/resources", "Practical guides to validating ideas, customers, pricing, pilots and business decisions"),
       ...resources.map((resource) => link(resource.title, `/resources/${resource.slug}`, resource.summary)),
+    ].join("\n"),
+    [
+      "## Other SNN Eduworld brands",
+      ...snnBrands.flatMap(({ name, url }) => (url ? [`- [${name}](${url})`] : [])),
     ].join("\n"),
   ];
   return `${sections.join("\n\n")}\n`;
