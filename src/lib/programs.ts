@@ -176,7 +176,7 @@ export const programs: Program[] = [
       "A practical introduction to identifying opportunities, testing ideas and exploring the process of building a venture.",
     details: [
       { label: "Duration", value: "6 weeks" },
-      { label: "Program fee", value: "₹29,999" },
+      { label: "Program fee", value: "₹34,999" },
       { label: "Eligibility", value: "Undergraduate students" },
       { label: "Format", value: "Online learning with campus immersion" },
       { label: "Campus immersion", value: "FITT, IIT Delhi" },
