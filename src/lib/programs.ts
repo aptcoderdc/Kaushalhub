@@ -170,12 +170,12 @@ export const programs: Program[] = [
       "A practical introduction to identifying opportunities, testing ideas and exploring the process of building a venture.",
     metadata: [{ label: "Eligibility", value: "Undergraduate students" }],
     seoDescription:
-      "A six-week entrepreneurship program for undergraduate students interested in testing ideas and exploring venture building.",
+      "A 12-week entrepreneurship program for undergraduate students interested in testing ideas and exploring venture building.",
     subtitle: "Turn promising ideas into opportunities worth testing.",
     pageDescription:
       "A practical introduction to identifying opportunities, testing ideas and exploring the process of building a venture.",
     details: [
-      { label: "Duration", value: "6 weeks" },
+      { label: "Duration", value: "12 weeks" },
       { label: "Program fee", value: "₹34,999" },
       { label: "Eligibility", value: "Undergraduate students" },
       { label: "Format", value: "Online learning with campus immersion" },
@@ -228,34 +228,34 @@ export const programs: Program[] = [
           "This is a preliminary structure and should not be treated as a final or approved curriculum.",
         steps: [
           {
-            period: "Week 1",
+            period: "Weeks 1–2",
             title: "Problems and Opportunities",
             description: "Define an opportunity worth exploring.",
           },
           {
-            period: "Week 2",
+            period: "Weeks 3–4",
             title: "Customer Discovery",
             description: "Gather initial customer evidence.",
           },
           {
-            period: "Week 3",
+            period: "Weeks 5–6",
             title: "Solution and MVP",
             description: "Develop a testable solution concept.",
           },
           {
-            period: "Week 4",
+            period: "Weeks 7–8",
             title: "Business Model and Pricing",
             description:
               "Explain how the venture could create and capture value.",
           },
           {
-            period: "Week 5",
+            period: "Weeks 9–10",
             title: "Go-to-Market Fundamentals",
             description:
               "Develop an initial approach to reaching potential customers.",
           },
           {
-            period: "Week 6",
+            period: "Weeks 11–12",
             title: "Venture Presentation",
             description: "Present the concept and supporting evidence.",
           },
