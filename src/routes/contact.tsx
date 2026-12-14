@@ -19,6 +19,7 @@ import { breadcrumbSchema, jsonLd } from "@/lib/seo";
 import { enquiryLabel, enquiryTypes } from "@/lib/forms";
 import { FormProblem, Honeypot, useFormSubmit } from "@/hooks/use-form-submit";
 import { socialProfileUrls } from "@/lib/social";
+import { PHONE_TEXT, phoneNumbers } from "@/lib/contact";
 
 const directionsUrl = "https://maps.app.goo.gl/PKSL1UK9TJZ1oJ5V9";
 
@@ -119,9 +120,13 @@ function Contact() {
 
             <ContactCard icon={Phone}>
               <h2 id="call-us-heading" className="h4 font-serif text-navy">Call Us</h2>
-              <a href="tel:+919318497057" className={cn(contactLink, "mt-1")}>
-                +91-9318497057
-              </a>
+              <div className="mt-1 flex flex-col">
+                {phoneNumbers.map(({ display, tel }) => (
+                  <a key={tel} href={`tel:${tel}`} className={contactLink}>
+                    {display}
+                  </a>
+                ))}
+              </div>
             </ContactCard>
 
             <ContactCard icon={Mail}>
@@ -190,7 +195,7 @@ function Contact() {
                   <h3 className="h3 mt-4">Thank you. Your enquiry has been sent.</h3>
                   <p className="mx-auto mt-3 max-w-md text-slate">
                     Our team will get back to you at the email address you shared. For anything urgent,
-                    call +91-9318497057.
+                    call {PHONE_TEXT}.
                   </p>
                   <button type="button" onClick={reset} className={buttonClass("secondary", "mt-6 w-full sm:w-auto")}>
                     Send another enquiry
@@ -223,7 +228,7 @@ function Contact() {
                     {sending ? "Sending…" : "Send Enquiry"}
                   </button>
                 </div>
-                <FormProblem status={status} fallback="Please call +91-9318497057 or email hello@kaushalhub.in to reach us." />
+                <FormProblem status={status} fallback={`Please call ${PHONE_TEXT} or email hello@kaushalhub.in to reach us.`} />
               </form>
               )}
             </div>

@@ -5,6 +5,7 @@ import { Consent } from "@/components/ApplyForm";
 import { FormDialog, isPlainClick } from "@/components/form-dialog";
 import { Field, buttonClass } from "@/components/site";
 import { FormProblem, Honeypot, useFormSubmit } from "@/hooks/use-form-submit";
+import { PHONE_TEXT } from "@/lib/contact";
 import { programs, type Program } from "@/lib/programs";
 
 /**
@@ -199,7 +200,7 @@ function InterestForm({ program, source, onDone }: { program: Program; source: R
         </p>
       )}
 
-      <FormProblem status={status} fallback="You can also write to hello@kaushalhub.in or call +91-9318497057." />
+      <FormProblem status={status} fallback={`You can also write to hello@kaushalhub.in or call ${PHONE_TEXT}.`} />
 
       <div className="md:col-span-2">
         <button

@@ -298,7 +298,7 @@ function personEmailText(form, p) {
   const rows = form.personSummary.filter(([field]) => p[field]).map(([field, label]) => `${label}: ${p[field]}`);
   return [`Hi ${p.name},`, "", intro, "", ...(rows.length ? ["What you shared with us:", ...rows, ""] : []),
     "If you have anything to add, simply reply to this email.", "", "Warm regards,", "Team Kaushal Hub", "",
-    "Kaushal Hub · C-26, C Block, Sector 59, Noida 201309 · +91-9318497057 · kaushalhub.in"].join("\n");
+    "Kaushal Hub · C-26, C Block, Sector 59, Noida 201309 · +91 93197 06153 · +91 93184 97057 · kaushalhub.in"].join("\n");
 }
 
 function teamEmailHtml(form, p) {
@@ -331,7 +331,7 @@ function frame(inner) {
     <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px;background:#FFFFFF;border-radius:14px;overflow:hidden">
       <tr><td style="background:#0F2747;padding:22px 28px;color:#FFFFFF;font-size:20px;font-weight:700">Kaushal Hub<div style="height:3px;width:40px;background:#E8913A;margin-top:10px;border-radius:2px"></div></td></tr>
       <tr><td style="padding:28px">${inner}</td></tr>
-      <tr><td style="padding:18px 28px;background:#F7F8FB;font-size:12px;color:#64748B;line-height:1.6">Kaushal Hub, an initiative of SNN Eduworld Pvt. Ltd.<br>C-26, C Block, Sector 59, Noida, Uttar Pradesh 201309 · +91-9318497057<br><a href="https://kaushalhub.in" style="color:#0F2747">kaushalhub.in</a></td></tr>
+      <tr><td style="padding:18px 28px;background:#F7F8FB;font-size:12px;color:#64748B;line-height:1.6">Kaushal Hub, an initiative of SNN Eduworld Pvt. Ltd.<br>C-26, C Block, Sector 59, Noida, Uttar Pradesh 201309 · +91 93197 06153 · +91 93184 97057<br><a href="https://kaushalhub.in" style="color:#0F2747">kaushalhub.in</a></td></tr>
     </table>
   </td></tr></table></body></html>`;
 }

@@ -6,6 +6,7 @@ import { cn } from "@/lib/utils";
 import { publicAsset } from "@/lib/public-asset";
 import { brandLogos } from "@/lib/brand";
 import { snnBrands, socialProfileUrls } from "@/lib/social";
+import { phoneNumbers } from "@/lib/contact";
 import { findProgram, type Program } from "@/lib/programs";
 import { featuredProgram, supportingPrograms } from "@/lib/program-nav";
 import { WhatsAppIcon, whatsappUrl } from "@/components/whatsapp-contact";
@@ -511,7 +512,9 @@ export function Footer() {
               <span className="block">Noida, Uttar Pradesh 201309</span>
             </address>
             <a href="mailto:hello@kaushalhub.in" className="mt-2 block min-h-11 w-fit break-all text-[15px] text-primary-foreground/85 underline-offset-4 hover:text-primary-foreground hover:underline focus-visible:rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-foreground focus-visible:ring-offset-2 focus-visible:ring-offset-brand-deep">hello@kaushalhub.in</a>
-            <a href="tel:+919318497057" className="mt-2 block min-h-11 w-fit text-[15px] text-primary-foreground/85 underline-offset-4 hover:text-primary-foreground hover:underline focus-visible:rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-foreground focus-visible:ring-offset-2 focus-visible:ring-offset-brand-deep">+91-9318497057</a>
+            {phoneNumbers.map(({ display, tel }) => (
+              <a key={tel} href={`tel:${tel}`} className="mt-2 block min-h-11 w-fit text-[15px] text-primary-foreground/85 underline-offset-4 hover:text-primary-foreground hover:underline focus-visible:rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-foreground focus-visible:ring-offset-2 focus-visible:ring-offset-brand-deep">{display}</a>
+            ))}
             <a href="https://maps.app.goo.gl/PKSL1UK9TJZ1oJ5V9" target="_blank" rel="noopener noreferrer" className="mt-2 inline-flex min-h-11 items-center gap-1 text-small text-primary-foreground/75 underline-offset-4 hover:text-primary-foreground hover:underline focus-visible:rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-foreground focus-visible:ring-offset-2 focus-visible:ring-offset-brand-deep">
               Get Directions <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
             </a>

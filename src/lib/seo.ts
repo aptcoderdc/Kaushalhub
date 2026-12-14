@@ -8,6 +8,7 @@ import {
   type Resource,
 } from "@/lib/resources";
 import { snnBrands, socialProfileUrls } from "@/lib/social";
+import { phoneNumbers } from "@/lib/contact";
 
 /**
  * Search-engine metadata helpers. Everything here is invisible on the page and is built
@@ -62,7 +63,7 @@ export const organizationSchema: JsonLd = {
   url: publicPageUrl("/"),
   logo: { "@type": "ImageObject", url: SOCIAL_IMAGE, width: 1877, height: 503 },
   email: "hello@kaushalhub.in",
-  telephone: "+91-9318497057",
+  telephone: phoneNumbers.map((phone) => phone.display),
   image: SOCIAL_IMAGE,
   areaServed: { "@type": "Country", name: "India" },
   address: {
@@ -215,7 +216,7 @@ export function llmsTxt() {
   const sections = [
     `# ${SITE_NAME}`,
     "> Kaushal Hub, an initiative of SNN Eduworld Pvt. Ltd., brings together practical learning programs, a Knowledge Library of business guides and a community built around knowledge and opportunity.",
-    "Based in Noida, Uttar Pradesh, India. Contact: hello@kaushalhub.in, +91-9318497057.",
+    `Based in Noida, Uttar Pradesh, India. Contact: hello@kaushalhub.in, ${phoneNumbers.map((phone) => phone.display).join(", ")}.`,
     [
       "## Main pages",
       link("Home", "/", "Overview of programs, the Knowledge Library and community"),

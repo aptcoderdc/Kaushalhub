@@ -6,6 +6,8 @@ export type ProgramJourneyStep = {
   period: string;
   title: string;
   description: string;
+  /** Week-by-week topics inside a phase, e.g. [["Week 1", "Thinking like a founder"]]. */
+  weeks?: [week: string, topic: string][];
 };
 
 export type ProgramSection =
@@ -228,36 +230,44 @@ export const programs: Program[] = [
           "This is a preliminary structure and should not be treated as a final or approved curriculum.",
         steps: [
           {
-            period: "Weeks 1–2",
-            title: "Problems and Opportunities",
-            description: "Define an opportunity worth exploring.",
+            period: "Weeks 1–3",
+            title: "Discover the Problem",
+            description: "Find a real problem worth solving and learn how to study it.",
+            weeks: [
+              ["Week 1", "Thinking like a founder and spotting opportunities"],
+              ["Week 2", "Defining the problem and researching the market"],
+              ["Week 3", "Planning and running customer interviews"],
+            ],
           },
           {
-            period: "Weeks 3–4",
-            title: "Customer Discovery",
-            description: "Gather initial customer evidence.",
+            period: "Weeks 4–6",
+            title: "Validate the Solution",
+            description: "Turn customer evidence into a solution people want.",
+            weeks: [
+              ["Week 4", "Making sense of customer insights"],
+              ["Week 5", "Shaping the solution and value proposition"],
+              ["Week 6", "Building a prototype or MVP to test"],
+            ],
           },
           {
-            period: "Weeks 5–6",
-            title: "Solution and MVP",
-            description: "Develop a testable solution concept.",
+            period: "Weeks 7–9",
+            title: "Build the Business",
+            description: "Work out how the venture creates, delivers and captures value.",
+            weeks: [
+              ["Week 7", "Designing the business model"],
+              ["Week 8", "Pricing and basic unit economics"],
+              ["Week 9", "Go-to-market and first customers"],
+            ],
           },
           {
-            period: "Weeks 7–8",
-            title: "Business Model and Pricing",
-            description:
-              "Explain how the venture could create and capture value.",
-          },
-          {
-            period: "Weeks 9–10",
-            title: "Go-to-Market Fundamentals",
-            description:
-              "Develop an initial approach to reaching potential customers.",
-          },
-          {
-            period: "Weeks 11–12",
-            title: "Venture Presentation",
-            description: "Present the concept and supporting evidence.",
+            period: "Weeks 10–12",
+            title: "Pitch the Venture",
+            description: "Plan the next steps and present the venture with evidence.",
+            weeks: [
+              ["Week 10", "Funding routes, incubation and startup basics"],
+              ["Week 11", "Building the pitch deck and story"],
+              ["Week 12", "Final venture pitch"],
+            ],
           },
         ],
       },

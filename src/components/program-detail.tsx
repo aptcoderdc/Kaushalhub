@@ -313,6 +313,16 @@ function ProgramContentSection({ section, compact }: { section: ProgramSection; 
               <p className="eyebrow mt-5 !text-saffron-ink">{step.period}</p>
               <h3 className="h4 mt-2 font-serif text-navy">{step.title}</h3>
               <p className="mt-2 text-[15px] leading-6 text-slate">{step.description}</p>
+              {step.weeks && (
+                <ul className="mt-4 divide-y divide-navy/10 border-t border-navy/10">
+                  {step.weeks.map(([week, topic]) => (
+                    <li key={week} className="py-2.5">
+                      <span className="block text-[12px] font-semibold uppercase tracking-[0.1em] text-navy/60">{week}</span>
+                      <span className="mt-0.5 block text-[15px] leading-6 text-ink">{topic}</span>
+                    </li>
+                  ))}
+                </ul>
+              )}
             </li>
           ))}
         </ol>
