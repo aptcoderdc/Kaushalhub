@@ -43,6 +43,7 @@ import { canonicalLinks, ogUrlMeta } from "@/lib/resources";
 import { breadcrumbSchema, experienceToEnterpriseCourseSchema, jsonLd } from "@/lib/seo";
 import { publicAsset } from "@/lib/public-asset";
 import { cn } from "@/lib/utils";
+import { GST_NOTE } from "@/lib/programs";
 
 export const Route = createFileRoute("/experience-to-enterprise")({
   head: () => ({
@@ -166,7 +167,7 @@ const audience: [LucideIcon, string, string][] = [
 
 const fees = [
   { step: 2, label: "Initial Interest Registration", amount: "₹29" },
-  { step: 4, label: "Program Fee", amount: "₹80,000" },
+  { step: 4, label: "Program Fee", amount: "₹80,000*" },
 ];
 
 const faqs: [string, string][] = [
@@ -188,7 +189,7 @@ const faqs: [string, string][] = [
   ],
   [
     "What is the fee structure?",
-    "The ₹29 fee is for initial interest registration. The ₹80,000 program fee is payable only if you decide to proceed after your 1-to-1 counselling and assessment call.",
+    "The ₹29 fee is for initial interest registration. The ₹80,000 program fee (excluding GST) is payable only if you decide to proceed after your 1-to-1 counselling and assessment call.",
   ],
   [
     "Does the program guarantee incubation or funding?",
@@ -662,9 +663,10 @@ function FeesAndRegistration() {
                 ))}
               </ul>
             </div>
+            <p className="mt-2 px-1 text-[12px] leading-5 text-slate">{GST_NOTE}</p>
             <p className="mt-4 flex gap-3 rounded-xl border border-navy/15 bg-tint p-4 text-small font-semibold leading-6 text-navy">
               <Info className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
-              The ₹80,000 program fee is payable only if you decide to proceed after your counselling and assessment call.
+              The ₹80,000* program fee is payable only if you decide to proceed after your counselling and assessment call.
             </p>
           </div>
         </aside>
@@ -693,9 +695,9 @@ function FeesAndRegistration() {
               Choose your preferred date and time in the application form. Our team will confirm the final appointment with you.
             </p>
           </Stage>
-          <Stage n={4} title="Program Fee" amount="₹80,000" last>
+          <Stage n={4} title="Program Fee" amount="₹80,000*" last>
             <p className="mt-2 leading-7 text-slate">
-              If you decide to proceed after the counselling and assessment process, complete the program fee payment. This is the total program fee for the 12-week Experience to Enterprise certificate program.
+              If you decide to proceed after the counselling and assessment process, complete the program fee payment. This is the total program fee for the 12-week Experience to Enterprise certificate program, excluding GST.
             </p>
           </Stage>
         </ol>

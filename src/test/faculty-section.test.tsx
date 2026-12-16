@@ -38,14 +38,12 @@ describe("FacultySection", () => {
     expect(facultyMembers.map((member) => member.name)).toEqual([
       "Ankit Saxena",
       "Ashutosh Pastor",
-      "Rashmi Jain",
       "Neelabh Pathak",
       "Prasanjeet Sinha",
     ]);
     expect(Object.fromEntries(facultyMembers.map((m) => [m.name, m.linkedinUrl]))).toEqual({
       "Ankit Saxena": "https://www.linkedin.com/in/ankitsaxena771/",
       "Ashutosh Pastor": "https://www.linkedin.com/in/ashutoshpastor/",
-      "Rashmi Jain": "https://www.linkedin.com/in/rashmi-jain-305a8417/",
       "Neelabh Pathak": "https://www.linkedin.com/in/neelabh-pathak-035674b7/",
       "Prasanjeet Sinha": "https://www.linkedin.com/in/prasanjeet-sinha-117214b8/",
     });

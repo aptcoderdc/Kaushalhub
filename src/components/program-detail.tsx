@@ -24,7 +24,7 @@ import {
 import { ButtonLink, EnrollingBadge, Section, SectionHeader, cardSurface } from "@/components/site";
 import { FacultySection } from "@/components/faculty-section";
 import { useExpressInterest } from "@/components/express-interest";
-import { FITT_LOCATION_NAME, FITT_LOCATION_URL, type Program, type ProgramSection, type ProgramTopic } from "@/lib/programs";
+import { FITT_LOCATION_NAME, FITT_LOCATION_URL, type Program, type ProgramSection, type ProgramTopic, GST_NOTE } from "@/lib/programs";
 import { publicAsset } from "@/lib/public-asset";
 import { cn } from "@/lib/utils";
 
@@ -188,6 +188,9 @@ export function ProgramDetail({ program }: { program: Program }) {
               );
             })}
           </dl>
+          {program.details.some((detail) => detail.value.endsWith("*")) && (
+            <p className="mt-3 text-[12px] leading-5 text-slate">{GST_NOTE}</p>
+          )}
         </div>
       </section>
 

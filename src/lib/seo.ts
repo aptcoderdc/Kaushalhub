@@ -130,7 +130,15 @@ export function programCourseSchema(program: Program): JsonLd {
     provider: organizationRef,
     inLanguage: "en",
     ...(fee !== undefined && {
-      offers: { "@type": "Offer", category: "Paid", price: fee, priceCurrency: "INR", url: publicPageUrl(program.path) },
+      offers: {
+        "@type": "Offer",
+        category: "Paid",
+        price: fee,
+        priceCurrency: "INR",
+        // Fees on the site are shown excluding GST.
+        priceSpecification: { "@type": "PriceSpecification", price: fee, priceCurrency: "INR", valueAddedTaxIncluded: false },
+        url: publicPageUrl(program.path),
+      },
     }),
     ...(modes.length > 0 && {
       hasCourseInstance: {
@@ -157,6 +165,7 @@ export const experienceToEnterpriseCourseSchema: JsonLd = {
     category: "Paid",
     price: 80000,
     priceCurrency: "INR",
+    priceSpecification: { "@type": "PriceSpecification", price: 80000, priceCurrency: "INR", valueAddedTaxIncluded: false },
     url: publicPageUrl("/experience-to-enterprise"),
   },
   hasCourseInstance: {

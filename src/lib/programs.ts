@@ -2,6 +2,12 @@ import { facultyMembers, type FacultyMember } from "@/lib/faculty";
 
 /** `icon` picks an audience icon; without it, audience cards use the default icon order. */
 export type ProgramTopic = { title: string; description: string; icon?: "student" | "developer" | "venture" | "person" };
+/** Course fees are shown with a star ("₹12,999*"); this note explains it under the fee. */
+/** Junior Founders eligibility. Word joiners keep "9–12" from breaking across lines after the dash. */
+const JFP_CLASSES = "Classes 9\u2060–\u206012";
+
+export const GST_NOTE = "* Excluding GST.";
+
 export type ProgramJourneyStep = {
   period: string;
   title: string;
@@ -72,18 +78,18 @@ export const programs: Program[] = [
     menuAudience: "For aspiring entrepreneurs from schools",
     description:
       "An introduction to identifying problems, developing ideas and understanding how ventures are built.",
-    metadata: [{ label: "Eligibility", value: "Class 12 students" }],
+    metadata: [{ label: "Eligibility", value: JFP_CLASSES }],
     seoDescription:
-      "An introductory entrepreneurship program for Class 12 students, with practical learning about problems, ideas and ventures.",
+      "An introductory entrepreneurship program for students in Classes 9–12, with practical learning about problems, ideas and ventures.",
     subtitle:
       "Learn to identify problems, develop ideas and explore how ventures are built.",
     pageDescription:
-      "An introductory entrepreneurship program designed for Class 12 students who want to understand how ideas become practical solutions.",
+      `An introductory entrepreneurship program designed for students in ${JFP_CLASSES} who want to understand how ideas become practical solutions.`,
     details: [
       { label: "Duration", value: "4 weeks" },
-      { label: "Program fee", value: "₹8,000" },
-      { label: "Eligibility", value: "Class 12 students" },
-      { label: "Format", value: "Online learning with campus immersion" },
+      { label: "Program fee", value: "₹12,999*" },
+      { label: "Eligibility", value: JFP_CLASSES },
+      { label: "Format", value: "Online learning with campus immersion at FITT, IIT Delhi" },
       { label: "Campus immersion", value: "FITT, IIT Delhi" },
     ],
     heroNotice: "Explore the program structure and learning experience.",
@@ -154,7 +160,7 @@ export const programs: Program[] = [
         kind: "audience",
         title: "Who Is This Program For?",
         body:
-          "This program is intended for Class 12 students interested in entrepreneurship, problem-solving, innovation and understanding how businesses are created.",
+          `This program is intended for students in ${JFP_CLASSES} interested in entrepreneurship, problem-solving, innovation and understanding how businesses are created.`,
       },
     ],
     faculty: facultyMembers,
@@ -178,9 +184,9 @@ export const programs: Program[] = [
       "A practical introduction to identifying opportunities, testing ideas and exploring the process of building a venture.",
     details: [
       { label: "Duration", value: "12 weeks" },
-      { label: "Program fee", value: "₹34,999" },
+      { label: "Program fee", value: "₹34,999*" },
       { label: "Eligibility", value: "Undergraduate students" },
-      { label: "Format", value: "Online learning with campus immersion" },
+      { label: "Format", value: "Online learning with campus immersion at FITT, IIT Delhi" },
       { label: "Campus immersion", value: "FITT, IIT Delhi" },
       { label: "Certificate", value: "Joint certificate from FITT, IIT Delhi & Kaushal Hub" },
     ],

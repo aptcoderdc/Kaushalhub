@@ -42,22 +42,6 @@ export const facultyMembers: FacultyMember[] = [
     ],
   },
   {
-    name: "Rashmi Jain",
-    designation: "Founder, Thinkers & Innovators Club",
-    photo: "/faculty/rashmi-jain.webp",
-    linkedinUrl: "https://www.linkedin.com/in/rashmi-jain-305a8417/",
-    shortBio:
-      "An innovation leader with approximately 17 years of experience across strategy consulting, product management, business leadership and entrepreneurship. She specialises in product incubation and innovation across sectors including healthcare, smart cities, education and technology.",
-    fullBio: [
-      "Rashmi Jain is an innovation leader with approximately 17 years of experience spanning Fortune 500 companies such as NEC Corporation and Hitachi India, strategic consulting at Monitor Consulting Group, mid-sized technology firms such as KritiKal Solutions, and entrepreneurship as the Founder of Thinkers & Innovators Club.",
-      "She is Harvard Business School certified in Design Thinking and Innovation and has extensive experience in product incubation across diverse sectors.",
-      "Her work spans healthcare AI, including fertility, dermatology and breast cancer detection initiatives with AIIMS; hospitality solutions involving facial recognition; smart city applications using AI video analytics; Generative AI, including large language models (LLMs) and agentic AI; education; manufacturing; and logistics.",
-      "Her professional journey includes strategic consulting, corporate planning and research, product management, business leadership in AI/ML, innovation coaching and entrepreneurship.",
-      "She brings experience across Indian and international markets, having led strategic initiatives involving the USA, Japan, Singapore, Saudi Arabia, Sri Lanka, Bangladesh and multiple Indian cities.",
-      "Her cross-industry experience spans more than seven sectors, bringing together perspectives from FMCG and consumer research, AI-powered healthcare, smart city solutions and other technology-driven business applications.",
-    ],
-  },
-  {
     name: "Neelabh Pathak",
     designation: "Impact & Partnerships, FITT, IIT Delhi",
     photo: "/faculty/neelabh-pathak.webp",
