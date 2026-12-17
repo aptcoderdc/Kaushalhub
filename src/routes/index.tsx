@@ -12,6 +12,7 @@ import { supportingPrograms } from "@/lib/program-nav";
 import { publicAsset } from "@/lib/public-asset";
 import { useJoinCommunityClick } from "@/components/join-community";
 import { ProgramCardActions } from "@/components/express-interest";
+import { StudentVoices } from "@/components/student-voices";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -672,6 +673,8 @@ function Home() {
       <HomeVisionMission />
 
       <PartnerWithUs />
+
+      <StudentVoices tone="tint" />
 
       <Section white>
         <SectionHeader

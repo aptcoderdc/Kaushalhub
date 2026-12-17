@@ -23,6 +23,8 @@ import {
 } from "lucide-react";
 import { ButtonLink, EnrollingBadge, Section, SectionHeader, cardSurface } from "@/components/site";
 import { FacultySection } from "@/components/faculty-section";
+import { ProgramVideos } from "@/components/program-videos";
+import { StudentVoices } from "@/components/student-voices";
 import { useExpressInterest } from "@/components/express-interest";
 import { FITT_LOCATION_NAME, FITT_LOCATION_URL, type Program, type ProgramSection, type ProgramTopic, GST_NOTE } from "@/lib/programs";
 import { publicAsset } from "@/lib/public-asset";
@@ -51,6 +53,7 @@ const sectionTone: Record<ProgramSection["kind"], "tint" | "white" | "default"> 
   structure: "tint",
   outcomes: "white",
   venue: "default",
+  videos: "white",
 };
 
 /** Icons for the program facts, by label. Unknown labels get a neutral icon. */
@@ -207,6 +210,13 @@ export function ProgramDetail({ program }: { program: Program }) {
       {program.sections.slice(facultyIndex).map((section, index) => (
         <ProgramContentSection key={`${section.kind}-${facultyIndex + index}`} section={section} compact={compact} />
       ))}
+
+      {program.studentVoices && (
+        // Contrast with whatever comes just before: the faculty section (tinted when it is last) or the last content section.
+        <StudentVoices
+          tone={(facultyIndex >= program.sections.length ? "tint" : sectionTone[program.sections[program.sections.length - 1]!.kind]) === "tint" ? "white" : "tint"}
+        />
+      )}
 
       {/* Closing */}
       <section className="bg-background py-12 md:py-16">
@@ -431,6 +441,10 @@ function ProgramContentSection({ section, compact }: { section: ProgramSection; 
         </ul>
       </Section>
     );
+  }
+
+  if (section.kind === "videos") {
+    return <ProgramVideos title={section.title} sub={section.sub} items={section.items} compact={compact} />;
   }
 
   return (

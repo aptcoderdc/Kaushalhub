@@ -28,10 +28,24 @@ export type ProgramSection =
   | { kind: "audience"; title: string; body?: string; groups?: ProgramTopic[] }
   | { kind: "structure"; title: string; items: ProgramTopic[] }
   | { kind: "outcomes"; title: string; items: string[] }
-  | { kind: "venue"; title: string; body: string; details: string[] };
+  | { kind: "venue"; title: string; body: string; details: string[] }
+  | { kind: "videos"; title: string; sub?: string; items: ProgramVideo[] };
+
+/** A video shown on a program page. width/height are the file's own pixel size, which sets its shape. */
+export type ProgramVideo = {
+  title: string;
+  description: string;
+  /** Paths under public/. */
+  src: string;
+  poster: string;
+  width: number;
+  height: number;
+};
 
 export type Program = {
   slug: string;
+  /** Show the "Hear It From Our Students" videos near the end of the page. */
+  studentVoices?: boolean;
   path: string;
   title: string;
   description: string;
@@ -73,6 +87,7 @@ export const FITT_LOCATION_NAME = "FITT, IIT Delhi";
 export const programs: Program[] = [
   {
     slug: "entrepreneurship-for-school-students",
+    studentVoices: true,
     path: "/programs/entrepreneurship-for-school-students",
     title: "Junior Founders Program",
     menuAudience: "For aspiring entrepreneurs from schools",
@@ -169,6 +184,7 @@ export const programs: Program[] = [
   },
   {
     slug: "entrepreneurship-for-undergraduates",
+    studentVoices: true,
     path: "/programs/entrepreneurship-for-undergraduates",
     title: "Young Founders Program",
     enrolling: true,
@@ -401,6 +417,29 @@ export const programs: Program[] = [
           "In-person format",
           "FITT, IIT Delhi",
           "Intended for aspiring developers from colleges and aspiring entrepreneurs",
+        ],
+      },
+      {
+        kind: "videos",
+        title: "Hear It From Participants",
+        sub: "Moments from the day at FITT, IIT Delhi.",
+        items: [
+          {
+            title: "Event Highlights",
+            description: "The day at a glance.",
+            src: "/videos/microsoft-ai/event-highlights.mp4",
+            poster: "/videos/microsoft-ai/event-highlights-poster.jpg",
+            width: 864,
+            height: 1536,
+          },
+          {
+            title: "Beyond the Event",
+            description: "Real conversations, honest feedback.",
+            src: "/videos/microsoft-ai/beyond-the-event.mp4",
+            poster: "/videos/microsoft-ai/beyond-the-event-poster.jpg",
+            width: 1536,
+            height: 864,
+          },
         ],
       },
     ],
