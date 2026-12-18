@@ -5,7 +5,7 @@ import { publicAsset } from "@/lib/public-asset";
 import { cn } from "@/lib/utils";
 
 /**
- * Testimonials for the "Hear It From Our Students" section: video cards and written quote cards.
+ * Testimonials for the "Hear It From Our Participants" section: video cards and written quote cards.
  *
  * Only add real testimonials, given with the person's permission. A quote card shows a name and
  * role, so visitors read it as that person's own words. Cards appear in the order listed; up to
@@ -39,7 +39,7 @@ export type Testimonial = VideoTestimonial | QuoteTestimonial;
 export const studentTestimonials: Testimonial[] = [
   {
     kind: "video",
-    label: "Student voice",
+    label: "Participant voice",
     name: "Ansh Sinha",
     detail: "Student, JBIT, Dehradun",
     src: "/videos/students/student-1.mp4",
@@ -48,7 +48,7 @@ export const studentTestimonials: Testimonial[] = [
   },
   {
     kind: "video",
-    label: "Student voice",
+    label: "Participant voice",
     name: "Rupanshu",
     detail: "Student, JBIT, Dehradun",
     src: "/videos/students/student-2.mp4",
@@ -65,7 +65,7 @@ const gridColumns: Record<number, string> = {
   4: "sm:grid-cols-2 lg:grid-cols-4",
 };
 
-/** "Hear It From Our Students": centred heading over a row of testimonial cards. Only one video plays at a time. */
+/** "Hear It From Our Participants": centred heading over a row of testimonial cards. Only one video plays at a time. */
 export function StudentVoices({ tone = "tint", items = studentTestimonials }: { tone?: "tint" | "white"; items?: Testimonial[] }) {
   const listRef = useRef<HTMLUListElement>(null);
 
@@ -86,9 +86,9 @@ export function StudentVoices({ tone = "tint", items = studentTestimonials }: { 
     <Section tint={tone === "tint"} white={tone === "white"} className="!py-14 md:!py-20">
       <SectionHeader
         center
-        eyebrow="Student voices"
-        title="Hear It From Our Students"
-        sub="Students share what they took away from learning with Kaushal Hub at FITT, IIT Delhi."
+        eyebrow="Participant voices"
+        title="Hear It From Our Participants"
+        sub="Participants share what they took away from learning with Kaushal Hub at FITT, IIT Delhi."
       />
       {/* Phones: a swipeable row (one card in view, the next peeking in). Larger screens: a centred grid. */}
       <ul

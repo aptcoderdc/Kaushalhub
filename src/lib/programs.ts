@@ -44,7 +44,7 @@ export type ProgramVideo = {
 
 export type Program = {
   slug: string;
-  /** Show the "Hear It From Our Students" videos near the end of the page. */
+  /** Show the "Hear It From Our Participants" videos near the end of the page. */
   studentVoices?: boolean;
   path: string;
   title: string;
