@@ -42,5 +42,5 @@ export const Route = createFileRoute("/resources/$slug")({
 });
 function ResourcePage() { return <ResourceArticle resource={Route.useLoaderData()} />; }
 function UnavailableResource() {
-  return <Section><h1 className="h2">Resource unavailable</h1><div className="mt-8"><ButtonLink to="/resources">Back to the library</ButtonLink></div></Section>;
+  return <Section><h1 className="h2">Resource unavailable</h1><div className="mt-8"><ButtonLink to="/resources/">Back to the library</ButtonLink></div></Section>;
 }

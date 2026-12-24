@@ -43,6 +43,15 @@ describe("Knowledge publishing safeguards", () => {
       "How to Build a Business While Keeping Your Full-Time Job",
     );
   });
+  it("links every article from at least two others, so none depends on the library page alone", () => {
+    const published = getPublishedResources();
+    for (const { slug, relatedSlugs } of published) {
+      expect(new Set(relatedSlugs).size, `${slug} related guides`).toBeGreaterThanOrEqual(3);
+      expect(relatedSlugs, slug).not.toContain(slug);
+      expect(published.filter((item) => item.relatedSlugs.includes(slug)).length, `links to ${slug}`).toBeGreaterThanOrEqual(2);
+      relatedSlugs.forEach((related) => expect(published.map((item) => item.slug)).toContain(related));
+    }
+  });
   it("does not expose drafts even when they have content", () => {
     expect(isPublishedResource({ ...completeResource, status: "draft" })).toBe(false);
   });

@@ -40,7 +40,7 @@ import { ExperienceApplicationForm } from "@/components/experience-application-f
 import { FacultySection } from "@/components/faculty-section";
 import { facultyMembers } from "@/lib/faculty";
 import { canonicalLinks, ogUrlMeta } from "@/lib/resources";
-import { breadcrumbSchema, experienceToEnterpriseCourseSchema, jsonLd } from "@/lib/seo";
+import { breadcrumbSchema, experienceToEnterpriseCourseSchema, jsonLd, webPageSchema } from "@/lib/seo";
 import { publicAsset } from "@/lib/public-asset";
 import { cn } from "@/lib/utils";
 import { GST_NOTE } from "@/lib/programs";
@@ -65,7 +65,7 @@ export const Route = createFileRoute("/experience-to-enterprise")({
       { name: "twitter:card", content: "summary_large_image" },
     ],
     links: canonicalLinks("/experience-to-enterprise"),
-    scripts: [jsonLd([experienceToEnterpriseCourseSchema, breadcrumbSchema([["Programs", "/programs"], ["Experience to Enterprise", "/experience-to-enterprise"]])])],
+    scripts: [jsonLd([webPageSchema("WebPage", "Experience to Enterprise", "/experience-to-enterprise"), experienceToEnterpriseCourseSchema, breadcrumbSchema([["Programs", "/programs"], ["Experience to Enterprise", "/experience-to-enterprise"]])])],
   }),
   component: Program,
 });
@@ -350,10 +350,10 @@ function Hero() {
             <FittPill />
           </div>
           <div className="kh-rise mt-8 flex flex-col gap-3 [--kh-delay:540ms] sm:flex-row">
-            <ButtonLink to="/experience-to-enterprise" hash="application">
+            <ButtonLink to="/experience-to-enterprise/" hash="application">
               Apply Now
             </ButtonLink>
-            <ButtonLink to="/experience-to-enterprise" hash="curriculum" variant="secondary">
+            <ButtonLink to="/experience-to-enterprise/" hash="curriculum" variant="secondary">
               Explore the Program
             </ButtonLink>
           </div>
@@ -678,7 +678,7 @@ function FeesAndRegistration() {
             <p className="mt-2 leading-7 text-slate">
               Share your professional background, motivation for exploring entrepreneurship, and the opportunity or business problem you are interested in investigating.
             </p>
-            <ButtonLink to="/experience-to-enterprise" hash="application" variant="text" className="mt-2">
+            <ButtonLink to="/experience-to-enterprise/" hash="application" variant="text" className="mt-2">
               Go to application form
             </ButtonLink>
           </Stage>

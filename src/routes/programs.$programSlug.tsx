@@ -2,7 +2,7 @@ import { createFileRoute, notFound } from "@tanstack/react-router";
 import { ProgramDetail } from "@/components/program-detail";
 import { ButtonLink, Section } from "@/components/site";
 import { canonicalLinks, ogUrlMeta } from "@/lib/resources";
-import { breadcrumbSchema, jsonLd, pageTitle, programCourseSchema } from "@/lib/seo";
+import { breadcrumbSchema, jsonLd, pageTitle, programCourseSchema, webPageSchema } from "@/lib/seo";
 import { findProgram } from "@/lib/programs";
 
 export const Route = createFileRoute("/programs/$programSlug")({
@@ -31,6 +31,7 @@ export const Route = createFileRoute("/programs/$programSlug")({
     scripts: loaderData
       ? [
           jsonLd([
+            webPageSchema("WebPage", loaderData.title, loaderData.path),
             programCourseSchema(loaderData),
             breadcrumbSchema([["Programs", "/programs"], [loaderData.title, loaderData.path]]),
           ]),
@@ -51,7 +52,7 @@ function UnavailableProgram() {
       <h1 className="h2">Program unavailable</h1>
       <p className="mt-4 text-slate">This program page is not available.</p>
       <div className="mt-8">
-        <ButtonLink to="/programs">Back to all programs</ButtonLink>
+        <ButtonLink to="/programs/">Back to all programs</ButtonLink>
       </div>
     </Section>
   );

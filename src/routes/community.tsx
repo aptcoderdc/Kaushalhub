@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { CommunityForm } from "@/components/ApplyForm";
 import { Section, SectionHeader } from "@/components/site";
 import { canonicalLinks, ogUrlMeta } from "@/lib/resources";
-import { breadcrumbSchema, jsonLd } from "@/lib/seo";
+import { breadcrumbSchema, jsonLd, webPageSchema } from "@/lib/seo";
 
 const participationAreas = [
   {
@@ -26,7 +26,7 @@ const participationAreas = [
 export const Route = createFileRoute("/community")({
   head: () => ({
     meta: [
-      { title: "The Kaushal Hub Community | Learn, Share and Connect" },
+      { title: "Community | Kaushal Hub" },
       {
         name: "description",
         content:
@@ -43,7 +43,7 @@ export const Route = createFileRoute("/community")({
       { name: "twitter:card", content: "summary_large_image" },
     ],
     links: canonicalLinks("/community"),
-    scripts: [jsonLd(breadcrumbSchema([["Community", "/community"]]))],
+    scripts: [jsonLd([webPageSchema("WebPage", "The Kaushal Hub Community", "/community"), breadcrumbSchema([["Community", "/community"]])])],
   }),
   component: Community,
 });

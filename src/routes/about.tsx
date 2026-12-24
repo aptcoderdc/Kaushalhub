@@ -17,14 +17,14 @@ import discussion from "@/assets/discussion.webp";
 import { ButtonLink, Section, SectionHeader, areas, cardSurface, interactiveCardSurface } from "@/components/site";
 import { cn } from "@/lib/utils";
 import { canonicalLinks, ogUrlMeta } from "@/lib/resources";
-import { breadcrumbSchema, jsonLd } from "@/lib/seo";
+import { breadcrumbSchema, jsonLd, webPageSchema } from "@/lib/seo";
 import { organisationLogos } from "@/lib/organisation-logos";
 import { useJoinCommunityClick } from "@/components/join-community";
 
 export const Route = createFileRoute("/about")({
   head: () => ({
     meta: [
-      { title: "About Kaushal Hub | An Initiative of SNN Eduworld Pvt. Ltd." },
+      { title: "About Us: An Initiative of SNN Eduworld | Kaushal Hub" },
       {
         name: "description",
         content:
@@ -41,7 +41,7 @@ export const Route = createFileRoute("/about")({
       { name: "twitter:card", content: "summary_large_image" },
     ],
     links: canonicalLinks("/about"),
-    scripts: [jsonLd(breadcrumbSchema([["About", "/about"]]))],
+    scripts: [jsonLd([webPageSchema("AboutPage", "About Kaushal Hub", "/about"), breadcrumbSchema([["About", "/about"]])])],
   }),
   component: About,
 });
@@ -53,21 +53,21 @@ const pillars: { icon: LucideIcon; title: string; text: string; to: string; cta:
     icon: GraduationCap,
     title: "Programs",
     text: "Structured learning initiatives for different audiences and stages of development.",
-    to: "/programs",
+    to: "/programs/",
     cta: "Explore Programs",
   },
   {
     icon: BookOpen,
     title: "Knowledge Library",
     text: "Practical articles and guides to help people understand problems, test ideas and make better decisions.",
-    to: "/resources",
+    to: "/resources/",
     cta: "Explore the Knowledge Library",
   },
   {
     icon: UsersRound,
     title: "Community",
     text: "A space to connect with people who are learning, building, sharing expertise and exploring opportunities.",
-    to: "/community",
+    to: "/community/",
     cta: "Join the Community",
   },
 ];
@@ -94,8 +94,8 @@ function About() {
               knowledge and opportunity.
             </p>
             <div className="kh-rise mt-8 flex flex-col gap-3 [--kh-delay:240ms] sm:flex-row">
-              <ButtonLink to="/programs">Explore Programs</ButtonLink>
-              <ButtonLink to="/contact" variant="secondary">Get in Touch</ButtonLink>
+              <ButtonLink to="/programs/">Explore Programs</ButtonLink>
+              <ButtonLink to="/contact/" variant="secondary">Get in Touch</ButtonLink>
             </div>
           </div>
           <div className="kh-rise-card relative [--kh-delay:200ms] lg:col-span-6">
@@ -203,7 +203,7 @@ function About() {
             <li key={title}>
               <Link
                 to={to}
-                onClick={to === "/community" ? joinCommunity : undefined}
+                onClick={to === "/community/" ? joinCommunity : undefined}
                 className={cn(interactiveCardSurface, "flex h-full flex-col p-6 outline-none focus-visible:ring-2 focus-visible:ring-navy focus-visible:ring-offset-2 md:p-7")}
               >
                 <span aria-hidden="true" className="grid h-12 w-12 place-items-center rounded-xl bg-tint text-navy transition-colors duration-300 group-hover:bg-saffron">

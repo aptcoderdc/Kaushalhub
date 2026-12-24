@@ -100,7 +100,7 @@ export function ProgramDetail({ program }: { program: Program }) {
 
         <div className="container-site relative">
           <Link
-            to="/programs"
+            to="/programs/"
             className="kh-rise group inline-flex min-h-11 items-center gap-2 rounded-sm text-small font-semibold text-navy outline-none hover:text-ink focus-visible:ring-2 focus-visible:ring-navy"
           >
             <ArrowLeft className="h-4 w-4 transition-transform duration-300 ease-brand group-hover:-translate-x-1" aria-hidden="true" />
@@ -133,13 +133,13 @@ export function ProgramDetail({ program }: { program: Program }) {
               <div className={cn("kh-rise mt-8 flex flex-col gap-3 [--kh-delay:320ms] sm:flex-row", compact && "max-sm:order-2 max-sm:mt-6")}>
                 {program.interestForm ? (
                   <>
-                    <ButtonLink to="/contact" search={{ interest: program.slug }} onClick={expressInterest(program.slug)}>Express Interest</ButtonLink>
-                    <ButtonLink to="/contact" search={{ interest: program.slug }} variant="secondary">Get in Touch</ButtonLink>
+                    <ButtonLink to="/contact/" search={{ interest: program.slug }} onClick={expressInterest(program.slug)}>Express Interest</ButtonLink>
+                    <ButtonLink to="/contact/" search={{ interest: program.slug }} variant="secondary">Get in Touch</ButtonLink>
                   </>
                 ) : (
                   <>
-                    <ButtonLink to="/contact" search={{ interest: program.slug }}>Get in Touch</ButtonLink>
-                    <ButtonLink to="/programs" variant="secondary">Explore all programs</ButtonLink>
+                    <ButtonLink to="/contact/" search={{ interest: program.slug }}>Get in Touch</ButtonLink>
+                    <ButtonLink to="/programs/" variant="secondary">Explore all programs</ButtonLink>
                   </>
                 )}
               </div>
@@ -235,13 +235,13 @@ export function ProgramDetail({ program }: { program: Program }) {
               <div className="mt-7 flex flex-col justify-center gap-3 sm:flex-row">
                 {program.interestForm ? (
                   <>
-                    <ButtonLink to="/contact" search={{ interest: program.slug }} onClick={expressInterest(program.slug)}>Express Interest</ButtonLink>
-                    <ButtonLink to="/contact" search={{ interest: program.slug }} variant="inverse">Get in Touch</ButtonLink>
+                    <ButtonLink to="/contact/" search={{ interest: program.slug }} onClick={expressInterest(program.slug)}>Express Interest</ButtonLink>
+                    <ButtonLink to="/contact/" search={{ interest: program.slug }} variant="inverse">Get in Touch</ButtonLink>
                   </>
                 ) : (
                   <>
-                    <ButtonLink to="/contact" search={{ interest: program.slug }}>Get in Touch</ButtonLink>
-                    <ButtonLink to="/programs" variant="inverse">Explore all programs</ButtonLink>
+                    <ButtonLink to="/contact/" search={{ interest: program.slug }}>Get in Touch</ButtonLink>
+                    <ButtonLink to="/programs/" variant="inverse">Explore all programs</ButtonLink>
                   </>
                 )}
               </div>

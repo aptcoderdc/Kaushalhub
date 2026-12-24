@@ -3,7 +3,7 @@ import { programs } from "@/lib/programs";
 
 /** Featured program, promoted in navigation and on the homepage. */
 export const featuredProgram = {
-  to: "/experience-to-enterprise",
+  to: "/experience-to-enterprise/",
   title: "Experience to Enterprise",
   tagline: "Test the leap before you take it.",
   description: "A 12-week venture-building program for experienced professionals exploring entrepreneurship.",

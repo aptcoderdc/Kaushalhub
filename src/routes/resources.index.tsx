@@ -9,13 +9,13 @@ import {
   resourceCategories,
   type ResourceCategory,
 } from "@/lib/resources";
-import { breadcrumbSchema, jsonLd } from "@/lib/seo";
+import { breadcrumbSchema, jsonLd, webPageSchema } from "@/lib/seo";
 import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/resources/")({
   head: () => ({
     meta: [
-      { title: "Knowledge Library | Practical Business Guides — Kaushal Hub" },
+      { title: "Knowledge Library: Business Guides | Kaushal Hub" },
       {
         name: "description",
         content:
@@ -32,7 +32,12 @@ export const Route = createFileRoute("/resources/")({
       { name: "twitter:card", content: "summary_large_image" },
     ],
     links: canonicalLinks("/resources"),
-    scripts: [jsonLd(breadcrumbSchema([["Knowledge Library", "/resources"]]))],
+    scripts: [
+      jsonLd([
+        webPageSchema("CollectionPage", "Knowledge Library", "/resources"),
+        breadcrumbSchema([["Knowledge Library", "/resources"]]),
+      ]),
+    ],
   }),
   component: KnowledgeLibrary,
 });
@@ -43,7 +48,7 @@ function KnowledgeLibrary() {
   const [displayLimit, setDisplayLimit] = useState(9);
   const filtered =
     filter === "all" ? published : published.filter((resource) => resource.category === filter);
-  const visible = filtered.slice(0, displayLimit);
+  const visibleCount = Math.min(displayLimit, filtered.length);
   const categoryLabels: Record<string, string> = {
     "is-a-business-idea-worth-pursuing": "IDEA VALIDATION",
     "interview-potential-customers": "CUSTOMER RESEARCH",
@@ -112,17 +117,19 @@ function KnowledgeLibrary() {
           </div>
         </div>
         <p className="mt-6 text-small text-slate" aria-live="polite">
-          Showing {visible.length} of {filtered.length} articles
+          Showing {visibleCount} of {filtered.length} articles
         </p>
-        {visible.length > 0 ? (
+        {filtered.length > 0 ? (
           <div className="mt-6 grid items-stretch gap-5 md:grid-cols-2 lg:grid-cols-3">
-            {visible.map((resource) => (
-              <ResourceCard
-                key={resource.slug}
-                resource={resource}
-                presentation="library"
-                categoryLabel={categoryLabels[resource.slug]}
-              />
+            {/* Every article is in the HTML, so search engines can follow its link; "Load More" only reveals cards. */}
+            {filtered.map((resource, index) => (
+              <div key={resource.slug} className={index < visibleCount ? "min-w-0" : "hidden"}>
+                <ResourceCard
+                  resource={resource}
+                  presentation="library"
+                  categoryLabel={categoryLabels[resource.slug]}
+                />
+              </div>
             ))}
           </div>
         ) : (
@@ -130,7 +137,7 @@ function KnowledgeLibrary() {
             No resources in this topic yet. New articles and guides are added as they are ready.
           </p>
         )}
-        {visible.length < filtered.length && (
+        {visibleCount < filtered.length && (
           <div className="mt-10 flex justify-center">
             <button
               type="button"

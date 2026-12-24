@@ -98,7 +98,7 @@ export function ProgramCardActions({ to, title, slug, interestForm, className }:
     <span className={`flex flex-wrap items-center gap-x-5 gap-y-3 ${className ?? ""}`}>
       {interestForm && (
         <Link
-          to="/contact"
+          to="/contact/"
           search={{ interest: slug }}
           onClick={expressInterest(slug)}
           className="relative z-10 inline-flex h-10 items-center rounded-full border border-saffron/60 bg-saffron/10 px-4 text-small font-semibold text-navy outline-none transition-colors duration-300 hover:border-saffron hover:bg-saffron focus-visible:ring-2 focus-visible:ring-navy focus-visible:ring-offset-2"

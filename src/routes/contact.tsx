@@ -15,7 +15,7 @@ import {
 import { Field, Section, buttonClass, cardSurface } from "@/components/site";
 import { cn } from "@/lib/utils";
 import { canonicalLinks, ogUrlMeta } from "@/lib/resources";
-import { breadcrumbSchema, jsonLd } from "@/lib/seo";
+import { breadcrumbSchema, jsonLd, webPageSchema } from "@/lib/seo";
 import { enquiryLabel, enquiryTypes } from "@/lib/forms";
 import { FormProblem, Honeypot, useFormSubmit } from "@/hooks/use-form-submit";
 import { socialProfileUrls } from "@/lib/social";
@@ -36,7 +36,7 @@ export const Route = createFileRoute("/contact")({
   },
   head: () => ({
     meta: [
-      { title: "Contact Kaushal Hub | Programs, Partnerships & Enquiries" },
+      { title: "Contact Us | Kaushal Hub" },
       {
         name: "description",
         content: "Contact Kaushal Hub with a question about our programs, a partnership idea or a general enquiry. Reach our Noida team by email, phone or WhatsApp.",
@@ -51,7 +51,7 @@ export const Route = createFileRoute("/contact")({
       { name: "twitter:card", content: "summary_large_image" },
     ],
     links: canonicalLinks("/contact"),
-    scripts: [jsonLd(breadcrumbSchema([["Contact", "/contact"]]))],
+    scripts: [jsonLd([webPageSchema("ContactPage", "Contact Kaushal Hub", "/contact"), breadcrumbSchema([["Contact", "/contact"]])])],
   }),
   component: Contact,
 });

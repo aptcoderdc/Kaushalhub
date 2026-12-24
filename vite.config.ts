@@ -17,7 +17,8 @@ const pagesBase = process.env["GITHUB_PAGES_BASE"];
  * GitHub Pages. Includes "/", so the homepage is a fully rendered index.html.
  */
 const prerenderPages = [
-  ...publishedPagePaths().map((path) => ({ path })),
+  // Slash-ending, like every link and canonical, so no page is rendered from a redirect.
+  ...publishedPagePaths().map((path) => ({ path: path.endsWith("/") ? path : `${path}/` })),
   { path: "/sitemap.xml", sitemap: { exclude: true } },
   { path: "/llms.txt", sitemap: { exclude: true } },
 ];

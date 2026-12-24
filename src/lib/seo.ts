@@ -22,6 +22,9 @@ const WEBSITE_ID = `${PUBLIC_SITE_ORIGIN}/#website`;
 /** Wide brand logo, used for social previews and as the organisation logo. */
 export const SOCIAL_IMAGE = `${PUBLIC_SITE_ORIGIN}/images/brand/kaushal-hub-logo.png`;
 
+/** Square brand mark, used as the organisation logo (Google asks for a logo that reads well when square). */
+const LOGO_MARK = `${PUBLIC_SITE_ORIGIN}/images/brand/kaushal-hub-mark-transparent.png`;
+
 type JsonLd = Record<string, unknown>;
 
 /** "<page> | Kaushal Hub" when that fits Google's ~60-character title width, else the page name alone. */
@@ -61,10 +64,21 @@ export const organizationSchema: JsonLd = {
   name: SITE_NAME,
   alternateName: "KaushalHub",
   url: publicPageUrl("/"),
-  logo: { "@type": "ImageObject", url: SOCIAL_IMAGE, width: 1877, height: 503 },
+  description:
+    "Kaushal Hub, an initiative of SNN Eduworld Pvt. Ltd., brings together practical learning programs, a Knowledge Library of business guides and a community built around knowledge and opportunity.",
+  logo: { "@type": "ImageObject", url: LOGO_MARK, width: 2048, height: 2048 },
   email: "hello@kaushalhub.in",
   telephone: phoneNumbers.map((phone) => phone.display),
   image: SOCIAL_IMAGE,
+  contactPoint: phoneNumbers.map((phone) => ({
+    "@type": "ContactPoint",
+    contactType: "customer support",
+    telephone: phone.tel,
+    email: "hello@kaushalhub.in",
+    areaServed: "IN",
+  })),
+  // Subjects the published programs and Knowledge Library cover.
+  knowsAbout: ["Entrepreneurship", "Business idea validation", "Customer research", "Pricing and unit economics", "Generative AI"],
   areaServed: { "@type": "Country", name: "India" },
   address: {
     "@type": "PostalAddress",
@@ -92,6 +106,24 @@ export const websiteSchema: JsonLd = {
   inLanguage: "en-IN",
   publisher: organizationRef,
 };
+
+/** The page itself, tied to the site and the organisation. `name` matches the page's own heading or menu name. */
+export function webPageSchema(
+  type: "WebPage" | "AboutPage" | "ContactPage" | "CollectionPage",
+  name: string,
+  path: string,
+): JsonLd {
+  const url = publicPageUrl(path);
+  return {
+    "@type": type,
+    "@id": `${url}#webpage`,
+    url,
+    name,
+    inLanguage: "en-IN",
+    isPartOf: { "@id": WEBSITE_ID },
+    ...(type === "CollectionPage" ? { publisher: organizationRef } : type === "WebPage" && path !== "/" ? {} : { about: organizationRef }),
+  };
+}
 
 /** Breadcrumb trail: Home first, then each `[name, path]` level. */
 export function breadcrumbSchema(trail: [string, string][]): JsonLd {
@@ -202,13 +234,35 @@ export function sitemapUrls() {
   return [...new Set(paths)].map((path) => publicPageUrl(path));
 }
 
+/**
+ * When each page's content last really changed (from git history), for the sitemap's `lastmod`.
+ * Update a date only when that page's visible content changes; never set them all to the build
+ * date, because search engines then stop trusting them.
+ */
+const ARTICLES_LAST_CHANGED = "2026-12-24"; // Related guides added to every article.
+const pageLastChanged: Record<string, string> = {
+  "/": "2026-12-18",
+  "/about": "2026-11-29",
+  "/programs": "2026-12-16",
+  "/experience-to-enterprise": "2026-12-16",
+  "/community": "2026-11-18",
+  "/contact": "2026-12-14",
+  "/resources": "2026-12-24",
+  "/programs/entrepreneurship-for-school-students": "2026-12-18",
+  "/programs/entrepreneurship-for-undergraduates": "2026-12-18",
+  "/programs/generative-ai-in-action": "2026-12-17",
+};
+
 export function sitemapXml() {
-  const articleDates = new Map(
-    getPublishedResources().map((resource) => [publicPageUrl(`/resources/${resource.slug}`), resource.updatedAt ?? resource.publishedAt]),
-  );
+  const lastChanged = new Map([
+    ...Object.entries(pageLastChanged).map(([path, date]) => [publicPageUrl(path), date] as const),
+    ...getPublishedResources().map(
+      (resource) => [publicPageUrl(`/resources/${resource.slug}`), resource.updatedAt ?? ARTICLES_LAST_CHANGED] as const,
+    ),
+  ]);
   const escape = (value: string) => value.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
   const entries = sitemapUrls().map((loc) => {
-    const lastmod = articleDates.get(loc);
+    const lastmod = lastChanged.get(loc);
     return `  <url>\n    <loc>${escape(loc)}</loc>${lastmod ? `\n    <lastmod>${escape(lastmod)}</lastmod>` : ""}\n  </url>`;
   });
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${entries.join("\n")}\n</urlset>\n`;

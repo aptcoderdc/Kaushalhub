@@ -5,8 +5,8 @@ import workshop from "@/assets/workshop.webp";
 import discussion from "@/assets/discussion.webp";
 import { Accordion, ButtonLink, Card, EnrollingBadge, FittPill, Section, SectionHeader, interactiveCardSurface } from "@/components/site";
 import { cn } from "@/lib/utils";
-import { canonicalLinks, ogUrlMeta, getPublishedResources } from "@/lib/resources";
-import { jsonLd, organizationSchema, websiteSchema } from "@/lib/seo";
+import { canonicalLinks, ogUrlMeta, getPublishedResources, readingTime } from "@/lib/resources";
+import { jsonLd, organizationSchema, webPageSchema, websiteSchema } from "@/lib/seo";
 import { organisationLogos } from "@/lib/organisation-logos";
 import { supportingPrograms } from "@/lib/program-nav";
 import { publicAsset } from "@/lib/public-asset";
@@ -26,7 +26,7 @@ export const Route = createFileRoute("/")({
       { name: "twitter:card", content: "summary_large_image" },
     ],
     links: canonicalLinks("/"),
-    scripts: [jsonLd([organizationSchema, websiteSchema])],
+    scripts: [jsonLd([organizationSchema, websiteSchema, webPageSchema("WebPage", "Kaushal Hub", "/")])],
   }),
   component: Home,
 });
@@ -48,7 +48,7 @@ const homepageFaqs = [
     a: (
       <>
         Kaushal Hub features programs across areas such as entrepreneurship, practical learning and
-        emerging technologies. Visit the <Link to="/programs" className={faqLinkClass}>Programs page</Link>{" "}
+        emerging technologies. Visit the <Link to="/programs/" className={faqLinkClass}>Programs page</Link>{" "}
         to explore current offerings.
       </>
     ),
@@ -58,7 +58,7 @@ const homepageFaqs = [
     a: (
       <>
         Programs provide structured learning experiences with defined topics, formats and
-        durations. The <Link to="/resources" className={faqLinkClass}>Knowledge Library</Link> offers
+        durations. The <Link to="/resources/" className={faqLinkClass}>Knowledge Library</Link> offers
         articles and practical resources that people can explore independently to learn about
         problems, opportunities and relevant concepts.
       </>
@@ -72,7 +72,7 @@ const homepageFaqs = [
     q: "How can I join the Kaushal Hub community?",
     a: (
       <>
-        Visit the <Link to="/community" className={faqLinkClass}>Community page</Link> and complete
+        Visit the <Link to="/community/" className={faqLinkClass}>Community page</Link> and complete
         the joining form. You can indicate your interests and how you would like to participate. Any
         community updates will be subject to the preferences you provide.
       </>
@@ -83,8 +83,8 @@ const homepageFaqs = [
     a: (
       <>
         Yes. If you have relevant expertise, knowledge resources, learning opportunities or a
-        collaboration idea, use the <Link to="/contact" search={{ interest: "partnership" }} className={faqLinkClass}>Partner with Us</Link>{" "}
-        option or <Link to="/contact" className={faqLinkClass}>contact us</Link> to discuss it.
+        collaboration idea, use the <Link to="/contact/" search={{ interest: "partnership" }} className={faqLinkClass}>Partner with Us</Link>{" "}
+        option or <Link to="/contact/" className={faqLinkClass}>contact us</Link> to discuss it.
         Potential collaborations will be considered based on their relevance and feasibility.
       </>
     ),
@@ -93,9 +93,9 @@ const homepageFaqs = [
     q: "How can I find out more about Kaushal Hub programs?",
     a: (
       <>
-        Visit the <Link to="/programs" className={faqLinkClass}>Programs page</Link> to explore each
+        Visit the <Link to="/programs/" className={faqLinkClass}>Programs page</Link> to explore each
         program’s audience, format and learning journey. For questions about dates or registration,{" "}
-        <Link to="/contact" className={faqLinkClass}>contact us</Link>.
+        <Link to="/contact/" className={faqLinkClass}>contact us</Link>.
       </>
     ),
   },
@@ -165,7 +165,7 @@ function AboutKaushalHub() {
             Kaushal Hub brings together practical learning, expert knowledge and opportunities to put ideas into action.
           </p>
           <div className="mt-8">
-            <ButtonLink to="/about" variant="secondary">Discover Kaushal Hub</ButtonLink>
+            <ButtonLink to="/about/" variant="secondary">Discover Kaushal Hub</ButtonLink>
           </div>
         </div>
 
@@ -223,7 +223,7 @@ function HomeKnowledgeLibrary() {
           </p>
           <h2 className="h2">Knowledge You Can Put to Work.</h2>
         </div>
-        <ButtonLink to="/resources" variant="text" className="hidden shrink-0 lg:inline-flex">Explore the Knowledge Library</ButtonLink>
+        <ButtonLink to="/resources/" variant="text" className="hidden shrink-0 lg:inline-flex">Explore the Knowledge Library</ButtonLink>
       </div>
       <p className="mt-4 max-w-3xl text-slate lg:max-w-none">Explore practical guides to validating ideas, understanding customers and making better business decisions.</p>
 
@@ -231,7 +231,7 @@ function HomeKnowledgeLibrary() {
         <div className="mt-10 grid gap-5 lg:grid-cols-12">
           {/* Lead article */}
           <Link
-            to="/resources/$slug"
+            to="/resources/$slug/"
             params={{ slug: lead.slug }}
             className="group relative flex flex-col justify-between overflow-hidden rounded-3xl border border-border/80 bg-[radial-gradient(700px_320px_at_100%_0%,oklch(0.72_0.15_62/12%),transparent_60%),linear-gradient(180deg,var(--color-tint),var(--color-card))] p-7 shadow-card outline-none transition-[box-shadow,transform] duration-500 ease-brand hover:-translate-y-1 hover:shadow-lift focus-visible:ring-2 focus-visible:ring-navy focus-visible:ring-offset-2 motion-reduce:hover:translate-y-0 md:p-10 lg:col-span-7"
           >
@@ -239,7 +239,7 @@ function HomeKnowledgeLibrary() {
             <div className="relative">
               <div className="flex flex-wrap items-center gap-2">
                 <span className="rounded-full bg-navy px-3 py-1 text-[11px] font-semibold tracking-[0.1em] text-primary-foreground">{categoryLabels[lead.slug]}</span>
-                <span className="text-[11px] font-medium tracking-[0.06em] text-slate">{lead.readingTime.toUpperCase()}</span>
+                <span className="text-[11px] font-medium tracking-[0.06em] text-slate">{readingTime(lead).toUpperCase()}</span>
               </div>
               <h3 className="mt-6 max-w-xl font-serif text-[24px] leading-8 text-navy sm:text-[28px] sm:leading-9 md:text-[34px] md:leading-[42px]">{lead.title}</h3>
               <p className="mt-4 max-w-xl text-slate">{lead.summary}</p>
@@ -255,7 +255,7 @@ function HomeKnowledgeLibrary() {
             {rest.map((resource, i) => (
               <li key={resource.slug}>
                 <Link
-                  to="/resources/$slug"
+                  to="/resources/$slug/"
                   params={{ slug: resource.slug }}
                   className={cn(interactiveCardSurface, "flex h-full gap-5 p-6 outline-none focus-visible:ring-2 focus-visible:ring-navy focus-visible:ring-offset-2")}
                 >
@@ -263,7 +263,7 @@ function HomeKnowledgeLibrary() {
                   <span className="flex min-w-0 flex-col">
                     <span className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px] font-semibold tracking-[0.08em] text-slate">
                       {categoryLabels[resource.slug]}
-                      <span className="font-medium tracking-[0.06em]">· {resource.readingTime.toUpperCase()}</span>
+                      <span className="font-medium tracking-[0.06em]">· {readingTime(resource).toUpperCase()}</span>
                     </span>
                     <span className="mt-2 font-serif text-[20px] leading-7 text-navy">{resource.title}</span>
                     <span className="mt-2 text-[15px] leading-6 text-slate">{resource.summary}</span>
@@ -280,7 +280,7 @@ function HomeKnowledgeLibrary() {
       ) : (
         <p className="mt-8 text-small text-slate">The first resources are being prepared.</p>
       )}
-      <div className="mt-8 lg:hidden"><ButtonLink to="/resources" variant="text">Explore the Knowledge Library</ButtonLink></div>
+      <div className="mt-8 lg:hidden"><ButtonLink to="/resources/" variant="text">Explore the Knowledge Library</ButtonLink></div>
     </Section>
   );
 }
@@ -337,7 +337,7 @@ function HomeCommunity() {
             <h2 className="h2 mt-4 text-balance !text-primary-foreground">Learning gets stronger when knowledge is shared.</h2>
             <p className="mt-4 max-w-2xl text-primary-foreground/75">Connect with people who are learning, building, sharing expertise and exploring new opportunities. Join the Kaushal Hub community to hear about resources, learning initiatives and ways to participate.</p>
             <div className="mt-6 flex flex-col gap-3 sm:flex-row">
-              <ButtonLink to="/community" onClick={joinCommunity}>Join the Community</ButtonLink>
+              <ButtonLink to="/community/" onClick={joinCommunity}>Join the Community</ButtonLink>
             </div>
           </div>
           <div className="lg:col-span-5">
@@ -400,7 +400,7 @@ function PartnerWithUs() {
                 <p className="mt-3 max-w-2xl text-slate">Whether you bring industry expertise, learning opportunities, practical insights or an idea for collaboration, let’s explore how we can turn it into something valuable for our community.</p>
               </div>
             </div>
-            <ButtonLink to="/contact" search={{ interest: "partnership" }} className="shrink-0">Partner with Us</ButtonLink>
+            <ButtonLink to="/contact/" search={{ interest: "partnership" }} className="shrink-0">Partner with Us</ButtonLink>
           </div>
         </div>
       </div>
@@ -426,8 +426,8 @@ function ClosingCta() {
             <h2 className="h2 mt-5 text-balance !text-primary-foreground md:!text-[44px] md:!leading-[52px]">Let’s help you take your next step.</h2>
             <p className="mx-auto mt-4 max-w-2xl text-primary-foreground/75">Explore practical learning programs, discover useful knowledge or connect with us to discuss an idea, opportunity or collaboration.</p>
             <div className="mt-7 flex flex-col justify-center gap-3 sm:flex-row">
-              <ButtonLink to="/programs">Explore Programs</ButtonLink>
-              <ButtonLink to="/contact" variant="inverse">Get in Touch</ButtonLink>
+              <ButtonLink to="/programs/">Explore Programs</ButtonLink>
+              <ButtonLink to="/contact/" variant="inverse">Get in Touch</ButtonLink>
             </div>
           </div>
         </div>
@@ -451,7 +451,7 @@ function Offerings() {
           <h2 className="h2 mt-4">Find the right program for your next step.</h2>
           <p className="mt-4 max-w-3xl text-slate">From entrepreneurship to applied AI, explore practical programs designed for different stages of learning and building.</p>
         </div>
-        <ButtonLink to="/programs" variant="text" className="hidden shrink-0 xl:inline-flex">Explore All Programs</ButtonLink>
+        <ButtonLink to="/programs/" variant="text" className="hidden shrink-0 xl:inline-flex">Explore All Programs</ButtonLink>
       </div>
 
       <div className="mt-10 grid gap-6 lg:grid-cols-12 lg:gap-8">
@@ -502,8 +502,8 @@ function Offerings() {
               })}
             </ul>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-              <ButtonLink to="/experience-to-enterprise" hash="application">Apply Now</ButtonLink>
-              <ButtonLink to="/experience-to-enterprise" variant="inverse">View Program</ButtonLink>
+              <ButtonLink to="/experience-to-enterprise/" hash="application">Apply Now</ButtonLink>
+              <ButtonLink to="/experience-to-enterprise/" variant="inverse">View Program</ButtonLink>
             </div>
           </div>
         </article>
@@ -544,7 +544,7 @@ function Offerings() {
         </div>
       </div>
 
-      <div className="mt-8 xl:hidden"><ButtonLink to="/programs" variant="text">Explore All Programs</ButtonLink></div>
+      <div className="mt-8 xl:hidden"><ButtonLink to="/programs/" variant="text">Explore All Programs</ButtonLink></div>
     </Section>
   );
 }
@@ -626,8 +626,8 @@ function Home() {
             </h1>
             <p className="kh-rise mt-6 max-w-xl text-slate [--kh-delay:180ms]">Kaushal Hub brings together practical programs, useful knowledge and opportunities to turn what you know into what you can do.</p>
             <div className="kh-rise mt-10 flex flex-col gap-3 [--kh-delay:270ms] sm:flex-row">
-              <ButtonLink to="/programs">Explore Programs</ButtonLink>
-              <ButtonLink to="/about" variant="secondary">About Kaushal Hub</ButtonLink>
+              <ButtonLink to="/programs/">Explore Programs</ButtonLink>
+              <ButtonLink to="/about/" variant="secondary">About Kaushal Hub</ButtonLink>
             </div>
           </div>
           <div className="kh-rise-card relative [--kh-delay:300ms] lg:col-span-5">
@@ -652,8 +652,8 @@ function Home() {
               </div>
               <p className="mt-4 text-small font-medium text-navy">12 weeks · Online + campus immersion at FITT, IIT Delhi</p>
               <div className="mt-6 flex flex-col gap-3 sm:flex-row">
-                <ButtonLink to="/experience-to-enterprise" hash="application">Apply Now</ButtonLink>
-                <ButtonLink to="/experience-to-enterprise" variant="secondary">
+                <ButtonLink to="/experience-to-enterprise/" hash="application">Apply Now</ButtonLink>
+                <ButtonLink to="/experience-to-enterprise/" variant="secondary">
                   View Program
                 </ButtonLink>
               </div>

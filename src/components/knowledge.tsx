@@ -16,7 +16,7 @@ import {
 } from "lucide-react";
 import { ButtonLink, Section, SectionHeader, interactiveCardSurface } from "@/components/site";
 import { cn } from "@/lib/utils";
-import { getPublishedResources, resourceCategories, type Resource, type ResourceCategory } from "@/lib/resources";
+import { getPublishedResources, readingTime, relatedResources, resourceCategories, type Resource, type ResourceCategory } from "@/lib/resources";
 
 /** Icon for each library topic. */
 export const categoryIcons: Record<ResourceCategory, LucideIcon> = {
@@ -37,12 +37,12 @@ export function ResourceCard({ resource, presentation = "default", categoryLabel
       <span aria-hidden="true" className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-tint text-navy transition-colors duration-300 group-hover:bg-navy group-hover:text-primary-foreground">
         <Icon className="h-5 w-5" strokeWidth={1.75} />
       </span>
-      <span className="mt-1 shrink-0 whitespace-nowrap rounded-full bg-saffron/10 px-2.5 py-1 text-[11px] font-semibold leading-4 tracking-[0.06em] text-saffron-ink">{resource.readingTime.toUpperCase()}</span>
+      <span className="mt-1 shrink-0 whitespace-nowrap rounded-full bg-saffron/10 px-2.5 py-1 text-[11px] font-semibold leading-4 tracking-[0.06em] text-saffron-ink">{readingTime(resource).toUpperCase()}</span>
     </div>
     <p className="mt-5 min-w-0 text-[11px] font-semibold leading-4 tracking-[0.08em] text-slate">{(categoryLabel ?? category?.title ?? "").toUpperCase()}</p>
     <h3 className="h4 mt-2 font-serif text-navy">
       <Link
-        to="/resources/$slug"
+        to="/resources/$slug/"
         params={{ slug: resource.slug }}
         className="rounded-sm outline-none after:absolute after:inset-0 after:rounded-xl focus-visible:ring-2 focus-visible:ring-navy focus-visible:ring-offset-2"
       >
@@ -75,7 +75,7 @@ export function KnowledgePreview() {
       <p className="mt-4 max-w-none text-slate">Explore practical guides to validating ideas, understanding customers and making better business decisions.</p>
     </div>
     {published.length > 0 ? <div className="mt-10 grid items-stretch gap-5 md:grid-cols-2 lg:grid-cols-3">{published.map(resource => <ResourceCard key={resource.slug} resource={resource} presentation="library" categoryLabel={categoryLabels[resource.slug]} />)}</div> : <p className="mt-8 text-small text-slate">The first resources are being prepared.</p>}
-    <div className="mt-8"><ButtonLink to="/resources" variant="text">Explore the Knowledge Library</ButtonLink></div>
+    <div className="mt-8"><ButtonLink to="/resources/" variant="text">Explore the Knowledge Library</ButtonLink></div>
   </Section>;
 }
 
@@ -83,7 +83,7 @@ const headingId = (heading: string) =>
   heading.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
 
 export function ResourceArticle({ resource }: { resource: Resource }) {
-  const related = getPublishedResources().filter(item => resource.relatedSlugs.includes(item.slug));
+  const related = relatedResources(resource);
   const category = resourceCategories.find(item => item.id === resource.category);
   const CategoryIcon = categoryIcons[resource.category] ?? BookOpen;
 
@@ -98,7 +98,7 @@ export function ResourceArticle({ resource }: { resource: Resource }) {
           <nav aria-label="Breadcrumb" className="kh-rise">
             <ol className="flex flex-wrap items-center gap-1.5 text-small text-slate">
               <li>
-                <Link to="/resources" className="group inline-flex min-h-11 items-center gap-1.5 rounded-sm font-semibold text-navy outline-none hover:text-ink focus-visible:ring-2 focus-visible:ring-navy">
+                <Link to="/resources/" className="group inline-flex min-h-11 items-center gap-1.5 rounded-sm font-semibold text-navy outline-none hover:text-ink focus-visible:ring-2 focus-visible:ring-navy">
                   <ArrowLeft className="h-4 w-4 transition-transform duration-300 ease-brand group-hover:-translate-x-1" aria-hidden="true" />
                   Knowledge Library
                 </Link>
@@ -113,7 +113,7 @@ export function ResourceArticle({ resource }: { resource: Resource }) {
             </span>
             <span className="inline-flex items-center gap-1.5 rounded-full border border-border/80 bg-card px-3 py-1 text-[12px] font-medium text-slate">
               <Clock className="h-3.5 w-3.5" aria-hidden="true" />
-              {resource.readingTime}
+              {readingTime(resource)}
             </span>
           </div>
           <h1 className="h1 kh-rise mt-5 text-balance [--kh-delay:120ms]">{resource.title}</h1>
@@ -182,7 +182,7 @@ export function ResourceArticle({ resource }: { resource: Resource }) {
           {(resource.assetUrl || resource.programLink) && (
             <div className="flex flex-wrap items-center gap-x-8 gap-y-3">
               {resource.assetUrl && <a href={resource.assetUrl} className="inline-flex items-center gap-2 font-semibold text-navy" target="_blank" rel="noopener noreferrer">Open {resource.type.toLowerCase()} <ArrowRight className="h-4 w-4" /></a>}
-              {resource.programLink && <ButtonLink to="/experience-to-enterprise" variant="text">Explore Experience to Enterprise</ButtonLink>}
+              {resource.programLink && <ButtonLink to="/experience-to-enterprise/" variant="text">Explore Experience to Enterprise</ButtonLink>}
             </div>
           )}
         </article>
@@ -193,9 +193,9 @@ export function ResourceArticle({ resource }: { resource: Resource }) {
       <Section tint>
         <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
           <SectionHeader title="Related resources" />
-          <ButtonLink to="/resources" variant="text" className="shrink-0">Knowledge Library</ButtonLink>
+          <ButtonLink to="/resources/" variant="text" className="shrink-0">Knowledge Library</ButtonLink>
         </div>
-        <div className="mt-8 grid gap-5 md:grid-cols-2">{related.map(item => <ResourceCard key={item.slug} resource={item} />)}</div>
+        <div className={cn("mt-8 grid gap-5 md:grid-cols-2", related.length === 3 && "lg:grid-cols-3")}>{related.map(item => <ResourceCard key={item.slug} resource={item} />)}</div>
       </Section>
     )}
   </>;

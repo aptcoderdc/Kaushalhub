@@ -24,7 +24,6 @@ export type Resource = {
   type: ResourceType;
   status: "draft" | "published";
   editorialApproved: boolean;
-  readingTime: string;
   introduction: string;
   sections: { heading: string; paragraphs: string[]; example?: string }[];
   nextSteps: string[];
@@ -46,7 +45,6 @@ const existingResources: Resource[] = [
     type: "Article",
     status: "published",
     editorialApproved: true,
-    readingTime: "7 min read",
     introduction:
       "Most business ideas sound reasonable in conversation. Far fewer survive contact with real customers. The difference between an idea worth pursuing and one worth setting aside is rarely how clever it sounds — it is whether a specific group of people has a problem they care enough about to solve. This article offers a practical way to assess an idea before you commit serious time or money to it.",
     sections: [
@@ -102,6 +100,7 @@ const existingResources: Resource[] = [
       "Score the idea against the decision checklist and decide: continue, revise or stop.",
     ],
     relatedSlugs: [
+      "find-business-ideas-in-problems-you-understand",
       "interview-potential-customers",
       "test-whether-customers-will-pay",
       "mvp-prototype-or-pilot",
@@ -117,7 +116,6 @@ const existingResources: Resource[] = [
     type: "Practical guide",
     status: "published",
     editorialApproved: true,
-    readingTime: "8 min read",
     introduction:
       "Customer interviews are the cheapest research tool a founder has — and the easiest to get wrong. Ask the wrong questions and people will tell you what you want to hear. Ask about real past behaviour and they will tell you what you need to know. This guide covers how to find interviewees, what to ask, what to avoid and how to turn conversations into evidence.",
     sections: [
@@ -178,7 +176,11 @@ const existingResources: Resource[] = [
       "Draft your questions around past behaviour using the sample guide above.",
       "After each interview, record what was said separately from what you think it means.",
     ],
-    relatedSlugs: ["is-a-business-idea-worth-pursuing", "test-whether-customers-will-pay"],
+    relatedSlugs: [
+      "ask-better-customer-discovery-questions",
+      "is-a-business-idea-worth-pursuing",
+      "test-whether-customers-will-pay",
+    ],
   },
   {
     slug: "test-whether-customers-will-pay",
@@ -188,7 +190,6 @@ const existingResources: Resource[] = [
     type: "Practical guide",
     status: "published",
     editorialApproved: true,
-    readingTime: "7 min read",
     introduction:
       "\"I'd definitely use that\" is easy to say and costs nothing. Payment is different: it is the moment a customer's interest becomes a decision with consequences. Testing willingness to pay early — before you build — is the strongest signal you can gather about whether an idea can become a business. This guide explains how to test it honestly.",
     sections: [
@@ -258,7 +259,6 @@ const existingResources: Resource[] = [
     type: "Article",
     status: "published",
     editorialApproved: true,
-    readingTime: "7 min read",
     introduction:
       "Prototype, MVP and pilot are often used interchangeably, but they answer different questions and cost different amounts of time and money. Choosing the wrong one means either testing too little (building the full product on faith) or testing too slowly (polishing a prototype when customers are waiting). This article explains what each term means and how to choose the smallest useful test for your situation.",
     sections: [
@@ -326,7 +326,6 @@ const existingResources: Resource[] = [
     type: "Practical guide",
     status: "published",
     editorialApproved: true,
-    readingTime: "6 min read",
     introduction:
       "Break-even analysis answers a deceptively simple question: how much do you need to sell before the business stops losing money? It will not tell you whether your idea is good, but it will tell you whether your numbers can work — and it often reveals that a venture needs far more sales, or a very different price, than the founder assumed.",
     sections: [
@@ -381,7 +380,11 @@ const existingResources: Resource[] = [
       "Stress-test the result: recompute with a lower price and higher costs.",
       "Ask whether the required volume is realistic, and what you would change if it is not.",
     ],
-    relatedSlugs: ["test-whether-customers-will-pay", "mvp-prototype-or-pilot"],
+    relatedSlugs: [
+      "calculate-unit-economics-new-venture",
+      "test-whether-customers-will-pay",
+      "mvp-prototype-or-pilot",
+    ],
   },
   {
     slug: "build-a-business-alongside-employment",
@@ -391,7 +394,6 @@ const existingResources: Resource[] = [
     type: "Article",
     status: "published",
     editorialApproved: true,
-    readingTime: "8 min read",
     introduction:
       "For many experienced professionals, the sensible route into entrepreneurship is not a dramatic resignation — it is testing an idea while employed, and letting evidence decide when (or whether) to make the leap. Done well, this approach reduces financial risk and produces a better-informed decision. Done carelessly, it can create conflicts with your employer. This article covers how to structure the effort responsibly.",
     sections: [
@@ -461,6 +463,7 @@ const existingResources: Resource[] = [
       "Write down the evidence milestones that would justify each next step, up to and including resignation.",
     ],
     relatedSlugs: [
+      "check-before-business-while-employed",
       "is-a-business-idea-worth-pursuing",
       "interview-potential-customers",
       "test-whether-customers-will-pay",
@@ -474,13 +477,14 @@ type PracticalArticleDraft = {
   title: string;
   summary: string;
   category: ResourceCategory;
-  minutes: number;
   introduction: string;
   focus: string;
   method: string[];
   example: string;
   mistakes: string;
   nextSteps: string[];
+  /** Three or more guides a reader would want next. Shown on the article, and how search engines reach the others. */
+  relatedSlugs: string[];
 };
 
 function createPracticalArticle(draft: PracticalArticleDraft): Resource {
@@ -492,7 +496,6 @@ function createPracticalArticle(draft: PracticalArticleDraft): Resource {
     type: "Practical guide",
     status: "published",
     editorialApproved: true,
-    readingTime: `${draft.minutes} min read`,
     introduction: draft.introduction,
     sections: [
       { heading: "What to focus on", paragraphs: [draft.focus] },
@@ -501,7 +504,7 @@ function createPracticalArticle(draft: PracticalArticleDraft): Resource {
       { heading: "Mistakes to avoid", paragraphs: [draft.mistakes] },
     ],
     nextSteps: draft.nextSteps,
-    relatedSlugs: [],
+    relatedSlugs: draft.relatedSlugs,
   };
 }
 
@@ -512,7 +515,6 @@ const additionalResourceDrafts: PracticalArticleDraft[] = [
     summary:
       "Use your professional experience to identify recurring problems, unmet needs and potential business opportunities.",
     category: "ideas",
-    minutes: 6,
     introduction:
       "A useful business opportunity can be close to the work you already know. Repeated workarounds, delays and hand-offs often point to needs that outsiders miss. Your experience is a source of hypotheses, but it is not proof that customers will buy.",
     focus:
@@ -531,6 +533,11 @@ const additionalResourceDrafts: PracticalArticleDraft[] = [
       "Choose one and interview people outside your immediate team about recent examples.",
       "Record what evidence would justify a small next test.",
     ],
+    relatedSlugs: [
+      "problem-validation-vs-solution-validation",
+      "ask-better-customer-discovery-questions",
+      "evaluate-business-opportunity-before-investing-savings",
+    ],
   },
   {
     slug: "problem-validation-vs-solution-validation",
@@ -538,7 +545,6 @@ const additionalResourceDrafts: PracticalArticleDraft[] = [
     summary:
       "Learn why confirming that a problem exists should come before investing in a particular solution.",
     category: "ideas",
-    minutes: 6,
     introduction:
       "Founders often move quickly from noticing a frustration to defending a preferred product. Problem validation and solution validation answer different questions: whether the need matters, and whether a proposed response works for the people who have it.",
     focus:
@@ -557,6 +563,11 @@ const additionalResourceDrafts: PracticalArticleDraft[] = [
       "Test the problem hypothesis with recent-behaviour questions.",
       "Choose a low-cost solution test only after the problem has credible evidence.",
     ],
+    relatedSlugs: [
+      "find-business-ideas-in-problems-you-understand",
+      "customers-like-idea-but-wont-buy",
+      "minimum-viable-offer-before-product",
+    ],
   },
   {
     slug: "evaluate-business-opportunity-before-investing-savings",
@@ -564,7 +575,6 @@ const additionalResourceDrafts: PracticalArticleDraft[] = [
     summary:
       "Assess customer evidence, personal financial exposure, uncertainty and the next experiment worth running.",
     category: "ideas",
-    minutes: 8,
     introduction:
       "An opportunity can be promising and still be a poor reason to risk a large amount of personal savings today. Evaluation is a sequence of evidence checks and bounded decisions, not a prediction that removes uncertainty.",
     focus:
@@ -583,6 +593,11 @@ const additionalResourceDrafts: PracticalArticleDraft[] = [
       "Choose one evidence-gathering experiment within that limit.",
       "Review the result with a trusted, independent adviser before increasing exposure.",
     ],
+    relatedSlugs: [
+      "estimate-startup-costs-before-launching",
+      "estimate-market-size-without-guessing",
+      "identify-manage-risks-before-launching",
+    ],
   },
   {
     slug: "when-to-pivot-persist-or-abandon-business-idea",
@@ -590,7 +605,6 @@ const additionalResourceDrafts: PracticalArticleDraft[] = [
     summary:
       "Use evidence, customer behaviour and predefined decision criteria to determine your next move.",
     category: "ideas",
-    minutes: 7,
     introduction:
       "A weak result can mean the idea is wrong, the test was poorly designed, or the customer group was too broad. Deciding whether to pivot, persist or stop is easier when you define what each result would mean before running the experiment.",
     focus:
@@ -609,6 +623,11 @@ const additionalResourceDrafts: PracticalArticleDraft[] = [
       "Record results and what they do not prove.",
       "Choose one next move and the evidence that would change it.",
     ],
+    relatedSlugs: [
+      "measure-whether-pilot-worked",
+      "turn-customer-interviews-into-business-decisions",
+      "evaluate-business-opportunity-before-investing-savings",
+    ],
   },
   {
     slug: "estimate-market-size-without-guessing",
@@ -616,7 +635,6 @@ const additionalResourceDrafts: PracticalArticleDraft[] = [
     summary:
       "Build a practical market estimate using customer segments, reachable buyers and realistic assumptions.",
     category: "ideas",
-    minutes: 8,
     introduction:
       "Large market statistics can make an opportunity sound attractive while saying little about the customers a new venture can actually reach. A useful early estimate starts with a specific segment and makes every assumption visible.",
     focus:
@@ -635,6 +653,11 @@ const additionalResourceDrafts: PracticalArticleDraft[] = [
       "List each input in your estimate and its source.",
       "Validate the biggest uncertain input with customer conversations.",
     ],
+    relatedSlugs: [
+      "identify-ideal-first-customer",
+      "map-competitors-and-existing-alternatives",
+      "calculate-unit-economics-new-venture",
+    ],
   },
   {
     slug: "identify-ideal-first-customer",
@@ -642,7 +665,6 @@ const additionalResourceDrafts: PracticalArticleDraft[] = [
     summary:
       "Narrow a broad audience into a specific group whose problem, urgency and ability to pay you can investigate.",
     category: "customers",
-    minutes: 6,
     introduction:
       "A first customer profile is a research tool, not a permanent label for everyone who might eventually buy. A focused group helps you learn whether a particular problem is urgent and whether you can reach the people who experience it.",
     focus:
@@ -661,6 +683,11 @@ const additionalResourceDrafts: PracticalArticleDraft[] = [
       "Compare them using problem urgency, access and buying authority.",
       "Interview several people in the strongest segment.",
     ],
+    relatedSlugs: [
+      "get-first-ten-potential-customers",
+      "estimate-market-size-without-guessing",
+      "position-business-customer-value",
+    ],
   },
   {
     slug: "map-competitors-and-existing-alternatives",
@@ -668,7 +695,6 @@ const additionalResourceDrafts: PracticalArticleDraft[] = [
     summary:
       "Understand how customers solve a problem today and where existing products, services or workarounds fall short.",
     category: "customers",
-    minutes: 7,
     introduction:
       "A competitor map is most useful when it includes everything customers already do, not only companies with similar websites. Spreadsheets, internal staff, agencies and postponing the problem are all alternatives that shape buying decisions.",
     focus:
@@ -687,6 +713,11 @@ const additionalResourceDrafts: PracticalArticleDraft[] = [
       "Compare them on the job, cost and switching effort.",
       "Test whether the gap you noticed matters enough to change behaviour.",
     ],
+    relatedSlugs: [
+      "position-business-customer-value",
+      "choose-right-pricing-model-business",
+      "customers-like-idea-but-wont-buy",
+    ],
   },
   {
     slug: "ask-better-customer-discovery-questions",
@@ -694,7 +725,6 @@ const additionalResourceDrafts: PracticalArticleDraft[] = [
     summary:
       "Design neutral questions that reveal past behaviour, real problems and purchasing decisions instead of hypothetical opinions.",
     category: "customers",
-    minutes: 6,
     introduction:
       "A discovery conversation is shaped by its questions. Asking people to imagine using an idea invites guesses and politeness; asking them to reconstruct a recent experience produces detail you can investigate.",
     focus:
@@ -713,6 +743,11 @@ const additionalResourceDrafts: PracticalArticleDraft[] = [
       "Remove leading phrases and hypothetical purchase questions.",
       "After the conversation, separate direct evidence from your interpretation.",
     ],
+    relatedSlugs: [
+      "interview-potential-customers",
+      "turn-customer-interviews-into-business-decisions",
+      "identify-ideal-first-customer",
+    ],
   },
   {
     slug: "customers-like-idea-but-wont-buy",
@@ -720,7 +755,6 @@ const additionalResourceDrafts: PracticalArticleDraft[] = [
     summary:
       "Diagnose the gap between positive feedback, urgency, willingness to pay and actual purchase behaviour.",
     category: "customers",
-    minutes: 7,
     introduction:
       "Positive feedback paired with no purchase is not a contradiction to ignore. It signals that liking the concept and making a buying decision are different events, and the gap may reveal weak urgency, unclear value, a mismatch with the buyer or a poorly timed offer.",
     focus:
@@ -739,6 +773,11 @@ const additionalResourceDrafts: PracticalArticleDraft[] = [
       "Identify the decision-maker and the unresolved buying barrier.",
       "Run one specific commitment test and record the outcome.",
     ],
+    relatedSlugs: [
+      "test-whether-customers-will-pay",
+      "ask-better-customer-discovery-questions",
+      "when-to-pivot-persist-or-abandon-business-idea",
+    ],
   },
   {
     slug: "turn-customer-interviews-into-business-decisions",
@@ -746,7 +785,6 @@ const additionalResourceDrafts: PracticalArticleDraft[] = [
     summary:
       "Organise interview evidence into recurring problems, unmet needs, buying signals and actionable next steps.",
     category: "customers",
-    minutes: 7,
     introduction:
       "Interview notes become useful when they change a decision. Without a consistent way to capture evidence, founders can remember the most enthusiastic comments and overlook repeated contradictions.",
     focus:
@@ -765,6 +803,11 @@ const additionalResourceDrafts: PracticalArticleDraft[] = [
       "Review notes by hypothesis, not by how positive the conversation felt.",
       "Write one decision and one open question after each review.",
     ],
+    relatedSlugs: [
+      "problem-validation-vs-solution-validation",
+      "when-to-pivot-persist-or-abandon-business-idea",
+      "decide-what-to-include-in-first-offer",
+    ],
   },
   {
     slug: "design-pilot-customers-agree-to-try",
@@ -772,7 +815,6 @@ const additionalResourceDrafts: PracticalArticleDraft[] = [
     summary:
       "Define a small, measurable test with a clear scope, expected outcome, timeline and customer commitment.",
     category: "building",
-    minutes: 7,
     introduction:
       "A pilot is a bounded real-world test, not an open-ended promise to build whatever a customer requests. Clear scope protects both sides and makes the result interpretable.",
     focus:
@@ -791,6 +833,11 @@ const additionalResourceDrafts: PracticalArticleDraft[] = [
       "Choose one or two observable outcomes.",
       "Agree on the review date and decision that follows.",
     ],
+    relatedSlugs: [
+      "measure-whether-pilot-worked",
+      "turn-successful-pilot-into-paying-customer",
+      "mvp-prototype-or-pilot",
+    ],
   },
   {
     slug: "minimum-viable-offer-before-product",
@@ -798,7 +845,6 @@ const additionalResourceDrafts: PracticalArticleDraft[] = [
     summary:
       "Test whether customers value an outcome through a simple service, manual process or limited offer before developing a full product.",
     category: "building",
-    minutes: 7,
     introduction:
       "A product is only one way to deliver value. A minimum viable offer can use manual work, existing tools or a narrow service to test whether a customer wants the outcome before you invest in a complete build.",
     focus:
@@ -817,6 +863,11 @@ const additionalResourceDrafts: PracticalArticleDraft[] = [
       "Design a limited offer you can deliver safely with current tools.",
       "Ask for a real commitment and track delivery effort.",
     ],
+    relatedSlugs: [
+      "decide-what-to-include-in-first-offer",
+      "ai-no-code-tools-test-business-idea",
+      "design-pilot-customers-agree-to-try",
+    ],
   },
   {
     slug: "ai-no-code-tools-test-business-idea",
@@ -824,7 +875,6 @@ const additionalResourceDrafts: PracticalArticleDraft[] = [
     summary:
       "Explore practical ways to prototype workflows, automate simple tasks and test assumptions without starting with a custom software build.",
     category: "building",
-    minutes: 8,
     introduction:
       "AI and no-code tools can reduce the time needed to create a rough prototype or automate a repetitive step. They do not validate demand by themselves, and they do not remove the need for technical expertise when reliability, security or scale requires it.",
     focus:
@@ -843,6 +893,11 @@ const additionalResourceDrafts: PracticalArticleDraft[] = [
       "Select a low-risk tool and use non-sensitive data.",
       "Test with users and document what would require professional development.",
     ],
+    relatedSlugs: [
+      "mvp-prototype-or-pilot",
+      "minimum-viable-offer-before-product",
+      "intellectual-property-founders-what-to-protect",
+    ],
   },
   {
     slug: "decide-what-to-include-in-first-offer",
@@ -850,7 +905,6 @@ const additionalResourceDrafts: PracticalArticleDraft[] = [
     summary:
       "Focus on the smallest set of features, services or deliverables needed to solve a meaningful customer problem.",
     category: "building",
-    minutes: 6,
     introduction:
       "Early offers often become too broad because founders try to satisfy every possible customer request. A narrower offer is easier to explain, deliver and evaluate.",
     focus:
@@ -869,6 +923,11 @@ const additionalResourceDrafts: PracticalArticleDraft[] = [
       "Mark every element as essential, useful later or unsupported.",
       "Test the narrow version with a customer before expanding it.",
     ],
+    relatedSlugs: [
+      "minimum-viable-offer-before-product",
+      "choose-right-pricing-model-business",
+      "design-pilot-customers-agree-to-try",
+    ],
   },
   {
     slug: "measure-whether-pilot-worked",
@@ -876,7 +935,6 @@ const additionalResourceDrafts: PracticalArticleDraft[] = [
     summary:
       "Define success measures before a pilot and use customer outcomes, usage and buying signals to decide what to improve next.",
     category: "building",
-    minutes: 7,
     introduction:
       "A pilot can feel successful because everyone was cooperative, yet leave the core business question unanswered. Measures chosen before launch make it easier to distinguish a useful result from a positive impression.",
     focus:
@@ -895,6 +953,11 @@ const additionalResourceDrafts: PracticalArticleDraft[] = [
       "Agree how each measure will be observed.",
       "Hold a review that ends with a specific proceed, revise or stop decision.",
     ],
+    relatedSlugs: [
+      "design-pilot-customers-agree-to-try",
+      "when-to-pivot-persist-or-abandon-business-idea",
+      "turn-successful-pilot-into-paying-customer",
+    ],
   },
   {
     slug: "get-first-ten-potential-customers",
@@ -902,7 +965,6 @@ const additionalResourceDrafts: PracticalArticleDraft[] = [
     summary:
       "Build a practical outreach plan using professional networks, referrals, targeted conversations and relevant communities.",
     category: "sales",
-    minutes: 7,
     introduction:
       "The first ten potential customers are usually found through focused, respectful research rather than a large advertising campaign. The aim is to reach people who match the problem you are investigating and learn whether they will take a next step.",
     focus:
@@ -921,6 +983,11 @@ const additionalResourceDrafts: PracticalArticleDraft[] = [
       "Build a list with a reason each contact is relevant.",
       "Send a small batch of tailored research invitations and learn from response patterns.",
     ],
+    relatedSlugs: [
+      "first-outreach-message-starts-conversation",
+      "identify-ideal-first-customer",
+      "build-referral-strategy-new-business",
+    ],
   },
   {
     slug: "position-business-customer-value",
@@ -928,7 +995,6 @@ const additionalResourceDrafts: PracticalArticleDraft[] = [
     summary:
       "Explain who your offer serves, which problem it solves and why a customer should consider it.",
     category: "sales",
-    minutes: 6,
     introduction:
       "Positioning helps the right customer quickly understand whether an offer is relevant. It is more than a slogan: it connects a specific audience, a meaningful problem and a credible difference in the way the outcome is delivered.",
     focus:
@@ -947,6 +1013,11 @@ const additionalResourceDrafts: PracticalArticleDraft[] = [
       "Ask target customers to explain it back in their own words.",
       "Revise based on confusion and evidence, not personal preference.",
     ],
+    relatedSlugs: [
+      "first-outreach-message-starts-conversation",
+      "map-competitors-and-existing-alternatives",
+      "build-referral-strategy-new-business",
+    ],
   },
   {
     slug: "first-outreach-message-starts-conversation",
@@ -954,7 +1025,6 @@ const additionalResourceDrafts: PracticalArticleDraft[] = [
     summary:
       "Create concise, relevant outreach that earns attention without relying on generic pitches or aggressive sales tactics.",
     category: "sales",
-    minutes: 5,
     introduction:
       "A first message should make it easy for a relevant person to understand why you contacted them and whether they want to respond. It is an invitation to a conversation, not a full product pitch.",
     focus:
@@ -973,6 +1043,11 @@ const additionalResourceDrafts: PracticalArticleDraft[] = [
       "Make one clear, low-pressure request.",
       "Review the message for accuracy, brevity and a respectful opt-out.",
     ],
+    relatedSlugs: [
+      "get-first-ten-potential-customers",
+      "position-business-customer-value",
+      "ask-better-customer-discovery-questions",
+    ],
   },
   {
     slug: "turn-successful-pilot-into-paying-customer",
@@ -980,7 +1055,6 @@ const additionalResourceDrafts: PracticalArticleDraft[] = [
     summary:
       "Connect pilot outcomes to business value, commercial proposals, pricing discussions and clear next steps.",
     category: "sales",
-    minutes: 7,
     introduction:
       "A pilot does not automatically become a contract. The transition requires a joint review of outcomes, the customer's remaining needs, the buying process and a commercial offer that both sides can evaluate.",
     focus:
@@ -999,6 +1073,11 @@ const additionalResourceDrafts: PracticalArticleDraft[] = [
       "Map the buyer, approver and remaining risks.",
       "Agree on the next commercial decision and owner.",
     ],
+    relatedSlugs: [
+      "measure-whether-pilot-worked",
+      "choose-right-pricing-model-business",
+      "build-referral-strategy-new-business",
+    ],
   },
   {
     slug: "build-referral-strategy-new-business",
@@ -1006,7 +1085,6 @@ const additionalResourceDrafts: PracticalArticleDraft[] = [
     summary:
       "Identify who can introduce you to relevant buyers and create a repeatable process for asking for useful introductions.",
     category: "sales",
-    minutes: 6,
     introduction:
       "Referrals can help a new business reach people who are difficult to approach cold, but they work best when the request is specific and the introduction is genuinely useful to both sides.",
     focus:
@@ -1025,6 +1103,11 @@ const additionalResourceDrafts: PracticalArticleDraft[] = [
       "Identify five potential connectors based on relevant context.",
       "Make a specific, low-pressure introduction request and track outcomes.",
     ],
+    relatedSlugs: [
+      "get-first-ten-potential-customers",
+      "turn-successful-pilot-into-paying-customer",
+      "simple-operating-procedures-small-business",
+    ],
   },
   {
     slug: "choose-right-pricing-model-business",
@@ -1032,7 +1115,6 @@ const additionalResourceDrafts: PracticalArticleDraft[] = [
     summary:
       "Compare project-based, subscription, usage-based and other pricing approaches against customer value and delivery costs.",
     category: "finance",
-    minutes: 7,
     introduction:
       "A pricing model determines how a customer pays and how revenue relates to the value delivered. The right model should be understandable to buyers, workable for delivery and testable with real conversations.",
     focus:
@@ -1051,6 +1133,11 @@ const additionalResourceDrafts: PracticalArticleDraft[] = [
       "Model delivery cost under each plausible pricing model.",
       "Test a clearly scoped price with the person who controls the budget.",
     ],
+    relatedSlugs: [
+      "calculate-unit-economics-new-venture",
+      "calculate-business-break-even",
+      "map-competitors-and-existing-alternatives",
+    ],
   },
   {
     slug: "revenue-profit-cash-flow-founders",
@@ -1058,7 +1145,6 @@ const additionalResourceDrafts: PracticalArticleDraft[] = [
     summary:
       "Understand why sales, accounting profit and available cash tell different stories about business health.",
     category: "finance",
-    minutes: 7,
     introduction:
       "Revenue, profit and cash are related but not interchangeable. A business can make sales and still lack cash to pay near-term bills, or show accounting profit while customer payments are delayed.",
     focus:
@@ -1077,6 +1163,11 @@ const additionalResourceDrafts: PracticalArticleDraft[] = [
       "Mark invoices by due date and actual collection date.",
       "Review the forecast regularly with an accountant or adviser as the business grows.",
     ],
+    relatedSlugs: [
+      "calculate-business-break-even",
+      "calculate-unit-economics-new-venture",
+      "how-much-money-business-needs-to-start",
+    ],
   },
   {
     slug: "estimate-startup-costs-before-launching",
@@ -1084,7 +1175,6 @@ const additionalResourceDrafts: PracticalArticleDraft[] = [
     summary:
       "Identify initial setup costs, recurring expenses, working-capital needs and financial assumptions to test.",
     category: "finance",
-    minutes: 6,
     introduction:
       "Startup cost estimates are useful when they distinguish one-time setup from ongoing operation and make uncertain assumptions visible. A single launch figure can hide the cash needed to reach the next decision point.",
     focus:
@@ -1103,6 +1193,11 @@ const additionalResourceDrafts: PracticalArticleDraft[] = [
       "Mark assumptions that need a quote or professional review.",
       "Set a spending cap tied to the next decision you need to make.",
     ],
+    relatedSlugs: [
+      "how-much-money-business-needs-to-start",
+      "revenue-profit-cash-flow-founders",
+      "calculate-business-break-even",
+    ],
   },
   {
     slug: "calculate-unit-economics-new-venture",
@@ -1110,7 +1205,6 @@ const additionalResourceDrafts: PracticalArticleDraft[] = [
     summary:
       "Assess revenue and variable costs per customer or transaction to understand contribution margin and commercial viability.",
     category: "finance",
-    minutes: 8,
     introduction:
       "Unit economics examine the revenue and costs associated with one customer, order, project or other useful unit. They help reveal whether growth could improve the business or simply multiply losses.",
     focus:
@@ -1129,6 +1223,11 @@ const additionalResourceDrafts: PracticalArticleDraft[] = [
       "List every variable cost attached to that unit.",
       "Recalculate under conservative price, cost and retention assumptions.",
     ],
+    relatedSlugs: [
+      "choose-right-pricing-model-business",
+      "revenue-profit-cash-flow-founders",
+      "calculate-business-break-even",
+    ],
   },
   {
     slug: "how-much-money-business-needs-to-start",
@@ -1136,7 +1235,6 @@ const additionalResourceDrafts: PracticalArticleDraft[] = [
     summary:
       "Estimate the cash required to validate an idea, deliver an initial offer and operate through the next decision point.",
     category: "finance",
-    minutes: 7,
     introduction:
       "The amount needed to start depends on what must be learned and delivered before the next decision, not only on the ideal finished version of the business. A staged estimate can limit exposure while preserving a credible test.",
     focus:
@@ -1155,6 +1253,11 @@ const additionalResourceDrafts: PracticalArticleDraft[] = [
       "Estimate its cash and time requirements item by item.",
       "Set a limit and review evidence before committing to the next stage.",
     ],
+    relatedSlugs: [
+      "estimate-startup-costs-before-launching",
+      "revenue-profit-cash-flow-founders",
+      "build-a-business-alongside-employment",
+    ],
   },
   {
     slug: "choose-business-structure-questions-before-register",
@@ -1162,7 +1265,6 @@ const additionalResourceDrafts: PracticalArticleDraft[] = [
     summary:
       "Understand the practical factors behind choosing an appropriate business structure and when to seek professional advice.",
     category: "legal",
-    minutes: 8,
     introduction:
       "Choosing a business structure can affect responsibility, administration, tax treatment, ownership and the ability to bring in partners. The right choice depends on the venture and jurisdiction; there is no universal best structure.",
     focus:
@@ -1181,6 +1283,11 @@ const additionalResourceDrafts: PracticalArticleDraft[] = [
       "Check current requirements through official local sources.",
       "Discuss the options with qualified legal and tax professionals before acting.",
     ],
+    relatedSlugs: [
+      "intellectual-property-founders-what-to-protect",
+      "identify-manage-risks-before-launching",
+      "simple-operating-procedures-small-business",
+    ],
   },
   {
     slug: "intellectual-property-founders-what-to-protect",
@@ -1188,7 +1295,6 @@ const additionalResourceDrafts: PracticalArticleDraft[] = [
     summary:
       "Learn the basic differences between trademarks, copyright, patents, trade secrets and confidential information.",
     category: "legal",
-    minutes: 7,
     introduction:
       "Founders create names, content, designs, inventions, processes and data, but these are not all protected in the same way. Understanding the basic categories helps identify questions to investigate before sharing or commercialising work.",
     focus:
@@ -1207,6 +1313,11 @@ const additionalResourceDrafts: PracticalArticleDraft[] = [
       "Review agreements that could affect ownership or confidentiality.",
       "Ask an IP professional which protections and searches fit the specific asset.",
     ],
+    relatedSlugs: [
+      "choose-business-structure-questions-before-register",
+      "check-before-business-while-employed",
+      "ai-no-code-tools-test-business-idea",
+    ],
   },
   {
     slug: "check-before-business-while-employed",
@@ -1214,7 +1325,6 @@ const additionalResourceDrafts: PracticalArticleDraft[] = [
     summary:
       "Review employment terms, intellectual property obligations, conflicts of interest and other constraints before proceeding.",
     category: "legal",
-    minutes: 7,
     introduction:
       "Building an idea alongside employment can be practical, but employment terms and duties may affect outside work, use of information, inventions and conflicts. A careful review should come before substantial investment or public launch.",
     focus:
@@ -1233,6 +1343,11 @@ const additionalResourceDrafts: PracticalArticleDraft[] = [
       "Document how the proposed venture is distinct and independently developed.",
       "Get qualified advice before proceeding where obligations are uncertain.",
     ],
+    relatedSlugs: [
+      "build-a-business-alongside-employment",
+      "intellectual-property-founders-what-to-protect",
+      "choose-business-structure-questions-before-register",
+    ],
   },
   {
     slug: "simple-operating-procedures-small-business",
@@ -1240,7 +1355,6 @@ const additionalResourceDrafts: PracticalArticleDraft[] = [
     summary:
       "Document repeatable tasks, responsibilities and quality checks so that essential work does not depend on memory alone.",
     category: "legal",
-    minutes: 6,
     introduction:
       "Simple procedures make repeat work easier to hand over and improve. They are most valuable for tasks that recur, affect customers or create risk when a step is missed; they need not become a large manual.",
     focus:
@@ -1259,6 +1373,11 @@ const additionalResourceDrafts: PracticalArticleDraft[] = [
       "Draft a one-page procedure with an owner and exception path.",
       "Ask a colleague to use it and revise based on observed gaps.",
     ],
+    relatedSlugs: [
+      "identify-manage-risks-before-launching",
+      "choose-business-structure-questions-before-register",
+      "decide-what-to-include-in-first-offer",
+    ],
   },
   {
     slug: "identify-manage-risks-before-launching",
@@ -1266,7 +1385,6 @@ const additionalResourceDrafts: PracticalArticleDraft[] = [
     summary:
       "Map important commercial, operational, financial and legal risks, then prioritise practical mitigation measures.",
     category: "legal",
-    minutes: 7,
     introduction:
       "Risk planning is not an exercise in predicting every bad outcome. It helps a founder identify what could materially affect customers or the venture, understand early warning signs and decide which precautions are proportionate before launch.",
     focus:
@@ -1284,6 +1402,11 @@ const additionalResourceDrafts: PracticalArticleDraft[] = [
       "List five events that could materially disrupt the first offer.",
       "For each, name an early warning sign and practical response.",
       "Assign owners and review the highest risks before launch.",
+    ],
+    relatedSlugs: [
+      "simple-operating-procedures-small-business",
+      "choose-business-structure-questions-before-register",
+      "evaluate-business-opportunity-before-investing-savings",
     ],
   },
 ];
@@ -1311,6 +1434,23 @@ export function isPublishedResource(resource: Resource) {
 
 export function getPublishedResources(source: Resource[] = resources) {
   return source.filter(isPublishedResource);
+}
+/** Published guides listed in `relatedSlugs`, in that order. */
+export function relatedResources(resource: Resource) {
+  const published = getPublishedResources();
+  return resource.relatedSlugs.flatMap((slug) => published.find((item) => item.slug === slug) ?? []);
+}
+
+const WORDS_PER_MINUTE = 200;
+/** "4 min read", from the article's actual word count (rounded up). */
+export function readingTime(resource: Resource) {
+  const text = [
+    resource.introduction,
+    ...resource.sections.flatMap(({ heading, paragraphs, example }) => [heading, ...paragraphs, example ?? ""]),
+    ...resource.nextSteps,
+  ].join(" ");
+  const words = text.split(/\s+/).filter(Boolean).length;
+  return `${Math.max(1, Math.ceil(words / WORDS_PER_MINUTE))} min read`;
 }
 export function findPublishedResource(slug: string) {
   return getPublishedResources().find((resource) => resource.slug === slug);

@@ -4,7 +4,7 @@ import workshop from "@/assets/workshop.webp";
 import { ButtonLink, EnrollingBadge, FittPill, Section, interactiveCardSurface } from "@/components/site";
 import { ProgramCardActions } from "@/components/express-interest";
 import { canonicalLinks, ogUrlMeta } from "@/lib/resources";
-import { breadcrumbSchema, jsonLd } from "@/lib/seo";
+import { breadcrumbSchema, jsonLd, webPageSchema } from "@/lib/seo";
 
 /** The layout also wraps program detail pages, which set their own canonical and schema. */
 const isProgramDetail = (matches: { routeId: unknown }[]) =>
@@ -22,7 +22,7 @@ const featuredFacts: [LucideIcon, string][] = [
 export const Route = createFileRoute("/programs")({
   head: ({ matches }) => ({
     meta: [
-      { title: "Programs | Practical Learning Programs at Kaushal Hub" },
+      { title: "Programs in Entrepreneurship & AI | Kaushal Hub" },
       {
         name: "description",
         content:
@@ -39,7 +39,7 @@ export const Route = createFileRoute("/programs")({
       ...(isProgramDetail(matches) ? [] : [ogUrlMeta("/programs")]),
     ],
     links: isProgramDetail(matches) ? [] : canonicalLinks("/programs"),
-    scripts: isProgramDetail(matches) ? [] : [jsonLd(breadcrumbSchema([["Programs", "/programs"]]))],
+    scripts: isProgramDetail(matches) ? [] : [jsonLd([webPageSchema("CollectionPage", "Programs", "/programs"), breadcrumbSchema([["Programs", "/programs"]])])],
   }),
   component: Programs,
 });
@@ -110,10 +110,10 @@ function Programs() {
               ))}
             </ul>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-              <ButtonLink to="/experience-to-enterprise" hash="application">
+              <ButtonLink to="/experience-to-enterprise/" hash="application">
                 Apply Now
               </ButtonLink>
-              <ButtonLink to="/experience-to-enterprise" variant="inverse">
+              <ButtonLink to="/experience-to-enterprise/" variant="inverse">
                 View Program
               </ButtonLink>
             </div>

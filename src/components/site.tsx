@@ -94,10 +94,10 @@ export function FittPill({ label = "In association with FITT, IIT Delhi" }: { la
 
 /* ---------- Navbar ---------- */
 const links = [
-  { to: "/programs", label: "Programs" },
-  { to: "/resources", label: "Knowledge Library" },
-  { to: "/about", label: "About" },
-  { to: "/contact", label: "Contact" },
+  { to: "/programs/", label: "Programs" },
+  { to: "/resources/", label: "Knowledge Library" },
+  { to: "/about/", label: "About" },
+  { to: "/contact/", label: "Contact" },
 ];
 const navLinkClass =
   "kh-nav-link rounded-sm text-[15px] text-ink outline-none transition-colors duration-300 hover:text-navy focus-visible:ring-2 focus-visible:ring-navy focus-visible:ring-offset-4";
@@ -287,7 +287,7 @@ function ProgramsMenu() {
         if (!event.currentTarget.contains(event.relatedTarget as Node)) hide();
       }}
     >
-      <Link to="/programs" className={navLinkClass} activeProps={{ className: "font-semibold text-navy" }} onClick={close}>
+      <Link to="/programs/" className={navLinkClass} activeProps={{ className: "font-semibold text-navy" }} onClick={close}>
         Programs
       </Link>
       <button
@@ -349,7 +349,7 @@ function ProgramsMenu() {
                 ))}
               </ul>
               <Link
-                to="/programs"
+                to="/programs/"
                 onClick={close}
                 className="group/all mt-1 flex items-center justify-between rounded-xl border-t border-border/70 px-3 pb-2 pt-3 text-small font-semibold text-navy outline-none transition-colors hover:text-ink focus-visible:ring-2 focus-visible:ring-navy"
               >
@@ -405,7 +405,7 @@ function MobileProgramsAccordion({ onNavigate }: { onNavigate: () => void }) {
               </li>
             ))}
           </ul>
-          <Link to="/programs" onClick={onNavigate} className="flex items-center justify-between rounded-lg px-1 py-2 text-small font-semibold text-navy outline-none focus-visible:ring-2 focus-visible:ring-navy">
+          <Link to="/programs/" onClick={onNavigate} className="flex items-center justify-between rounded-lg px-1 py-2 text-small font-semibold text-navy outline-none focus-visible:ring-2 focus-visible:ring-navy">
             View all programs <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </Link>
         </div>
@@ -416,7 +416,7 @@ function MobileProgramsAccordion({ onNavigate }: { onNavigate: () => void }) {
 
 export function StickyApply({
   ctaLabel = "Apply Now",
-  ctaTo = "/experience-to-enterprise",
+  ctaTo = "/experience-to-enterprise/",
   ctaHash = "application",
   ctaSearch,
   ctaOnClick,
@@ -492,16 +492,16 @@ export function Footer() {
           </div>
           <div className="min-w-0">
             {col("Explore", [
-              { label: "Programs", to: "/programs" },
-              { label: "Experience to Enterprise", to: "/experience-to-enterprise" },
-              { label: "Knowledge Library", to: "/resources" },
+              { label: "Programs", to: "/programs/" },
+              { label: "Experience to Enterprise", to: "/experience-to-enterprise/" },
+              { label: "Knowledge Library", to: "/resources/" },
             ])}
           </div>
           <div className="min-w-0">
             {col("About", [
-              { label: "About Kaushal Hub", to: "/about" },
-              { label: "Community", to: "/community" },
-              { label: "Contact Us", to: "/contact" },
+              { label: "About Kaushal Hub", to: "/about/" },
+              { label: "Community", to: "/community/" },
+              { label: "Contact Us", to: "/contact/" },
             ])}
           </div>
           <div className="col-span-2 min-w-0 sm:col-span-1">

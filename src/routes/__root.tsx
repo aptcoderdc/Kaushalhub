@@ -149,7 +149,7 @@ function RootComponent() {
   useScrollReveal(pathname);
   const programCta = {
     ctaLabel: "Apply Now",
-    ctaTo: "/experience-to-enterprise",
+    ctaTo: "/experience-to-enterprise/",
     ctaHash: "application",
   };
 
@@ -190,7 +190,7 @@ function CourseAwareStickyApply({
   return (
     <StickyApply
       ctaLabel="Express Interest"
-      ctaTo="/contact"
+      ctaTo="/contact/"
       ctaHash=""
       ctaSearch={{ interest: course.slug }}
       ctaOnClick={expressInterest(course.slug)}
