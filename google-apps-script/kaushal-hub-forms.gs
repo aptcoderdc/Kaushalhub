@@ -120,12 +120,9 @@ const FORMS = {
       ["branch", "Branch / specialisation"],
       ["yearOfStudy", "Year of study"],
     ],
-    extraColumns: [
-      ["referral", "Heard about it from"],
-      ["readDetails", "Confirmed reading the program details"],
-    ],
-    extraRequired: ["city", "referral", "readDetails"],
-    note: "The program fee is ₹5,000 for the first 50 participants and ₹7,500 thereafter. Seats are allotted on a first-come, first-served basis.",
+    extraColumns: [["referral", "Heard about it from"]],
+    extraRequired: ["city", "referral"],
+    note: "The program fee is ₹5,000. Seats are allotted on a first-come, first-served basis.",
   }),
   "interest:entrepreneurship-for-undergraduates": interestForm({
     sheet: "Young Founders Program",
