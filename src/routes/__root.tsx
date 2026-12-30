@@ -186,6 +186,10 @@ function CourseAwareStickyApply({
 }) {
   const expressInterest = useExpressInterest();
   const course = programs.find((program) => program.interestForm && pathname.replace(/\/$/, "") === program.path);
+  // The unlisted course page has its own form, so its bar points there.
+  if (pathname.replace(/\/$/, "") === "/microsoft-ai-course") {
+    return <StickyApply ctaLabel="Register Now" ctaTo="/microsoft-ai-course/" ctaHash="register" />;
+  }
   if (!course) return <StickyApply {...programCta} />;
   return (
     <StickyApply

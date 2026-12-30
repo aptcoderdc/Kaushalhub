@@ -15,12 +15,13 @@ function Done({ title, text }: { title: string; text: string }) {
 const NOT_CONNECTED =
   "Online submissions are not connected yet, so your details have not been sent or stored. The form is ready; it still needs a configured destination before launch. Please check back soon.";
 
-export function Consent({ label }: { label: string }) {
+export function Consent({ label, name = "consent", value }: { label: string; name?: string; value?: string }) {
   return (
     <label className="flex items-start gap-3 md:col-span-2">
       <input
         type="checkbox"
-        name="consent"
+        name={name}
+        value={value}
         required
         className="mt-1.5 h-4 w-4 shrink-0 accent-navy"
       />

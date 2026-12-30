@@ -15,6 +15,7 @@ import { Route as CommunityRouteImport } from './routes/community'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as ExperienceToEnterpriseRouteImport } from './routes/experience-to-enterprise'
 import { Route as LlmsDottxtRouteImport } from './routes/llms[.]txt'
+import { Route as MicrosoftAiCourseRouteImport } from './routes/microsoft-ai-course'
 import { Route as ProgramsRouteImport } from './routes/programs'
 import { Route as ResourcesRouteImport } from './routes/resources'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
@@ -50,6 +51,11 @@ const ExperienceToEnterpriseRoute = ExperienceToEnterpriseRouteImport.update({
 const LlmsDottxtRoute = LlmsDottxtRouteImport.update({
   id: '/llms.txt',
   path: '/llms.txt',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MicrosoftAiCourseRoute = MicrosoftAiCourseRouteImport.update({
+  id: '/microsoft-ai-course',
+  path: '/microsoft-ai-course',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ProgramsRoute = ProgramsRouteImport.update({
@@ -90,6 +96,7 @@ export interface FileRoutesByFullPath {
   '/contact': typeof ContactRoute
   '/experience-to-enterprise': typeof ExperienceToEnterpriseRoute
   '/llms.txt': typeof LlmsDottxtRoute
+  '/microsoft-ai-course': typeof MicrosoftAiCourseRoute
   '/programs': typeof ProgramsRouteWithChildren
   '/resources': typeof ResourcesRouteWithChildren
   '/sitemap.xml': typeof SitemapDotxmlRoute
@@ -104,6 +111,7 @@ export interface FileRoutesByTo {
   '/contact': typeof ContactRoute
   '/experience-to-enterprise': typeof ExperienceToEnterpriseRoute
   '/llms.txt': typeof LlmsDottxtRoute
+  '/microsoft-ai-course': typeof MicrosoftAiCourseRoute
   '/programs': typeof ProgramsRouteWithChildren
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/programs/$programSlug': typeof ProgramsProgramSlugRoute
@@ -118,6 +126,7 @@ export interface FileRoutesById {
   '/contact': typeof ContactRoute
   '/experience-to-enterprise': typeof ExperienceToEnterpriseRoute
   '/llms.txt': typeof LlmsDottxtRoute
+  '/microsoft-ai-course': typeof MicrosoftAiCourseRoute
   '/programs': typeof ProgramsRouteWithChildren
   '/resources': typeof ResourcesRouteWithChildren
   '/sitemap.xml': typeof SitemapDotxmlRoute
@@ -134,6 +143,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/experience-to-enterprise'
     | '/llms.txt'
+    | '/microsoft-ai-course'
     | '/programs'
     | '/resources'
     | '/sitemap.xml'
@@ -148,6 +158,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/experience-to-enterprise'
     | '/llms.txt'
+    | '/microsoft-ai-course'
     | '/programs'
     | '/sitemap.xml'
     | '/programs/$programSlug'
@@ -161,6 +172,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/experience-to-enterprise'
     | '/llms.txt'
+    | '/microsoft-ai-course'
     | '/programs'
     | '/resources'
     | '/sitemap.xml'
@@ -176,6 +188,7 @@ export interface RootRouteChildren {
   ContactRoute: typeof ContactRoute
   ExperienceToEnterpriseRoute: typeof ExperienceToEnterpriseRoute
   LlmsDottxtRoute: typeof LlmsDottxtRoute
+  MicrosoftAiCourseRoute: typeof MicrosoftAiCourseRoute
   ProgramsRoute: typeof ProgramsRouteWithChildren
   ResourcesRoute: typeof ResourcesRouteWithChildren
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
@@ -223,6 +236,13 @@ declare module '@tanstack/react-router' {
       path: '/llms.txt'
       fullPath: '/llms.txt'
       preLoaderRoute: typeof LlmsDottxtRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/microsoft-ai-course': {
+      id: '/microsoft-ai-course'
+      path: '/microsoft-ai-course'
+      fullPath: '/microsoft-ai-course'
+      preLoaderRoute: typeof MicrosoftAiCourseRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/programs': {
@@ -303,6 +323,7 @@ const rootRouteChildren: RootRouteChildren = {
   ContactRoute: ContactRoute,
   ExperienceToEnterpriseRoute: ExperienceToEnterpriseRoute,
   LlmsDottxtRoute: LlmsDottxtRoute,
+  MicrosoftAiCourseRoute: MicrosoftAiCourseRoute,
   ProgramsRoute: ProgramsRouteWithChildren,
   ResourcesRoute: ResourcesRouteWithChildren,
   SitemapDotxmlRoute: SitemapDotxmlRoute,

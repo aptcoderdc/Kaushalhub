@@ -5,7 +5,7 @@
  *
  * Receives the Contact, Join the Community and course Express Interest forms from kaushalhub.in, then:
  *   1. saves each submission as a row: "Contact", "Community", and one tab per course for
- *      Express Interest ("Microsoft AI Course", "Young Founders Program"), each with a Status column,
+ *      Express Interest ("Microsoft AI Course", "Microsoft AI Course – Direct", "Young Founders Program"), each with a Status column,
  *   2. emails the person a confirmation of what they asked (BCC to the sales address, if set),
  *   3. emails the team that a new submission needs attention.
  *
@@ -34,6 +34,13 @@ const SETTINGS = [
   ["Send team notification", "Yes", "Yes or No."],
   ["Send emails through", "Google", "Google (works straight away) or Zoho (best inbox delivery; needs the Zoho steps in SETUP.md first)."],
   ["Zoho data centre", "in", "Only for Zoho: in (zoho.in), com, eu, com.au …"],
+];
+
+/** What a course form asks about the person, unless it sets its own `profileColumns`. All required. */
+const STUDENT_PROFILE = [
+  ["college", "College / university"],
+  ["course", "Course"],
+  ["yearOfStudy", "Year of study"],
 ];
 
 /** One tab per form: the columns in order, and which fields must be filled in. */
@@ -102,6 +109,24 @@ const FORMS = {
     extraRequired: ["rollNumber"],
     note: "For the program fee and dates, please contact your institution.",
   }),
+  // Direct registration page (/microsoft-ai-course/, unlisted).
+  "interest:generative-ai-in-action-direct": interestForm({
+    sheet: "Microsoft AI Course – Direct",
+    program: "Generative AI in Action with Microsoft Intelligent Tools",
+    profileColumns: [
+      ["college", "College / university"],
+      ["rollNumber", "Enrolment / roll no."],
+      ["course", "Program of study"],
+      ["branch", "Branch / specialisation"],
+      ["yearOfStudy", "Year of study"],
+    ],
+    extraColumns: [
+      ["referral", "Heard about it from"],
+      ["readDetails", "Confirmed reading the program details"],
+    ],
+    extraRequired: ["city", "referral", "readDetails"],
+    note: "The program fee is ₹5,000 for the first 50 participants and ₹7,500 thereafter. Seats are allotted on a first-come, first-served basis.",
+  }),
   "interest:entrepreneurship-for-undergraduates": interestForm({
     sheet: "Young Founders Program",
     program: "Young Founders Program",
@@ -113,7 +138,7 @@ const FORMS = {
 };
 
 /** Shared shape of a course's Express Interest tab, plus that course's own questions. */
-function interestForm({ sheet, program, extraColumns, extraRequired = [], note }) {
+function interestForm({ sheet, program, profileColumns = STUDENT_PROFILE, extraColumns, extraRequired = [], note }) {
   return {
     sheet,
     program,
@@ -124,9 +149,7 @@ function interestForm({ sheet, program, extraColumns, extraRequired = [], note }
       ["name", "Full name"],
       ["email", "Email"],
       ["phone", "Phone / WhatsApp"],
-      ["college", "College / university"],
-      ["course", "Course"],
-      ["yearOfStudy", "Year of study"],
+      ...profileColumns,
       ["city", "City"],
       ...extraColumns,
       ["question", "Question"],
@@ -134,7 +157,7 @@ function interestForm({ sheet, program, extraColumns, extraRequired = [], note }
       ["source", "Source (link tag)"],
       ["page", "Sent from page"],
     ],
-    required: ["name", "email", "phone", "college", "course", "yearOfStudy", "consent", ...extraRequired],
+    required: ["name", "email", "phone", ...profileColumns.map(([field]) => field), "consent", ...extraRequired],
     teamSubject: (p) => `New interest: ${program} – ${p.name}${p.college ? ` (${p.college})` : ""}`,
     personSubject: () => `Thank you for your interest – ${program}`,
     personIntro: () =>
@@ -142,9 +165,7 @@ function interestForm({ sheet, program, extraColumns, extraRequired = [], note }
     personSummary: [
       ["program", "Program"],
       ["phone", "Phone / WhatsApp"],
-      ["college", "College / university"],
-      ["course", "Course"],
-      ["yearOfStudy", "Year of study"],
+      ...profileColumns,
       ["city", "City"],
       ...extraColumns,
       ["question", "Your question"],

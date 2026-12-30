@@ -19,6 +19,8 @@ const pagesBase = process.env["GITHUB_PAGES_BASE"];
 const prerenderPages = [
   // Slash-ending, like every link and canonical, so no page is rendered from a redirect.
   ...publishedPagePaths().map((path) => ({ path: path.endsWith("/") ? path : `${path}/` })),
+  // Unlisted page (shared by direct link only): nothing links to it, so it must be named here.
+  { path: "/microsoft-ai-course/", sitemap: { exclude: true } },
   { path: "/sitemap.xml", sitemap: { exclude: true } },
   { path: "/llms.txt", sitemap: { exclude: true } },
 ];

@@ -23,7 +23,7 @@ export const EXPRESS_INTEREST_HASH = "express-interest";
 const SOURCE_PARAMS = ["ref", "utm_source", "utm_medium", "utm_campaign"] as const;
 
 /** Campaign values from the current URL, e.g. { ref: "abc-college" }. */
-function readSource(): Record<string, string> {
+export function readSource(): Record<string, string> {
   const params = new URLSearchParams(window.location.search);
   const source: Record<string, string> = {};
   for (const key of SOURCE_PARAMS) {
