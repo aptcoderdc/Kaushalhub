@@ -109,9 +109,9 @@ const FORMS = {
     extraRequired: ["rollNumber"],
     note: "For the program fee and dates, please contact your institution.",
   }),
-  // Direct registration page (/microsoft-ai-course/, unlisted).
+  // Registration form on the course page and on the direct link (/microsoft-ai-course/).
   "interest:generative-ai-in-action-direct": interestForm({
-    sheet: "Microsoft AI Course – Direct",
+    sheet: "Microsoft AI Registrations",
     program: "Generative AI in Action with Microsoft Intelligent Tools",
     profileColumns: [
       ["college", "College / university"],
@@ -120,9 +120,13 @@ const FORMS = {
       ["branch", "Branch / specialisation"],
       ["yearOfStudy", "Year of study"],
     ],
-    extraColumns: [["referral", "Heard about it from"]],
-    extraRequired: ["city", "referral"],
-    note: "The program fee is ₹5,000. Seats are allotted on a first-come, first-served basis.",
+    extraColumns: [
+      ["state", "State"],
+      ["pincode", "PIN code"],
+      ["referral", "Heard about it from"],
+    ],
+    extraRequired: ["city", "pincode", "referral"],
+    note: "The program fee is ₹5,000, including GST. Seats are allotted on a first-come, first-served basis.",
   }),
   "interest:entrepreneurship-for-undergraduates": interestForm({
     sheet: "Young Founders Program",

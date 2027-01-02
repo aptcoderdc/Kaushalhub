@@ -148,8 +148,9 @@ function rupees(value: string | undefined) {
 export function programCourseSchema(program: Program): JsonLd {
   const fact = (label: string) => program.details.find((detail) => detail.label === label)?.value;
   const fee = rupees(fact("Program fee"));
+  const includesGst = /including GST/i.test(fact("Program fee") ?? "");
   const format = `${fact("Format") ?? ""} ${fact("Campus immersion") ?? ""}`.toLowerCase();
-  const location = fact("Location") ?? fact("Campus immersion");
+  const location = fact("Location") ?? fact("Venue") ?? fact("Campus immersion");
   const modes = [
     ...(format.includes("online") ? ["Online"] : []),
     ...(format.includes("campus") || format.includes("in-person") || location ? ["Onsite"] : []),
@@ -167,8 +168,8 @@ export function programCourseSchema(program: Program): JsonLd {
         category: "Paid",
         price: fee,
         priceCurrency: "INR",
-        // Fees on the site are shown excluding GST.
-        priceSpecification: { "@type": "PriceSpecification", price: fee, priceCurrency: "INR", valueAddedTaxIncluded: false },
+        // Fees exclude GST unless the page says "including GST".
+        priceSpecification: { "@type": "PriceSpecification", price: fee, priceCurrency: "INR", valueAddedTaxIncluded: includesGst },
         url: publicPageUrl(program.path),
       },
     }),
@@ -250,7 +251,7 @@ const pageLastChanged: Record<string, string> = {
   "/resources": "2026-12-24",
   "/programs/entrepreneurship-for-school-students": "2026-12-18",
   "/programs/entrepreneurship-for-undergraduates": "2026-12-18",
-  "/programs/generative-ai-in-action": "2026-12-17",
+  "/programs/generative-ai-in-action": "2027-01-02",
 };
 
 export function sitemapXml() {

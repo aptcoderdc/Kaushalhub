@@ -19,12 +19,14 @@ import {
   Target,
   UserRound,
   Users,
+  Utensils,
   type LucideIcon,
 } from "lucide-react";
 import { ButtonLink, EnrollingBadge, Section, SectionHeader, cardSurface } from "@/components/site";
 import { FacultySection } from "@/components/faculty-section";
 import { ProgramVideos } from "@/components/program-videos";
 import { StudentVoices } from "@/components/student-voices";
+import { AfterRegistering, CourseAgendaTimeline, CourseRegistrationForm, SampleCertificate } from "@/components/course-registration";
 import { useExpressInterest } from "@/components/express-interest";
 import { FITT_LOCATION_NAME, FITT_LOCATION_URL, type Program, type ProgramSection, type ProgramTopic, GST_NOTE } from "@/lib/programs";
 import { publicAsset } from "@/lib/public-asset";
@@ -52,13 +54,14 @@ const sectionTone: Record<ProgramSection["kind"], "tint" | "white" | "default"> 
   audience: "default",
   structure: "tint",
   outcomes: "white",
-  venue: "default",
+  agenda: "default",
+  register: "tint",
   videos: "white",
 };
 
 /** Icons for the program facts, by label. Unknown labels get a neutral icon. */
 const detailIcons: Record<string, LucideIcon> = {
-  Duration: Clock,
+  Duration: CalendarDays,
   "Program fee": IndianRupee,
   Eligibility: Users,
   Format: Laptop,
@@ -66,6 +69,10 @@ const detailIcons: Record<string, LucideIcon> = {
   Location: MapPin,
   Date: CalendarDays,
   Certificate: Award,
+  Timings: Clock,
+  Venue: MapPin,
+  "Who it’s for": Users,
+  Included: Utensils,
 };
 
 const topicIcons: LucideIcon[] = [Lightbulb, Target, Users, Rocket, Sparkles, BadgeCheck];
@@ -85,10 +92,18 @@ export function ProgramDetail({ program }: { program: Program }) {
   const eligibility = program.details.find((detail) => detail.label === "Eligibility")?.value;
   const compact = Boolean(program.compactMobile);
   const expressInterest = useExpressInterest();
+  const signUp =
+    program.interestForm === "register" ? (
+      <ButtonLink to={program.path} hash="register">Register Now</ButtonLink>
+    ) : (
+      <ButtonLink to="/contact/" search={{ interest: program.slug }} onClick={expressInterest(program.slug)}>Express Interest</ButtonLink>
+    );
   const heroImage = program.heroImage ?? DEFAULT_HERO_IMAGE;
   // Short facts sit two (or three) to a row on compact phones; longer ones take a full row.
   const shortFacts = program.details.filter((detail) => detail.value.length <= SHORT_FACT).length;
   const shortFactSpan = shortFacts % 3 === 0 ? "col-span-2" : "col-span-3";
+  // Seven facts fill the width as a row of four and a row of three.
+  const sevenFacts = program.details.length === 7;
 
   return (
     <>
@@ -108,8 +123,8 @@ export function ProgramDetail({ program }: { program: Program }) {
           </Link>
 
           {/* Compact pages flatten the text column on phones so the image can sit right after the heading. */}
-          <div className={cn("mt-6 grid items-center lg:grid-cols-12 lg:gap-14", compact ? "gap-0 sm:gap-10" : "gap-10")}>
-            <div className={cn("lg:col-span-7", compact && "max-sm:contents")}>
+          <div className={cn("grid items-center lg:grid-cols-12", compact ? "mt-4 gap-0 sm:gap-10 lg:gap-12" : "mt-6 gap-10 lg:gap-14")}>
+            <div className={cn(compact ? "max-sm:contents lg:col-span-6" : "lg:col-span-7")}>
               {(eligibility || program.enrolling) && (
                 <div className="kh-rise flex flex-wrap items-center gap-2 [--kh-delay:40ms]">
                   {program.enrolling && <EnrollingBadge />}
@@ -121,7 +136,7 @@ export function ProgramDetail({ program }: { program: Program }) {
                   )}
                 </div>
               )}
-              <h1 className={cn("h1 kh-rise mt-5 text-balance [--kh-delay:90ms]", compact && "max-sm:mt-4 max-sm:text-[32px] max-sm:leading-[38px]")}>{program.title}</h1>
+              <h1 className={cn("h1 kh-rise mt-5 text-balance [--kh-delay:90ms]", compact && "max-sm:mt-4 max-sm:text-[32px] max-sm:leading-[38px] md:text-[48px] md:leading-[56px]")}>{program.title}</h1>
               <p className={cn("kh-rise mt-5 font-serif text-[22px] leading-8 text-navy [--kh-delay:150ms] md:text-[26px] md:leading-9", compact && "max-sm:mt-3 max-sm:text-[19px] max-sm:leading-7")}>
                 <span className="kh-accent">{program.subtitle}</span>
               </p>
@@ -133,7 +148,7 @@ export function ProgramDetail({ program }: { program: Program }) {
               <div className={cn("kh-rise mt-8 flex flex-col gap-3 [--kh-delay:320ms] sm:flex-row", compact && "max-sm:order-2 max-sm:mt-6")}>
                 {program.interestForm ? (
                   <>
-                    <ButtonLink to="/contact/" search={{ interest: program.slug }} onClick={expressInterest(program.slug)}>Express Interest</ButtonLink>
+                    {signUp}
                     <ButtonLink to="/contact/" search={{ interest: program.slug }} variant="secondary">Get in Touch</ButtonLink>
                   </>
                 ) : (
@@ -144,7 +159,7 @@ export function ProgramDetail({ program }: { program: Program }) {
                 )}
               </div>
             </div>
-            <figure className={cn("kh-rise-card relative [--kh-delay:220ms] lg:col-span-5", compact && "max-sm:order-1 max-sm:mt-6")}>
+            <figure className={cn("kh-rise-card relative [--kh-delay:220ms]", compact ? "max-sm:order-1 max-sm:mt-6 lg:col-span-6" : "lg:col-span-5")}>
               <div aria-hidden="true" className="absolute -bottom-3 -right-3 hidden h-full w-full rounded-3xl border border-saffron/40 bg-saffron/10 sm:block" />
               {/* Shown at its own ratio so the logos along the bottom are never cropped. */}
               <img
@@ -165,9 +180,10 @@ export function ProgramDetail({ program }: { program: Program }) {
             className={cn(
               "kh-rise mt-12 grid gap-px overflow-hidden rounded-2xl border border-border/80 bg-border/70 shadow-lift [--kh-delay:380ms] sm:grid-cols-2",
               // Compact phones: short facts share a row as small tiles, long ones get the full width.
-              compact ? "max-sm:mt-8 grid-cols-6" : "grid-cols-1",
+              compact && "max-sm:mt-8 sm:mt-10",
+              compact && !sevenFacts ? "grid-cols-6" : "grid-cols-1",
               // Six facts read best as two rows of three; five or four fit one row.
-              program.details.length === 5 ? "lg:grid-cols-5" : program.details.length === 4 ? "lg:grid-cols-4" : "lg:grid-cols-3",
+              sevenFacts ? "lg:grid-cols-12" : program.details.length === 5 ? "lg:grid-cols-5" : program.details.length === 4 ? "lg:grid-cols-4" : "lg:grid-cols-3",
             )}
           >
             {program.details.map(({ label, value }, i) => {
@@ -178,8 +194,9 @@ export function ProgramDetail({ program }: { program: Program }) {
                   key={label}
                   className={cn(
                     "flex gap-3 bg-card p-5 transition-colors duration-300 hover:bg-[color-mix(in_oklch,var(--color-tint)_45%,var(--color-card))]",
-                    compact && cn(short ? cn(shortFactSpan, "max-sm:flex-col max-sm:gap-2 max-sm:p-4") : "col-span-6 max-sm:p-4", "sm:col-span-1"),
+                    compact && !sevenFacts && cn(short ? cn(shortFactSpan, "max-sm:flex-col max-sm:gap-2 max-sm:p-4") : "col-span-6 max-sm:p-4", "sm:col-span-1"),
                     i === program.details.length - 1 && program.details.length % 2 === 1 && "sm:col-span-2 lg:col-span-1",
+                    sevenFacts && (i < 4 ? "lg:col-span-3" : "lg:col-span-4"),
                   )}
                 >
                   <Icon className="mt-0.5 h-5 w-5 shrink-0 text-saffron-ink" strokeWidth={1.75} aria-hidden="true" />
@@ -226,16 +243,10 @@ export function ProgramDetail({ program }: { program: Program }) {
             <div className="relative mx-auto max-w-2xl">
               <p className="eyebrow !text-saffron">HAVE A QUESTION?</p>
               <p className="mt-4 font-serif text-[20px] leading-8 text-primary-foreground md:text-[24px] md:leading-9">{program.finalNotice}</p>
-              {program.feeNotice && (
-                <p className="mx-auto mt-4 flex w-fit items-start gap-2 text-left text-small text-primary-foreground/80">
-                  <Info className="mt-0.5 h-4 w-4 shrink-0 text-saffron" aria-hidden="true" />
-                  {program.feeNotice}
-                </p>
-              )}
               <div className="mt-7 flex flex-col justify-center gap-3 sm:flex-row">
                 {program.interestForm ? (
                   <>
-                    <ButtonLink to="/contact/" search={{ interest: program.slug }} onClick={expressInterest(program.slug)}>Express Interest</ButtonLink>
+                    {signUp}
                     <ButtonLink to="/contact/" search={{ interest: program.slug }} variant="inverse">Get in Touch</ButtonLink>
                   </>
                 ) : (
@@ -263,7 +274,7 @@ function IconTile({ icon: Icon, className }: { icon: LucideIcon; className?: str
 
 /** A fact value; the FITT, IIT Delhi campus links to its Google listing (opens in a new tab). */
 function PlaceValue({ value }: { value: string }) {
-  if (value !== FITT_LOCATION_NAME) return <>{value}</>;
+  if (value !== FITT_LOCATION_NAME && value !== `R&I Park, ${FITT_LOCATION_NAME}`) return <>{value}</>;
   return (
     <a
       href={FITT_LOCATION_URL}
@@ -278,8 +289,8 @@ function PlaceValue({ value }: { value: string }) {
   );
 }
 
-/** Tighter vertical rhythm between sections on compact phones (64px → 48px). */
-const compactPad = "max-sm:py-12";
+/** Tighter vertical rhythm between sections on compact pages: 48px on phones, 64px on larger screens instead of 96px. */
+const compactPad = "max-sm:py-12 md:py-16";
 /** Compact phones: a set of cards becomes one card with divided rows, which is quicker to scan. */
 const compactList = "max-sm:mt-8 max-sm:gap-0 max-sm:overflow-hidden max-sm:rounded-2xl max-sm:border max-sm:border-border/80 max-sm:bg-card max-sm:shadow-card";
 // Each row keeps only its top hairline (none on the first) as the divider.
@@ -383,12 +394,12 @@ function ProgramContentSection({ section, compact }: { section: ProgramSection; 
         )}
         {section.body && section.groups && <p className="mt-5 max-w-3xl text-slate">{section.body}</p>}
         {section.groups && (
-          <div className={cn("mt-10 grid gap-5 sm:grid-cols-2", section.groups.length !== 2 && "lg:grid-cols-3", compact && compactList)}>
+          <div className={cn("mt-10 grid gap-5 sm:grid-cols-2", section.groups.length !== 2 && "lg:grid-cols-3", compact && cn(compactList, "sm:mt-8 sm:max-lg:grid-cols-1"))}>
             {section.groups.map((group, i) => (
-              <article key={group.title} className={cn(cardSurface, "group p-6 hover:-translate-y-1 motion-reduce:hover:translate-y-0 md:p-7", compact && cn(compactListItem, "max-sm:flex max-sm:gap-4 max-sm:p-5"))}>
+              <article key={group.title} className={cn(cardSurface, "group p-6 hover:-translate-y-1 motion-reduce:hover:translate-y-0 md:p-7", compact && cn(compactListItem, "flex gap-4 max-sm:p-5"))}>
                 <IconTile icon={(group.icon && namedAudienceIcons[group.icon]) ?? audienceIcons[i % audienceIcons.length] ?? Users} className={cn(compact && "max-sm:h-10 max-sm:w-10")} />
                 <div>
-                  <h3 className={cn("h4 mt-5 font-serif text-navy", compact && "max-sm:mt-0.5")}>{group.title}</h3>
+                  <h3 className={cn("h4 mt-5 font-serif text-navy", compact && "mt-0.5")}>{group.title}</h3>
                   <p className="mt-2 text-[15px] leading-6 text-slate">{group.description}</p>
                 </div>
               </article>
@@ -400,23 +411,30 @@ function ProgramContentSection({ section, compact }: { section: ProgramSection; 
   }
 
   if (section.kind === "structure") {
+    // Cards fill the full width: three to a row, and a last row of two shares it equally.
+    const lastTwo = section.items.length % 3 === 2 ? section.items.length - 2 : section.items.length;
     return (
-      <Section tint className={cn(compact && compactPad)}>
-        <SectionHeader eyebrow="Program structure" title={section.title} />
-        <ol className={cn("relative mt-10 max-w-5xl", compact && "max-sm:mt-8")}>
-          {/* Compact phones drop the side rail so each card gets the full width; the number moves inside the card. */}
-          <span aria-hidden="true" className={cn("absolute bottom-6 left-[1.35rem] top-6 w-0.5 bg-gradient-to-b from-navy via-navy/30 to-saffron", compact && "max-sm:hidden")} />
+      <Section tint className={compactPad}>
+        <p className="eyebrow mb-4">Program structure</p>
+        <h2 className="h2 text-balance">{section.title}</h2>
+        <ol className={cn("mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-6", compactList)}>
           {section.items.map((item, index) => (
-            <li key={item.title} className={cn("group relative pb-5 pl-16 last:pb-0", compact && "max-sm:pb-3 max-sm:pl-0")}>
-              <span className={cn("absolute left-0 top-0 grid h-11 w-11 place-items-center rounded-full border-2 border-navy bg-card font-serif text-[16px] text-navy shadow-card transition-colors duration-300 group-hover:bg-navy group-hover:text-primary-foreground", compact && "max-sm:hidden")}>
+            <li
+              key={item.title}
+              className={cn(
+                cardSurface,
+                "flex gap-4 p-5 md:p-6",
+                compactListItem,
+                index < lastTwo ? "lg:col-span-2" : "lg:col-span-3",
+                index === section.items.length - 1 && section.items.length % 2 === 1 && "sm:max-lg:col-span-2",
+              )}
+            >
+              <span aria-hidden="true" className="grid h-10 w-10 shrink-0 place-items-center rounded-full border-2 border-navy bg-card font-serif text-[15px] text-navy">
                 {String(index + 1).padStart(2, "0")}
               </span>
-              <div className={cn(cardSurface, "grid gap-2 p-5 md:grid-cols-12 md:gap-6 md:p-6", compact && "max-sm:border-l-[3px] max-sm:border-l-saffron/70")}>
-                <h3 className="h4 font-serif text-navy md:col-span-4 md:self-start">
-                  {compact && <span aria-hidden="true" className="mr-2 font-serif text-[15px] text-saffron-ink sm:hidden">{String(index + 1).padStart(2, "0")}</span>}
-                  {item.title}
-                </h3>
-                <p className="text-[15px] leading-6 text-slate md:col-span-8">{item.description}</p>
+              <div className="min-w-0 pt-1">
+                <h3 className="h4 font-serif text-navy">{item.title}</h3>
+                <p className="mt-1.5 text-[15px] leading-6 text-slate">{item.description}</p>
               </div>
             </li>
           ))}
@@ -426,19 +444,38 @@ function ProgramContentSection({ section, compact }: { section: ProgramSection; 
   }
 
   if (section.kind === "outcomes") {
+    // One card across the full width, with an equal column for each outcome on laptops.
     return (
-      <Section white className={cn(compact && compactPad)}>
+      <Section white className={compactPad}>
         <SectionHeader eyebrow="Outcomes" title={section.title} />
-        <ul className={cn("mt-10 grid gap-4 sm:grid-cols-2", compact && compactList)}>
+        <ul className={cn(cardSurface, "mt-8 grid divide-y divide-border/70 overflow-hidden rounded-2xl lg:auto-cols-fr lg:grid-flow-col lg:divide-x lg:divide-y-0")}>
           {section.items.map((item) => (
-            <li key={item} className={cn(cardSurface, "group flex items-start gap-4 p-5", compact && cn(compactListItem, "max-sm:gap-3 max-sm:px-5 max-sm:py-4"))}>
-              <span aria-hidden="true" className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-saffron/15 text-saffron-ink transition-colors duration-300 group-hover:bg-saffron group-hover:text-navy">
+            <li key={item} className="flex items-start gap-4 p-5 lg:flex-col lg:gap-3 lg:p-6">
+              <span aria-hidden="true" className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-saffron/15 text-saffron-ink">
                 <Check className="h-4 w-4" strokeWidth={2.5} />
               </span>
-              <span className="text-ink">{item}</span>
+              <span className="leading-6 text-ink max-lg:pt-1">{item}</span>
             </li>
           ))}
         </ul>
+      </Section>
+    );
+  }
+
+  if (section.kind === "register") {
+    return (
+      <Section tint className={cn(compact && compactPad)}>
+        <SectionHeader eyebrow="Registration" title={section.title} sub={section.body} />
+        {/* The form and the column beside it start and end on the same lines. */}
+        <div className="mt-8 grid gap-6 lg:grid-cols-12 lg:gap-8">
+          <div id="register" className={cn(cardSurface, "min-w-0 scroll-mt-4 rounded-3xl p-6 md:p-8 lg:col-span-7")}>
+            <CourseRegistrationForm />
+          </div>
+          <div className="flex min-w-0 flex-col gap-6 lg:col-span-5">
+            <SampleCertificate />
+            <AfterRegistering className="flex-1" />
+          </div>
+        </div>
       </Section>
     );
   }
@@ -449,22 +486,9 @@ function ProgramContentSection({ section, compact }: { section: ProgramSection; 
 
   return (
     <Section className={cn(compact && compactPad)}>
-      <div className="grid items-start gap-8 lg:grid-cols-12 lg:gap-12">
-        <div className="lg:col-span-5">
-          <p className="eyebrow">Venue</p>
-          <h2 className="h2 mt-4 text-balance">{section.title}</h2>
-          <p className="mt-4 text-slate">{section.body}</p>
-        </div>
-        <ul className={cn(cardSurface, "divide-y divide-border/70 lg:col-span-7")}>
-          {section.details.map((detail) => (
-            <li key={detail} className={cn("flex items-start gap-4 p-5", compact && "max-sm:gap-3 max-sm:px-4 max-sm:py-3.5")}>
-              <span aria-hidden="true" className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-tint text-navy">
-                <MapPin className="h-[18px] w-[18px]" strokeWidth={1.75} />
-              </span>
-              <span className="pt-1.5 text-ink"><PlaceValue value={detail} /></span>
-            </li>
-          ))}
-        </ul>
+      <SectionHeader eyebrow="Day plan" title={section.title} sub={section.body} />
+      <div className="mt-8">
+        <CourseAgendaTimeline />
       </div>
     </Section>
   );

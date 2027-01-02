@@ -1,4 +1,5 @@
 import { facultyMembers, type FacultyMember } from "@/lib/faculty";
+import { SEATS_NOTE, courseFacts } from "@/lib/microsoft-course";
 
 /** `icon` picks an audience icon; without it, audience cards use the default icon order. */
 export type ProgramTopic = { title: string; description: string; icon?: "student" | "developer" | "venture" | "person" };
@@ -28,7 +29,11 @@ export type ProgramSection =
   | { kind: "audience"; title: string; body?: string; groups?: ProgramTopic[] }
   | { kind: "structure"; title: string; items: ProgramTopic[] }
   | { kind: "outcomes"; title: string; items: string[] }
-  | { kind: "venue"; title: string; body: string; details: string[] }
+  /** The Microsoft AI course's day plan (src/lib/microsoft-course.ts). */
+  | { kind: "agenda"; title: string; body: string }
+  /** The course's registration form and sample certificate. Keep it above "videos", whose height
+   *  settles late and would make "Register Now" links stop short of the form. */
+  | { kind: "register"; title: string; body: string }
   | { kind: "videos"; title: string; sub?: string; items: ProgramVideo[] };
 
 /** A video shown on a program page. width/height are the file's own pixel size, which sets its shape. */
@@ -72,12 +77,11 @@ export type Program = {
   /** Shows the green "Enrolling now" badge on this program's cards. */
   enrolling?: boolean;
   /**
-   * Adds an "Express Interest" popup form (course pages, program cards, phone bar). The value
-   * picks the course-specific questions: "developer" (AI/tech) or "founder" (entrepreneurship).
+   * How people sign up (course pages, program cards, phone bar):
+   * - "founder": an "Express Interest" popup with the entrepreneurship questions.
+   * - "register": "Register Now" leads to the registration form on the course page (#register).
    */
-  interestForm?: "developer" | "founder";
-  /** Short note shown in the closing section and the interest form, e.g. who to ask about fees. */
-  feeNotice?: string;
+  interestForm?: "register" | "founder";
 };
 
 /** Google listing for FITT, IIT Delhi; location facts that name the campus link here. */
@@ -315,9 +319,8 @@ export const programs: Program[] = [
     path: "/programs/generative-ai-in-action",
     title: "Generative AI in Action with Microsoft Intelligent Tools",
     enrolling: true,
-    interestForm: "developer",
-    feeNotice: "For the program fee and dates, please contact your institution.",
-    menuAudience: "For aspiring developers from colleges",
+    interestForm: "register",
+    menuAudience: "For college students from any field",
     description:
       "Learn from Microsoft experts to understand, build and responsibly use Generative AI with real-world tools.",
     metadata: [
@@ -334,18 +337,8 @@ export const programs: Program[] = [
       "Understand, build and responsibly use Generative AI with real-world tools.",
     pageDescription:
       "A one-day, hands-on program at FITT, IIT Delhi designed to introduce participants to modern Generative AI systems, Microsoft’s AI ecosystem, AI-assisted development and responsible AI use.",
-    details: [
-      { label: "Duration", value: "1 day" },
-      { label: "Location", value: "FITT, IIT Delhi" },
-      { label: "Format", value: "In-person, hands-on" },
-      {
-        label: "Focus",
-        value:
-          "Generative AI, Microsoft AI tools, AI-assisted development and Responsible AI",
-      },
-      { label: "Certificate", value: "Joint certificate from Microsoft Elevate & FITT, IIT Delhi" },
-    ],
-    heroNotice: "Explore the learning journey, program format and key outcomes.",
+    details: courseFacts,
+    heroNotice: SEATS_NOTE,
     sections: [
       {
         kind: "audience",
@@ -362,6 +355,12 @@ export const programs: Program[] = [
             icon: "venture",
             description:
               "Explore how Generative AI and AI-powered tools can support research, workflows, experimentation and business problem-solving.",
+          },
+          {
+            title: "Curious Minds from Any Field",
+            icon: "person",
+            description:
+              "Bring a problem you care about and see how AI can help you work smarter and build faster, whatever you study.",
           },
         ],
       },
@@ -408,16 +407,16 @@ export const programs: Program[] = [
         ],
       },
       {
-        kind: "venue",
-        title: "One Day at FITT, IIT Delhi",
+        kind: "agenda",
+        title: "How the Day Looks",
         body:
-          "The program is an in-person, hands-on day at FITT, IIT Delhi.",
-        details: [
-          "One-day program",
-          "In-person format",
-          "FITT, IIT Delhi",
-          "Intended for aspiring developers from colleges and aspiring entrepreneurs",
-        ],
+          "Seven steps, from your welcome to the closing questions.",
+      },
+      {
+        kind: "register",
+        title: "Reserve Your Seat",
+        body:
+          "Fill in your details, check them, then pay the program fee. Take part in the day and earn your certificate.",
       },
       {
         kind: "videos",

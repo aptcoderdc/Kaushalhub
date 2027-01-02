@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 
-const STAGGER_MS = 80;
-const MAX_DELAY_MS = 400;
+const STAGGER_MS = 40;
+const MAX_DELAY_MS = 120;
 const EASING = "cubic-bezier(0.22, 1, 0.36, 1)";
 
 /**
@@ -36,7 +36,8 @@ export function useScrollReveal(routeKey: string) {
           observer.unobserve(entry.target);
         }
       },
-      { rootMargin: "0px 0px -8% 0px", threshold: 0.08 },
+      // Starts as soon as an edge appears, so scrolling never shows an empty section.
+      { rootMargin: "0px", threshold: 0 },
     );
 
     const isGroup = (el: Element) => {
@@ -53,10 +54,10 @@ export function useScrollReveal(routeKey: string) {
       if (rect.height === 0 || rect.top < window.innerHeight * 0.92) return;
       const animation = el.animate(
         [
-          { opacity: 0, transform: "translate3d(0, 28px, 0)" },
+          { opacity: 0, transform: "translate3d(0, 16px, 0)" },
           { opacity: 1, transform: "none" },
         ],
-        { duration: 850, easing: EASING, delay: Math.min(index * STAGGER_MS, MAX_DELAY_MS), fill: "backwards" },
+        { duration: 500, easing: EASING, delay: Math.min(index * STAGGER_MS, MAX_DELAY_MS), fill: "backwards" },
       );
       animation.pause(); // Holds the first frame (hidden) until the element scrolls into view.
       pending.set(el, animation);

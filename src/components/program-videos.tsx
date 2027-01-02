@@ -156,7 +156,8 @@ export function ProgramVideos({ title, sub, items, compact }: { title: string; s
           </div>
 
           {/* Stage: each video is sized to fit inside it without changing its shape. */}
-          <div className="relative order-1 min-h-0 flex-1 [container-type:size] lg:order-2 lg:col-span-8 lg:h-full">
+          <div className="relative order-1 min-h-0 flex-1 lg:order-2 lg:col-span-8 lg:h-full lg:overflow-hidden lg:rounded-3xl lg:bg-tint">
+            <div className="absolute inset-0 [container-type:size] lg:inset-6">
             {items.map((video, index) => (
               <div
                 key={video.src}
@@ -180,6 +181,7 @@ export function ProgramVideos({ title, sub, items, compact }: { title: string; s
                 </div>
               </div>
             ))}
+            </div>
           </div>
         </div>
       </div>

@@ -34,8 +34,18 @@ export function SiteButton({ className, variant = "primary", ...props }: Compone
   return <button {...props} className={buttonClass(variant, className)} />;
 }
 export function ButtonLink({ to, hash, search, variant = "primary", children, className, onClick }: { to: string; hash?: string; search?: Record<string, unknown>; variant?: Variant; children: ReactNode; className?: string; onClick?: (event: MouseEvent<HTMLAnchorElement>) => void }) {
+  // The router does not scroll when the URL already ends in this #hash, so a second click on
+  // "Register Now" or "Apply Now" would do nothing. Scroll to the section ourselves in that case.
+  const handleClick = (event: MouseEvent<HTMLAnchorElement>) => {
+    onClick?.(event);
+    if (!hash || event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey) return;
+    const target = window.location.hash === `#${hash}` ? document.getElementById(hash) : null;
+    if (!target) return;
+    event.preventDefault();
+    target.scrollIntoView();
+  };
   return (
-    <Link to={to} {...(hash ? { hash } : {})} {...(search ? { search } : {})} {...(onClick ? { onClick } : {})} className={buttonClass(variant, className)}>
+    <Link to={to} {...(hash ? { hash } : {})} {...(search ? { search } : {})} onClick={handleClick} className={buttonClass(variant, className)}>
       {children}{variant === "text" && <ArrowRight className="h-4 w-4 transition-transform duration-300 ease-brand group-hover:translate-x-1 group-hover/btn:translate-x-1 motion-reduce:transition-none" />}
     </Link>
   );
@@ -685,7 +695,7 @@ export function Step({ n, title, text }: { n: number; title: string; text: strin
 }
 
 /* ---------- Form field ---------- */
-const inputCls = "mt-2 w-full rounded-lg border border-border bg-card px-4 py-3 text-[16px] text-ink shadow-[inset_0_1px_2px_oklch(0.27_0.07_257/4%)] outline-none transition-[border-color,box-shadow] duration-300 ease-brand hover:border-navy/30 focus:border-navy focus:shadow-[0_0_0_4px_oklch(0.27_0.07_257/10%)]";
+export const inputCls = "mt-2 w-full rounded-lg border border-border bg-card px-4 py-3 text-[16px] text-ink shadow-[inset_0_1px_2px_oklch(0.27_0.07_257/4%)] outline-none transition-[border-color,box-shadow] duration-300 ease-brand hover:border-navy/30 focus:border-navy focus:shadow-[0_0_0_4px_oklch(0.27_0.07_257/10%)]";
 export function Field({ label, name, type = "text", required, as, options, placeholder, min, autoComplete }: { label: string; name: string; type?: string; required?: boolean; as?: "textarea" | "select"; options?: string[]; placeholder?: string; min?: string; autoComplete?: string }) {
   return (
     <label className="block">

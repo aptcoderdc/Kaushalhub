@@ -7,6 +7,7 @@
  *
  * If FORMS_ENDPOINT is ever emptied, submissions are not sent anywhere and the forms say so plainly.
  */
+import { REGISTRATION_SLUG } from "@/lib/microsoft-course";
 
 /**
  * The Apps Script web app URL (ends in `/exec`). Public by design: it only accepts form posts.
@@ -99,9 +100,30 @@ export async function submitForm(kind: FormKind, form: HTMLFormElement, startedA
     body.append(name, clean.slice(0, MAX_FIELD_LENGTH));
   }
 
+  let { response, result } = await send(body);
+  if (result?.error === "Unknown form." && body.get("programSlug") === REGISTRATION_SLUG) {
+    ({ response, result } = await send(asEarlierInterestForm(body)));
+  }
+  if (!response.ok || !result?.ok) throw new Error(result?.error ?? `Submission failed (${response.status})`);
+}
+
+async function send(body: URLSearchParams) {
   const response = await fetch(FORMS_ENDPOINT, { method: "POST", body });
   const result = (await response.json().catch(() => null)) as { ok?: boolean; error?: string } | null;
-  if (!response.ok || !result?.ok) throw new Error(result?.error ?? `Submission failed (${response.status})`);
+  return { response, result };
+}
+
+/**
+ * Until the Apps Script with the registration tab is deployed, it answers "Unknown form." So that
+ * nobody's registration is lost, it is then saved in the course's earlier tab ("Microsoft AI
+ * Course"), with the answers that tab has no column for kept together under the question.
+ */
+function asEarlierInterestForm(body: URLSearchParams) {
+  const earlier = new URLSearchParams(body);
+  earlier.set("programSlug", "generative-ai-in-action");
+  const extras = [["branch", "Branch"], ["pincode", "PIN code"], ["state", "State"], ["referral", "Found us through"]] as const;
+  earlier.set("question", ["Registration form", ...extras.map(([name, label]) => `${label}: ${body.get(name) ?? ""}`)].join(" · "));
+  return earlier;
 }
 
 /** Contact form enquiry types. `key` is what pages pass as `/contact?interest=<key>` to preselect one. */

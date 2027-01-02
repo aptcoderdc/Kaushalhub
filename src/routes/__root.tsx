@@ -174,8 +174,8 @@ function RootComponent() {
 }
 
 /**
- * Phone bottom bar. On a course that takes expressions of interest it opens that course's
- * Express Interest popup; everywhere else it points to the Experience to Enterprise application.
+ * Phone bottom bar. On a course page it opens that course's Express Interest popup or goes to its
+ * registration form; everywhere else it points to the Experience to Enterprise application.
  */
 function CourseAwareStickyApply({
   pathname,
@@ -191,6 +191,7 @@ function CourseAwareStickyApply({
     return <StickyApply ctaLabel="Register Now" ctaTo="/microsoft-ai-course/" ctaHash="register" />;
   }
   if (!course) return <StickyApply {...programCta} />;
+  if (course.interestForm === "register") return <StickyApply ctaLabel="Register Now" ctaTo={course.path} ctaHash="register" />;
   return (
     <StickyApply
       ctaLabel="Express Interest"

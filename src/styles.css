@@ -209,6 +209,30 @@
 }
 .kh-panel { animation: kh-panel-in 0.4s var(--kh-ease) both; }
 
+/* ---- Day timeline (CourseAgendaTimeline): a line runs through the steps and lights each icon ---- */
+.kh-step-icon { transition: background-color 0.3s var(--kh-ease), border-color 0.3s var(--kh-ease), color 0.3s var(--kh-ease); }
+.kh-step-line { transform-origin: top; }
+@media (min-width: 1024px) { .kh-step-line { transform-origin: left; } }
+@keyframes kh-step-line-down { from { transform: scaleY(0); } }
+@keyframes kh-step-line-across { from { transform: scaleX(0); } }
+@keyframes kh-step-icon {
+  from { transform: scale(0.7); border-color: var(--color-border); background-color: var(--color-card); color: var(--color-slate); box-shadow: 0 0 0 0 color-mix(in oklab, var(--color-saffron) 45%, transparent); }
+  55% { transform: scale(1.12); }
+  to { box-shadow: 0 0 0 12px transparent; }
+}
+@keyframes kh-step-text { from { opacity: 0.2; transform: translate3d(0, 10px, 0); } }
+.kh-step[data-step="off"] .kh-step-line { transform: scale(0); }
+.kh-step[data-step="off"] .kh-step-icon { transform: scale(0.7); border-color: var(--color-border); background-color: var(--color-card); color: var(--color-slate); transition: none; }
+.kh-step[data-step="off"] .kh-step-text { opacity: 0.2; transform: translate3d(0, 10px, 0); }
+.kh-step[data-step="on"] .kh-step-icon { animation: kh-step-icon 0.6s var(--kh-ease) backwards; }
+.kh-step[data-step="on"] .kh-step-text { animation: kh-step-text 0.5s var(--kh-ease) backwards; }
+.kh-step[data-step="on"] .kh-step-line { animation: kh-step-line-down 0.45s 0.2s ease-in-out backwards; }
+@media (min-width: 1024px) {
+  .kh-step[data-step="on"] .kh-step-icon,
+  .kh-step[data-step="on"] .kh-step-text { animation-delay: var(--step-delay, 0ms); }
+  .kh-step[data-step="on"] .kh-step-line { animation-name: kh-step-line-across; animation-duration: 0.3s; animation-delay: calc(var(--step-delay, 0ms) + 60ms); }
+}
+
 /* ---- Mobile menu ---- */
 @keyframes kh-drop {
   from { opacity: 0; transform: translate3d(0, -8px, 0); }

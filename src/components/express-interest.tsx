@@ -1,6 +1,6 @@
 import { createContext, useContext, useEffect, useState, type MouseEvent, type ReactNode } from "react";
 import { Link, useRouterState } from "@tanstack/react-router";
-import { ArrowRight, Check, Info } from "lucide-react";
+import { ArrowRight, Check } from "lucide-react";
 import { Consent } from "@/components/ApplyForm";
 import { FormDialog, isPlainClick } from "@/components/form-dialog";
 import { Field, buttonClass } from "@/components/site";
@@ -10,12 +10,13 @@ import { programs, type Program } from "@/lib/programs";
 
 /**
  * "Express Interest" popup for courses that take expressions of interest rather than
- * applications (programs with `interestForm`). One dialog for the whole site; buttons open it
+ * applications (programs with `interestForm: "founder"`). One dialog for the whole site; buttons open it
  * for a specific course. The buttons link to /contact?interest=<course> underneath, so they still
  * work without JavaScript or when opened in a new tab.
  *
  * Shareable link: a course page URL ending in #express-interest opens the popup straight away,
- * e.g. https://kaushalhub.in/programs/generative-ai-in-action/?ref=abc-college#express-interest
+ * e.g. https://kaushalhub.in/programs/entrepreneurship-for-undergraduates/?ref=abc-college#express-interest
+ * On a course with its own registration form ("register"), such links go to that form instead.
  * Any `ref` / `utm_*` values in that link are sent with the form, so each college or campaign
  * link can be told apart in the sheet.
  */
@@ -41,7 +42,7 @@ export function ExpressInterestProvider({ children }: { children: ReactNode }) {
   const [session, setSession] = useState(0);
   const [source, setSource] = useState<Record<string, string>>({});
   const show = (slug: string) => {
-    const found = programs.find((item) => item.slug === slug && item.interestForm);
+    const found = programs.find((item) => item.slug === slug && item.interestForm === "founder");
     if (!found) return;
     setProgram(found);
     setSource(readSource());
@@ -54,7 +55,8 @@ export function ExpressInterestProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     if (window.location.hash !== `#${EXPRESS_INTEREST_HASH}`) return;
     const course = programs.find((item) => item.interestForm && pathname.replace(/\/$/, "") === item.path);
-    if (course) show(course.slug);
+    if (course?.interestForm === "register") document.getElementById("register")?.scrollIntoView();
+    else if (course) show(course.slug);
     // `show` only reads stable data; re-running on every render is not wanted.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [pathname]);
@@ -87,25 +89,27 @@ export function useExpressInterest() {
   };
 }
 
+const signUpClass =
+  "relative z-10 inline-flex h-10 items-center rounded-full border border-saffron/60 bg-saffron/10 px-4 text-small font-semibold text-navy outline-none transition-colors duration-300 hover:border-saffron hover:bg-saffron focus-visible:ring-2 focus-visible:ring-navy focus-visible:ring-offset-2";
+
 /**
  * Bottom row of a program card. "View Program" is the card's link and covers the whole card
- * (its ::after fills the card, which must be `relative`); "Express Interest", for courses that
- * take it, sits above that layer so it opens the popup instead.
+ * (its ::after fills the card, which must be `relative`); "Register Now" or "Express Interest",
+ * for courses that take it, sits above that layer so it has its own action.
  */
 export function ProgramCardActions({ to, title, slug, interestForm, className }: { to: string; title: string; slug: string; interestForm?: string | undefined; className?: string }) {
   const expressInterest = useExpressInterest();
   return (
     <span className={`flex flex-wrap items-center gap-x-5 gap-y-3 ${className ?? ""}`}>
-      {interestForm && (
-        <Link
-          to="/contact/"
-          search={{ interest: slug }}
-          onClick={expressInterest(slug)}
-          className="relative z-10 inline-flex h-10 items-center rounded-full border border-saffron/60 bg-saffron/10 px-4 text-small font-semibold text-navy outline-none transition-colors duration-300 hover:border-saffron hover:bg-saffron focus-visible:ring-2 focus-visible:ring-navy focus-visible:ring-offset-2"
-        >
+      {interestForm === "register" ? (
+        <Link to={to} hash="register" className={signUpClass}>
+          Register Now<span className="sr-only">: {title}</span>
+        </Link>
+      ) : interestForm ? (
+        <Link to="/contact/" search={{ interest: slug }} onClick={expressInterest(slug)} className={signUpClass}>
           Express Interest
         </Link>
-      )}
+      ) : null}
       <Link
         to={to}
         className="inline-flex items-center gap-2 text-small font-semibold text-navy outline-none after:absolute after:inset-0 after:content-[''] focus-visible:underline"
@@ -118,7 +122,6 @@ export function ProgramCardActions({ to, title, slug, interestForm, className }:
 }
 
 const yearsOfStudy = ["1st year", "2nd year", "3rd year", "4th year", "5th year", "Recently graduated", "Other"];
-const aiExperience = ["New to AI tools", "I use tools like ChatGPT or Copilot", "I have built projects using AI"];
 const ventureStages = ["Just exploring entrepreneurship", "I have an idea", "I’m already building something"];
 
 function InterestForm({ program, source, onDone }: { program: Program; source: Record<string, string>; onDone: () => void }) {
@@ -154,51 +157,29 @@ function InterestForm({ program, source, onDone }: { program: Program; source: R
       <Field label="Email address" name="email" type="email" required autoComplete="email" />
       <Field label="Phone / WhatsApp number" name="phone" type="tel" required autoComplete="tel" />
       <Field label="City (optional)" name="city" autoComplete="address-level2" />
-      {program.interestForm === "developer" ? (
-        <>
-          <Field label="College / university" name="college" required autoComplete="organization" />
-          <Field label="Roll / enrolment no." name="rollNumber" required />
-        </>
-      ) : (
-        <div className="md:col-span-2">
-          <Field label="College / university" name="college" required autoComplete="organization" />
-        </div>
-      )}
+      <div className="md:col-span-2">
+        <Field label="College / university" name="college" required autoComplete="organization" />
+      </div>
       <Field
         label="Course"
         name="course"
         required
-        placeholder={program.interestForm === "developer" ? "e.g. B.Tech Computer Science" : "e.g. BBA, B.Tech, B.Com"}
+        placeholder="e.g. BBA, B.Tech, B.Com"
       />
       <Field label="Year of study" name="yearOfStudy" as="select" required options={yearsOfStudy} />
 
-      {program.interestForm === "developer" ? (
-        <div className="md:col-span-2">
-          <Field label="Your experience with AI tools (optional)" name="aiExperience" as="select" options={aiExperience} />
-        </div>
-      ) : (
-        <>
-          <div className="md:col-span-2">
-            <Field label="Where are you with your idea? (optional)" name="ventureStage" as="select" options={ventureStages} />
-          </div>
-          <div className="md:col-span-2">
-            <Field label="Tell us briefly about your idea (optional)" name="ideaSummary" as="textarea" />
-          </div>
-        </>
-      )}
+      <div className="md:col-span-2">
+        <Field label="Where are you with your idea? (optional)" name="ventureStage" as="select" options={ventureStages} />
+      </div>
+      <div className="md:col-span-2">
+        <Field label="Tell us briefly about your idea (optional)" name="ideaSummary" as="textarea" />
+      </div>
 
       <div className="md:col-span-2">
         <Field label="Anything you’d like to ask? (optional)" name="question" as="textarea" />
       </div>
 
       <Consent label={`I agree to be contacted by Kaushal Hub about the ${program.title}.`} />
-
-      {program.feeNotice && (
-        <p className="flex gap-3 rounded-xl border border-navy/15 bg-tint p-4 text-small leading-6 text-navy md:col-span-2">
-          <Info className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
-          {program.feeNotice}
-        </p>
-      )}
 
       <FormProblem status={status} fallback={`You can also write to hello@kaushalhub.in or call ${PHONE_TEXT}.`} />
 
