@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Award, CalendarDays, Clock, IndianRupee, MapPin, Users, Utensils, type LucideIcon } from "lucide-react";
-import { CourseAgenda, CourseRegistrationForm, SampleCertificate } from "@/components/course-registration";
+import { CourseAgenda, CourseBrochureLink, CoursePrice, CourseRegistrationForm, SampleCertificate } from "@/components/course-registration";
 import { cardSurface } from "@/components/site";
 import { phoneNumbers } from "@/lib/contact";
 import { COURSE_TITLE, courseFacts } from "@/lib/microsoft-course";
@@ -67,6 +67,7 @@ function MicrosoftAiCourse() {
               A hands-on day with Microsoft at FITT, IIT Delhi, for curious minds and problem-solvers from any field who
               want to use AI to work smarter and build faster.
             </p>
+            <CourseBrochureLink className="mt-6 self-start" />
             <dl className="kh-rise mt-8 flex flex-1 flex-col divide-y divide-border/70 overflow-hidden rounded-3xl border border-border/80 bg-card shadow-card [--kh-delay:240ms]">
               {courseFacts.map(({ label, value }, index) => {
                 const Icon = factIcons[index] ?? Award;
@@ -75,7 +76,7 @@ function MicrosoftAiCourse() {
                   <Icon className="h-5 w-5 shrink-0 text-saffron-ink" strokeWidth={1.75} aria-hidden="true" />
                   <div className="min-w-0 flex-1 sm:flex sm:items-center sm:gap-5">
                     <dt className="text-small leading-6 text-slate sm:w-24 sm:shrink-0">{label}</dt>
-                    <dd className="min-w-0 font-medium leading-6 text-navy">{value}</dd>
+                    <dd className="min-w-0 font-medium leading-6 text-navy">{index === 0 ? <CoursePrice note /> : value}</dd>
                   </div>
                 </div>
                 );

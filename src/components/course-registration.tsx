@@ -1,5 +1,5 @@
 import { Fragment, useEffect, useRef, useState, type CSSProperties, type FormEvent } from "react";
-import { Building2, Check, Coffee, Laptop, MessageCircleQuestion, Presentation, Rocket, Utensils, type LucideIcon } from "lucide-react";
+import { Building2, Check, Coffee, FileText, Laptop, MessageCircleQuestion, Presentation, Rocket, Utensils, type LucideIcon } from "lucide-react";
 import { Consent } from "@/components/ApplyForm";
 import { readSource } from "@/components/express-interest";
 import { Field, buttonClass, cardSurface, inputCls } from "@/components/site";
@@ -7,8 +7,10 @@ import { FormProblem, Honeypot, useFormSubmit } from "@/hooks/use-form-submit";
 import { PHONE_TEXT, phoneNumbers } from "@/lib/contact";
 import { checkContactFields } from "@/lib/forms";
 import {
+  COURSE_BROCHURE_URL,
   COURSE_FEE,
   COURSE_FEE_NOTE,
+  COURSE_REGULAR_FEE,
   COURSE_TITLE,
   REGISTRATION_SLUG,
   SEATS_NOTE,
@@ -20,6 +22,52 @@ import {
 import { isPincode, lookupPincode } from "@/lib/pincode";
 import { publicAsset } from "@/lib/public-asset";
 import { cn } from "@/lib/utils";
+
+/** The regular fee crossed out, then the fee people pay. */
+export function CoursePrice({ note, className }: { note?: boolean; className?: string }) {
+  return (
+    <span className={cn("inline-flex flex-wrap items-baseline gap-x-2", className)}>
+      {COURSE_REGULAR_FEE && (
+        <s className="font-normal text-slate decoration-saffron-ink/70">
+          <span className="sr-only">Regular fee </span>
+          {COURSE_REGULAR_FEE}
+        </s>
+      )}
+      <span>
+        {COURSE_REGULAR_FEE && <span className="sr-only">Fee now </span>}
+        {COURSE_FEE}
+      </span>
+      {note && <span className="font-sans text-[13px] font-normal text-slate">{COURSE_FEE_NOTE}</span>}
+    </span>
+  );
+}
+
+/**
+ * Opens the program brochure in a new tab. Without a link yet it is left out of the live site, and
+ * shown as an inactive placeholder on the local development site only.
+ */
+export function CourseBrochureLink({ className }: { className?: string }) {
+  const content = <><FileText className="h-4 w-4 shrink-0" aria-hidden="true" />View Brochure</>;
+  if (!COURSE_BROCHURE_URL) {
+    if (!import.meta.env.DEV) return null;
+    return (
+      <span className={buttonClass("secondary", cn("cursor-not-allowed gap-2 border-dashed", className))} title="Only visible locally until COURSE_BROCHURE_URL is set">
+        {content}
+      </span>
+    );
+  }
+  return (
+    <a
+      href={/^https?:/.test(COURSE_BROCHURE_URL) ? COURSE_BROCHURE_URL : publicAsset(COURSE_BROCHURE_URL)}
+      target="_blank"
+      rel="noopener noreferrer"
+      className={buttonClass("secondary", cn("gap-2", className))}
+    >
+      {content}
+      <span className="sr-only"> (opens in a new tab)</span>
+    </a>
+  );
+}
 
 /** The day, step by step, as a single timeline. Also lists what each session covers. */
 export function CourseAgenda() {
@@ -406,12 +454,12 @@ export function CourseRegistrationForm() {
                 ),
             )}
           </dl>
-          <div className="mt-4 flex items-center justify-between gap-4 rounded-2xl bg-tint px-4 py-4 sm:px-5">
+          <div className="mt-4 flex items-center justify-between gap-3 rounded-2xl bg-tint px-4 py-4 sm:px-5">
             <span className="text-navy">
               <span className="block font-medium">Program fee</span>
               <span className="block text-small leading-5 text-slate">{COURSE_FEE_NOTE}</span>
             </span>
-            <span className="font-serif text-[26px] leading-8 text-navy">{COURSE_FEE}</span>
+            <CoursePrice className="shrink-0 !flex-nowrap font-serif text-[24px] sm:text-[26px] leading-8 text-navy [&_s]:text-[18px]" />
           </div>
           <div className="mt-5 space-y-4">
             <FormProblem status={status} fallback={`You can also write to business@kaushalhub.in or call ${PHONE_TEXT}.`} />
@@ -424,7 +472,7 @@ export function CourseRegistrationForm() {
                 form="course-registration"
                 disabled={sending}
                 aria-busy={sending}
-                className={buttonClass("primary", "flex-1 disabled:cursor-wait disabled:opacity-80")}
+                className={buttonClass("primary", "sm:flex-1 disabled:cursor-wait disabled:opacity-80")}
               >
                 {sending ? "Please wait…" : "Pay Fee"}
               </button>

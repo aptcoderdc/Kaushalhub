@@ -7,7 +7,14 @@ export const COURSE_TITLE = "Generative AI in Action with Microsoft Intelligent 
 /** Apps Script form: "interest:generative-ai-in-action-direct". */
 export const REGISTRATION_SLUG = "generative-ai-in-action-direct";
 export const COURSE_FEE = "₹5,000";
+/** The regular fee, shown crossed out beside COURSE_FEE. Set to "" to show one price only. */
+export const COURSE_REGULAR_FEE = "₹7,500";
 export const COURSE_FEE_NOTE = "including GST";
+/**
+ * The program brochure: a full link (e.g. Google Drive) or a file under public/, such as
+ * "/brochures/microsoft-ai-course.pdf". While empty, "View Brochure" stays off the live site.
+ */
+export const COURSE_BROCHURE_URL: string = "";
 export const SEATS_NOTE = "Seats are limited and allotted on a first-come, first-served basis.";
 
 /** The course at a glance, in reading order: four short facts, then three longer ones. */

@@ -26,7 +26,7 @@ import { ButtonLink, EnrollingBadge, Section, SectionHeader, cardSurface } from 
 import { FacultySection } from "@/components/faculty-section";
 import { ProgramVideos } from "@/components/program-videos";
 import { StudentVoices } from "@/components/student-voices";
-import { AfterRegistering, CourseAgendaTimeline, CourseRegistrationForm, SampleCertificate } from "@/components/course-registration";
+import { AfterRegistering, CourseAgendaTimeline, CourseBrochureLink, CoursePrice, CourseRegistrationForm, SampleCertificate } from "@/components/course-registration";
 import { useExpressInterest } from "@/components/express-interest";
 import { FITT_LOCATION_NAME, FITT_LOCATION_URL, type Program, type ProgramSection, type ProgramTopic, GST_NOTE } from "@/lib/programs";
 import { publicAsset } from "@/lib/public-asset";
@@ -145,11 +145,12 @@ export function ProgramDetail({ program }: { program: Program }) {
                 <Info className="mt-0.5 h-4 w-4 shrink-0 text-saffron-ink" aria-hidden="true" />
                 {program.heroNotice}
               </p>
-              <div className={cn("kh-rise mt-8 flex flex-col gap-3 [--kh-delay:320ms] sm:flex-row", compact && "max-sm:order-2 max-sm:mt-6")}>
+              <div className={cn("kh-rise mt-8 flex flex-col gap-3 [--kh-delay:320ms] sm:flex-row sm:flex-wrap sm:[&>*]:shrink-0", compact && "max-sm:order-2 max-sm:mt-6")}>
                 {program.interestForm ? (
                   <>
                     {signUp}
                     <ButtonLink to="/contact/" search={{ interest: program.slug }} variant="secondary">Get in Touch</ButtonLink>
+                    {program.interestForm === "register" && <CourseBrochureLink />}
                   </>
                 ) : (
                   <>
@@ -202,7 +203,7 @@ export function ProgramDetail({ program }: { program: Program }) {
                   <Icon className="mt-0.5 h-5 w-5 shrink-0 text-saffron-ink" strokeWidth={1.75} aria-hidden="true" />
                   <div className="min-w-0">
                     <dt className="eyebrow !text-[11px]">{label}</dt>
-                    <dd className="mt-1.5 font-serif text-[17px] leading-6 text-navy"><PlaceValue value={value} /></dd>
+                    <dd className="mt-1.5 font-serif text-[17px] leading-6 text-navy">{program.interestForm === "register" && label === "Program fee" ? <CoursePrice note /> : <PlaceValue value={value} />}</dd>
                   </div>
                 </div>
               );
